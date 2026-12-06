@@ -41,7 +41,11 @@ class NativeAppUpdateServiceTests(unittest.TestCase):
                     "current_version": "3.0.0-beta.19",
                     "manifest_url": "https://github.com/JaySpiffy/draft-to-take/releases/latest/download/draft-to-take-update.json",
                     "release_page_url": "https://github.com/JaySpiffy/draft-to-take/releases/latest",
-                    "allowed_download_hosts": ["github.com", "objects.githubusercontent.com"],
+                    "allowed_download_hosts": [
+                        "github.com",
+                        "objects.githubusercontent.com",
+                        "release-assets.githubusercontent.com",
+                    ],
                 }
             ),
             encoding="utf-8",

@@ -95,7 +95,7 @@ class NativeAppUpdateService:
         with urlopen(request, timeout=20) as response:
             self._require_https(response.geturl(), allowed_hosts)
             payload = response.read(1024 * 1024)
-        return json.loads(payload.decode("utf-8"))
+        return json.loads(payload.decode("utf-8-sig"))
 
     def validate_manifest(self, manifest: dict[str, Any], channel: dict[str, Any]) -> dict[str, Any]:
         allowed_hosts = {str(item).lower() for item in channel.get("allowed_download_hosts") or []}
