@@ -11,7 +11,7 @@ import {
     normalizeScriptCanvasEmotionVector,
     normalizeScriptCanvasLineMatchText,
     safeScriptCanvasNumber,
-} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+} from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 
 const SCRIPT_CANVAS_MARKDOWN_EMOTION_ALIASES = new Map([
     ['joy', 'happy'],

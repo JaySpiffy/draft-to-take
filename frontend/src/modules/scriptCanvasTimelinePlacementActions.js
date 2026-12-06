@@ -14,7 +14,7 @@ import {
     normalizeScriptCanvasSoundMarkerPrompt,
     safeScriptCanvasNumber,
     summarizeScriptCanvasLineQuality,
-} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+} from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 import { ensureTimelineState } from './timelineEditorShared.js';
 
 const SCRIPT_CANVAS_QWEN_EMOTION_WEIGHT = SCRIPT_CANVAS_AUTO_DETECTED_EMOTION_WEIGHT;

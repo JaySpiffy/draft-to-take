@@ -1,5 +1,37 @@
 // Application settings event binding.
+IndexTTSApp.prototype.setAppSettingsTab = function(tabName = 'models') {
+    const validTabs = ['models', 'writing', 'appearance', 'updates'];
+    const activeTab = validTabs.includes(tabName) ? tabName : 'models';
+    if (this.settingsState) {
+        this.settingsState.activeSettingsTab = activeTab;
+    }
+    if (typeof document === 'undefined') {
+        return activeTab;
+    }
+    const container = document.querySelector('#app-settings .app-settings-tabbed-container');
+    if (container) {
+        container.dataset.activeSettingsTab = activeTab;
+    }
+    document.querySelectorAll('#app-settings [data-settings-tab]').forEach((button) => {
+        const isActive = button.dataset.settingsTab === activeTab;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-selected', String(isActive));
+    });
+    document.querySelectorAll('#app-settings [data-settings-group]').forEach((section) => {
+        const matches = section.dataset.settingsGroup === activeTab;
+        section.hidden = !matches;
+    });
+    return activeTab;
+};
+
 IndexTTSApp.prototype.setupAppSettingsEvents = function() {
+    document.querySelectorAll('#app-settings [data-settings-tab]').forEach((button) => {
+        button.addEventListener('click', () => {
+            this.setAppSettingsTab?.(button.dataset.settingsTab || 'models');
+        });
+    });
+    this.setAppSettingsTab?.(this.settingsState?.activeSettingsTab || 'models');
+
     const providerSelect = document.getElementById('script-assistant-provider-preset');
     const temperatureInput = document.getElementById('script-assistant-temperature');
     const temperatureValue = document.getElementById('script-assistant-temperature-value');

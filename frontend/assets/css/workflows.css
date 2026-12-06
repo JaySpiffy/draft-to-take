@@ -20,6 +20,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--spacing-3);
 }
 
 .section-header h3 {
@@ -31,7 +32,7 @@
     gap: var(--spacing-2);
 }
 
-.section-header i {
+.section-header h3 i {
     color: var(--primary-color);
 }
 
@@ -699,6 +700,50 @@ body[data-current-page="studio"] .studio-canvas-workspace {
     margin: 0;
 }
 
+.home-onboarding-disclosure {
+    margin-top: var(--spacing-4);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--surface-panel);
+    padding: 0.65rem 0.9rem;
+}
+
+.home-onboarding-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    user-select: none;
+}
+
+.home-onboarding-summary small {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.home-onboarding-disclosure[open] .home-onboarding-body {
+    display: grid;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-4);
+}
+
+.voice-library-tabs.audio-tools-view-tabs,
+.voice-library-tabs.app-settings-category-tabs {
+    order: -1;
+    margin-bottom: var(--spacing-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+}
+
+#pronunciation-preview-text {
+    min-height: 4.5rem;
+}
+
 .model-manager-browser {
     display: grid;
     gap: var(--spacing-4);
@@ -706,8 +751,9 @@ body[data-current-page="studio"] .studio-canvas-workspace {
 
 .model-manager-view-tabs {
     display: flex;
-    gap: var(--spacing-5);
-    overflow-x: auto;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.35rem;
+    overflow: visible;
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -716,8 +762,8 @@ body[data-current-page="studio"] .studio-canvas-workspace {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    min-width: 11rem;
-    padding: 0.75rem 0 0.85rem;
+    min-width: 9.25rem;
+    padding: 0.6rem 0 0.7rem;
     border: 0;
     background: transparent;
     color: var(--text-secondary);
@@ -2878,9 +2924,40 @@ body.script-canvas-source-resizing * {
 .studio-bottom-timeline-actions {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
-    flex-wrap: wrap;
+    gap: 0.4rem;
+    flex-wrap: nowrap;
     justify-content: flex-end;
+}
+
+.timeline-pacing-popover {
+    position: relative;
+}
+
+.timeline-pacing-popover > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.timeline-pacing-popover > summary::-webkit-details-marker {
+    display: none;
+}
+
+.timeline-pacing-popover-menu {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.45rem);
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    width: min(32rem, 88vw);
+    padding: 0.65rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--surface-panel);
+    box-shadow: var(--panel-shadow);
 }
 
 .script-canvas-gap-control {
@@ -6050,6 +6127,7 @@ body[data-current-page="studio"] .script-canvas-chat-controls {
     background: transparent;
 }
 
+body[data-current-page="studio"] .script-canvas-project-save-strip,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-project-save-strip {
     display: contents;
     width: auto;
@@ -6060,6 +6138,7 @@ body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-project
     background: transparent;
 }
 
+body[data-current-page="studio"] .script-canvas-save-name-field,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-save-name-field {
     grid-area: project;
     grid-template-columns: minmax(0, 1fr);
@@ -6068,10 +6147,12 @@ body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-save-na
     min-width: 0;
 }
 
+body[data-current-page="studio"] .script-canvas-save-status,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-save-status {
     display: none;
 }
 
+body[data-current-page="studio"] .script-canvas-save-name-field span,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-save-name-field span {
     display: block;
     color: var(--gray-500);
@@ -6079,21 +6160,25 @@ body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-save-na
     letter-spacing: 0.05em;
 }
 
+body[data-current-page="studio"] .script-canvas-save-name-field input,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-save-name-field input {
     width: 100%;
     min-width: 0;
 }
 
+body[data-current-page="studio"] .script-canvas-project-save-strip .btn,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-project-save-strip .btn {
     grid-area: save;
     justify-self: end;
+    align-self: end;
     margin-left: 0;
-    min-height: 2.25rem;
-    padding: 0.42rem 0.72rem;
-    font-size: 0.82rem;
+    min-height: 2.15rem;
+    padding: 0.38rem 0.68rem;
+    font-size: 0.8rem;
     white-space: nowrap;
 }
 
+body[data-current-page="studio"] .script-canvas-generation-bar,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-generation-bar {
     display: contents;
     width: auto;
@@ -6101,33 +6186,35 @@ body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-generat
     margin: 0;
 }
 
+body[data-current-page="studio"] .script-canvas-command-bar,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-command-bar {
     display: grid;
-    grid-template-columns: minmax(12rem, 1fr) minmax(21rem, 1.1fr) max-content;
+    grid-template-columns: minmax(8rem, 1fr) minmax(9.5rem, 1.1fr) max-content;
     grid-template-areas:
         "project preset save"
         "actions actions actions";
     align-items: start;
-    gap: 0.6rem;
+    gap: 0.45rem;
     width: min(100%, 1520px);
     max-width: min(100%, 1520px);
     margin: 0 auto 0.35rem;
-    padding: 0.58rem;
+    padding: 0.5rem 0.6rem;
     border: 1px solid var(--border-color);
-    border-radius: 0.95rem;
+    border-radius: 0.85rem;
     background: var(--surface-subtle);
     box-shadow: var(--panel-shadow);
 }
 
 .script-canvas-generation-fields {
     display: grid;
-    grid-template-columns: minmax(12rem, 17rem) minmax(13rem, 17rem);
-    gap: 0.7rem;
-    flex: 1 1 28rem;
+    grid-template-columns: minmax(10rem, 17rem) minmax(10rem, 17rem);
+    gap: 0.55rem;
+    flex: 1 1 20rem;
     min-width: 0;
     max-width: 35rem;
 }
 
+body[data-current-page="studio"] .script-canvas-generation-fields,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-generation-fields {
     display: block;
     grid-area: preset;
@@ -6147,9 +6234,10 @@ body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-generat
     background: var(--surface-panel);
 }
 
+body[data-current-page="studio"] .script-canvas-generation-field,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-generation-field {
     display: grid;
-    gap: 0.24rem;
+    gap: 0.22rem;
     align-items: start;
     width: 100%;
     min-height: 0;
@@ -6241,23 +6329,27 @@ body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-generat
     white-space: nowrap;
 }
 
+body[data-current-page="studio"] .script-canvas-generation-actions,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-generation-actions {
     grid-area: actions;
     flex: 0 1 auto;
     flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 0.42rem;
-    padding-top: 0.55rem;
+    gap: 0.36rem;
+    padding-top: 0.45rem;
     border-top: 1px solid rgba(148, 163, 184, 0.16);
     overflow: visible;
 }
 
+body[data-current-page="studio"] .script-canvas-command-group,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-command-group {
-    padding: 0.2rem 0;
+    padding: 0.12rem 0;
+    flex: 0 1 auto;
 }
 
+body[data-current-page="studio"] .script-canvas-command-group-project,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-command-group-project {
-    padding-left: 0.65rem;
+    padding-left: 0.55rem;
     border-left: 1px solid var(--border-color);
 }
 
@@ -6329,11 +6421,12 @@ body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-simple-
     white-space: nowrap;
 }
 
+body[data-current-page="studio"] .script-canvas-generation-actions .btn,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-generation-actions .btn {
     flex: 0 0 auto;
-    min-height: 2.05rem;
-    padding: 0.38rem 0.62rem;
-    font-size: 0.8rem;
+    min-height: 1.95rem;
+    padding: 0.32rem 0.58rem;
+    font-size: 0.78rem;
 }
 
 body[data-current-page="studio"] .script-canvas-has-lines #script-canvas-detect-emotions-btn,
@@ -6413,6 +6506,27 @@ body[data-script-canvas-creative-mode="audiobook"] .script-canvas-audiobook-only
     text-align: center;
 }
 
+.script-canvas-guide-disclosure {
+    margin: 0.2rem 0 0.45rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--surface-panel);
+    padding: 0.3rem 0.65rem;
+}
+
+.script-canvas-guide-summary {
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    user-select: none;
+}
+
+.script-canvas-guide-disclosure[open] .script-canvas-guide-summary {
+    margin-bottom: 0.45rem;
+}
+
+body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-guide-disclosure,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-generation-note,
 body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-workflow-hint {
     display: none;
@@ -7447,12 +7561,12 @@ body[data-current-page="studio"] .script-canvas-has-lines .script-canvas-next-ac
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-    padding: 1.15rem 1.25rem;
+    padding: 0.48rem 0.75rem;
     border: 1px dashed rgba(15, 23, 42, 0.14);
-    border-radius: 0.95rem;
+    border-radius: 0.75rem;
     background: #fbfbfc;
     color: var(--gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
 }
 
 .script-canvas-line-preview-empty span {

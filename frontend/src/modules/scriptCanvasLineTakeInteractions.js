@@ -1,4 +1,4 @@
-import { escapeScriptCanvasHtml } from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+import { escapeScriptCanvasHtml } from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 import { ensureTimelineState } from './timelineEditorShared.js';
 import {
     SCRIPT_CANVAS_LINE_PREVIEW_PAGE_SIZE,

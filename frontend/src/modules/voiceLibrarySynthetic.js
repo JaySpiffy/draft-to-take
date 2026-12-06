@@ -4,7 +4,7 @@ import {
     formatSyntheticVoiceNamePart,
     getSyntheticVoicePresetById,
     slugifySyntheticVoiceAssetName,
-} from './voiceLibraryShared.js?v=2026-12-06-ui-polish-217';
+} from './voiceLibraryShared.js?v=2026-12-06-powerhouse-220';
 
 IndexTTSApp.prototype.startCharacterProfileFromSpeaker = function(filename = '') {
     const speaker = (this.voiceLibraryState.speakers || []).find((item) => item.filename === filename);

@@ -81,7 +81,7 @@ class IndexTTSApp {
             studioViewMode: 'hub',
             globalSidebarCollapsed: localStorage.getItem('indexttsSidebarCollapsed') === 'true',
             studioToolMode: 'edit',
-            studioToolPanelCollapsed: localStorage.getItem('indexttsStudioToolPanelCollapsed') === 'true',
+            studioToolPanelCollapsed: localStorage.getItem('indexttsStudioToolPanelCollapsed') !== 'false',
             hasExplicitRoute: false,
             pendingTimelineRouteProjectId: null,
             sectionCollapseState: {},

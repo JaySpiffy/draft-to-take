@@ -13,7 +13,7 @@ import {
     getVoiceLibraryTimestamp,
     normalizeLibraryFilterForState,
     normalizeVoiceAttributeValue,
-} from './voiceLibraryShared.js?v=2026-12-06-ui-polish-217';
+} from './voiceLibraryShared.js?v=2026-12-06-powerhouse-220';
 
 IndexTTSApp.prototype.setVoiceLibraryMode = function(mode) {
     ensureVoiceLibraryState(this);
@@ -1016,7 +1016,7 @@ IndexTTSApp.prototype.renderVoiceLibrarySpeakerList = function(speakers) {
             </div>
             <div class="asset-browser-row-status">
                 ${assetBadges || '<span class="asset-library-badge neutral">Ready</span>'}
-                <small>${this.escapeHtml(linkedText)} Â· ${this.escapeHtml(this.formatAssetLibraryDate(speaker))}</small>
+                <small>${this.escapeHtml(linkedText)} &middot; ${this.escapeHtml(this.formatAssetLibraryDate(speaker))}</small>
             </div>
             <div class="voice-library-row-actions">
                 <button class="btn btn-secondary btn-small" data-voice-library-action="play-speaker" data-speaker-filename="${this.escapeHtml(filename)}" data-preview-audio-key="speakers/${this.escapeHtml(filename)}"><i class="fas fa-play"></i> Play</button>

@@ -535,7 +535,19 @@ IndexTTSApp.prototype.toggleScriptCanvasTimelinePanel = function() {
 
 IndexTTSApp.prototype.setStudioToolMode = function(mode) {
     const validModes = ['edit', 'chapters', 'voices'];
-    this.layoutState.studioToolMode = validModes.includes(mode) ? mode : 'edit';
+    const nextMode = validModes.includes(mode) ? mode : 'edit';
+    const isSameActiveMode = this.layoutState.studioToolMode === nextMode && !this.layoutState.studioToolPanelCollapsed;
+    this.layoutState.studioToolMode = nextMode;
+    if (isSameActiveMode) {
+        this.layoutState.studioToolPanelCollapsed = true;
+        try {
+            localStorage.setItem('indexttsStudioToolPanelCollapsed', 'true');
+        } catch (error) {
+            console.warn('Failed to persist studio tool panel state:', error);
+        }
+        this.applyStudioToolPanelState();
+        return;
+    }
     if (this.layoutState.studioToolMode === 'voices' && typeof this.renderScriptCanvasCastOptions === 'function') {
         this.renderScriptCanvasCastOptions();
         if (!this.scriptCanvasState.scriptCanvasVoiceBrowserLibraryRequested && typeof this.loadSpeakers === 'function') {

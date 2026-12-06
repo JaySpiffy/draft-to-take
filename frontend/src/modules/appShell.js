@@ -71,9 +71,9 @@ IndexTTSApp.prototype.getPageMeta = function(pageName = this.layoutState.current
             subtitle: 'Import and manage reusable sound assets, audition them, then place approved cues on separate timeline lanes.',
         },
         'audio-tools': {
-            eyebrow: 'Audio Tools',
-            title: 'Convert files without leaving the studio',
-            subtitle: 'Batch convert, normalize, resample, and package audio locally for voice prep, sharing, or final delivery.',
+            eyebrow: 'Transcribe & Audio Tools',
+            title: 'Transcribe speech to script or convert audio locally',
+            subtitle: 'Turn recorded audio or video into an editable Script Canvas draft, or batch convert and normalize local audio.',
         },
         settings: this.getWorkspaceMeta('app-settings'),
     };
@@ -202,6 +202,18 @@ IndexTTSApp.prototype.refreshWorkspaceSummaryCounts = function() {
             ? 'Loading Sound Assets...'
             : pluralize(counts.soundCount, 'Sound Asset', 'Sound Assets');
     }
+    const onboardingDisclosure = document.getElementById('home-onboarding-disclosure');
+    if (onboardingDisclosure && onboardingDisclosure.dataset.userToggled !== 'true') {
+        const hasReturningAssets = counts.voiceCount > 0 || counts.projectCount > 0;
+        onboardingDisclosure.open = !hasReturningAssets;
+        if (!onboardingDisclosure.dataset.toggleListenerBound) {
+            onboardingDisclosure.dataset.toggleListenerBound = 'true';
+            onboardingDisclosure.addEventListener('toggle', () => {
+                onboardingDisclosure.dataset.userToggled = 'true';
+            });
+        }
+    }
+
     return counts;
 };
 
@@ -330,6 +342,20 @@ IndexTTSApp.prototype.refreshStudioShell = function() {
     if (typeof this.applyScriptCanvasCornerMenuState === 'function') {
         this.applyScriptCanvasCornerMenuState();
     }
+
+    document.querySelectorAll('.workspace-editor-actions [data-open-page]').forEach((btn) => {
+        const targetPage = btn.dataset.openPage || '';
+        const targetTab = btn.dataset.openTab || '';
+        const isCurrentEditorTab = this.layoutState.currentPage === 'studio'
+            && this.layoutState.studioViewMode === 'editor'
+            && targetPage === 'studio'
+            && targetTab === this.layoutState.currentTab;
+        btn.classList.toggle('btn-primary', isCurrentEditorTab);
+        btn.classList.toggle('btn-secondary', !isCurrentEditorTab);
+        if (targetTab) {
+            btn.setAttribute('aria-current', isCurrentEditorTab ? 'page' : 'false');
+        }
+    });
 
     document.body.dataset.currentPage = this.layoutState.currentPage;
     document.body.dataset.currentTab = this.layoutState.currentTab;
@@ -720,7 +746,14 @@ IndexTTSApp.prototype.switchPage = function(pageName, options = {}) {
 
     this.layoutState.currentPage = normalizedPage;
     if (normalizedPage === 'studio') {
-        this.layoutState.studioViewMode = options.targetTab ? 'editor' : 'hub';
+        const hasActiveDraft = Boolean(
+            options.targetTab
+            || (Array.isArray(this.scriptCanvasState?.scriptCanvasChapters) && this.scriptCanvasState.scriptCanvasChapters.length > 0)
+            || document.getElementById('script-canvas-editor')?.value?.trim()
+            || this.timelineState?.currentTimelineProjectId
+        );
+        const forceHub = Boolean(options.forceHub);
+        this.layoutState.studioViewMode = (!forceHub && hasActiveDraft) ? 'editor' : 'hub';
     } else {
         this.layoutState.studioViewMode = 'hub';
     }
@@ -741,8 +774,8 @@ IndexTTSApp.prototype.switchPage = function(pageName, options = {}) {
     }
 
     if (normalizedPage === 'studio') {
-        if (options.targetTab) {
-            const targetTab = this.normalizeStudioTabName(options.targetTab || 'script-canvas');
+        if (this.layoutState.studioViewMode === 'editor') {
+            const targetTab = this.normalizeStudioTabName(options.targetTab || this.layoutState.lastStudioTab || 'script-canvas');
             this.switchTab(targetTab, { fromPageSwitch: true });
         } else {
             this.refreshStudioShell();
@@ -757,22 +790,55 @@ IndexTTSApp.prototype.switchPage = function(pageName, options = {}) {
     if (normalizedPage === 'cast-world') {
         this.loadProductionStudioWorkspace?.({ force: Boolean(options.forceRefresh) });
     } else if (normalizedPage === 'voices') {
-        if (!options.voiceLibraryMode && typeof this.setVoiceLibraryMode === 'function') {
-            this.voiceLibraryState.voiceLibraryMode = 'home';
-        } else if (options.voiceLibraryMode && typeof this.setVoiceLibraryMode === 'function') {
+        if (!options.voiceLibraryMode) {
+            const hasVoices = Array.isArray(this.voiceLibraryState?.speakers) && this.voiceLibraryState.speakers.length > 0;
+            this.voiceLibraryState.voiceLibraryMode = hasVoices ? 'my-voices' : 'home';
+        } else {
             this.voiceLibraryState.voiceLibraryMode = options.voiceLibraryMode;
         }
         this.renderVoiceLibraryShelf?.();
-        this.loadSpeakers();
+        Promise.resolve(this.loadSpeakers()).then(() => {
+            if (
+                this.layoutState.currentPage === 'voices'
+                && !options.voiceLibraryMode
+                && this.voiceLibraryState.voiceLibraryMode === 'home'
+                && Array.isArray(this.voiceLibraryState?.speakers)
+                && this.voiceLibraryState.speakers.length > 0
+            ) {
+                this.voiceLibraryState.voiceLibraryMode = 'my-voices';
+                this.renderVoiceLibraryShelf?.();
+            }
+        }).catch(() => {});
         if (typeof this.loadSourceClips === 'function') {
             this.loadSourceClips();
         }
     } else if (normalizedPage === 'sfx') {
-        this.sfxState.sfxLibraryMode = options.sfxLibraryMode || this.sfxState.sfxLibraryMode || 'home';
+        if (options.sfxLibraryMode) {
+            this.sfxState.sfxLibraryMode = options.sfxLibraryMode;
+        } else if (this.sfxState.sfxLibraryMode === 'home' && this.getWorkspaceCollectionCounts().soundCount > 0) {
+            this.sfxState.sfxLibraryMode = 'sfx-library';
+        } else {
+            this.sfxState.sfxLibraryMode = this.sfxState.sfxLibraryMode || 'home';
+        }
         this.renderSfxLibraryShelf?.();
-        this.loadSfxAssets?.({ suppressNotifications: true });
+        Promise.resolve(this.loadSfxAssets?.({ suppressNotifications: true })).then(() => {
+            if (
+                this.layoutState.currentPage === 'sfx'
+                && !options.sfxLibraryMode
+                && this.sfxState.sfxLibraryMode === 'home'
+                && this.getWorkspaceCollectionCounts().soundCount > 0
+            ) {
+                this.sfxState.sfxLibraryMode = 'sfx-library';
+                this.renderSfxLibraryShelf?.();
+            }
+        }).catch(() => {});
         this.refreshSfxStatus?.({ suppressNotifications: true });
     } else if (normalizedPage === 'audio-tools') {
+        if (options.audioToolView) {
+            this.setAudioToolsView?.(options.audioToolView);
+        } else {
+            this.setAudioToolsView?.(this.audioToolsState?.activeAudioToolsView || 'transcribe');
+        }
         this.renderAudioToolsPage?.();
         this.loadAudioToolFormats?.({ suppressNotifications: true });
         if (!this.audioToolsState.transcriptionCapability) {
@@ -862,19 +928,21 @@ IndexTTSApp.prototype.toggleScriptCanvasCornerMenu = function(forceOpen) {
 IndexTTSApp.prototype.handleScriptCanvasCornerMenuAction = function(action) {
     switch (action) {
     case 'studio':
-        this.switchPage('studio');
+        this.switchPage('studio', { forceHub: true });
         break;
     case 'home':
         this.switchPage('home');
         break;
     case 'projects':
-        this.switchPage('studio');
+        this.switchPage('studio', { forceHub: true });
         break;
     case 'settings':
         this.openScriptCanvasSettingsModal?.();
+        this.setAppSettingsTab?.('models');
         break;
     case 'theme':
         this.openScriptCanvasSettingsModal?.();
+        this.setAppSettingsTab?.('appearance');
         break;
     default:
         break;
@@ -936,6 +1004,7 @@ IndexTTSApp.prototype.openScriptCanvasSettingsModal = function() {
 
 IndexTTSApp.prototype.openScriptCanvasModelManager = function(view = 'dialogue') {
     this.openScriptCanvasSettingsModal?.();
+    this.setAppSettingsTab?.('models');
     this.setModelManagerView?.(view, { focus: true });
     if (view === 'visuals' && typeof this.refreshVisualManager === 'function') {
         this.refreshVisualManager({ suppressNotifications: true }).catch((error) => {

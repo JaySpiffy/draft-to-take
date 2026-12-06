@@ -6,22 +6,22 @@
     <title>Draft to Take - Local Production Studio</title>
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
     <!-- Base CSS -->
-    <link rel="stylesheet" href="assets/css/base.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/layout.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/forms.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/components.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/workflows.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/batch-processing.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/line-editor.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/emotion-timeline.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/edit-segment-modal.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/custom-media-player.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/dark-mode.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/visual-storyboard.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/production-studio.css?v=2026-12-06-ui-polish-217">
-    <link rel="stylesheet" href="assets/css/script-canvas-visual-planning.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/base.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/layout.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/forms.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/components.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/workflows.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/batch-processing.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/line-editor.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/emotion-timeline.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/edit-segment-modal.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/custom-media-player.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/dark-mode.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/visual-storyboard.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/production-studio.css?v=2026-12-06-powerhouse-220">
+    <link rel="stylesheet" href="assets/css/script-canvas-visual-planning.css?v=2026-12-06-powerhouse-220">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -89,8 +89,8 @@
                             <span>SFX</span>
                         </button>
                         <button class="page-nav-button" data-page="audio-tools">
-                            <i class="fas fa-file-audio"></i>
-                            <span>Audio Tools</span>
+                            <i class="fas fa-file-waveform"></i>
+                            <span>Transcribe &amp; Tools</span>
                         </button>
                         <button class="page-nav-button" data-page="settings">
                             <i class="fas fa-gear"></i>
@@ -162,14 +162,14 @@
                     <section class="studio-panel sidebar-context-panel" data-sidebar-context="audio-tools">
                         <div class="studio-panel-header">
                             <div>
-                                <span class="studio-panel-kicker">Audio Tools</span>
-                                <h3>File Converter</h3>
+                                <span class="studio-panel-kicker">Transcribe &amp; Tools</span>
+                                <h3>Speech to Script</h3>
                             </div>
                         </div>
                         <div class="studio-panel-body">
-                            <p class="studio-sidebar-note">Batch convert, normalize, and package audio files locally without using cloud tools.</p>
-                            <button class="btn btn-secondary btn-small" data-open-page="audio-tools">
-                                <i class="fas fa-file-audio"></i> Open Converter
+                            <p class="studio-sidebar-note">Transcribe local recordings into editable Script Canvas drafts, or batch convert and normalize audio files.</p>
+                            <button class="btn btn-secondary btn-small" data-open-page="studio" data-open-tab="script-canvas">
+                                <i class="fas fa-pen-ruler"></i> Back to Script Canvas
                             </button>
                         </div>
                     </section>
@@ -283,17 +283,29 @@
                                 <button class="btn btn-secondary btn-small" type="button" data-open-page="home">
                                     <i class="fas fa-house"></i> Home
                                 </button>
-                                <button class="btn btn-secondary btn-small" type="button" data-open-page="voices">
-                                    <i class="fas fa-user-group"></i> Voice Studio
-                                </button>
-                                <button class="btn btn-secondary btn-small" type="button" data-open-page="sfx">
-                                    <i class="fas fa-bolt"></i> SFX
-                                </button>
-                                <button class="btn btn-secondary btn-small" type="button" data-open-page="studio">
+                                <button class="btn btn-secondary btn-small" type="button" data-open-page="studio" data-force-studio-hub="true">
                                     <i class="fas fa-table-cells-large"></i> Studio Hub
                                 </button>
                                 <button class="btn btn-primary btn-small" type="button" data-open-page="studio" data-open-tab="script-canvas">
                                     <i class="fas fa-pen-ruler"></i> Script Canvas
+                                </button>
+                                <button class="btn btn-secondary btn-small" type="button" data-open-page="studio" data-open-tab="speaker-prep">
+                                    <i class="fas fa-scissors"></i> Speaker Prep
+                                </button>
+                                <button class="btn btn-secondary btn-small" type="button" data-open-page="voices">
+                                    <i class="fas fa-user-group"></i> Voice Studio
+                                </button>
+                                <button class="btn btn-secondary btn-small" type="button" data-open-page="cast-world">
+                                    <i class="fas fa-earth-americas"></i> Cast &amp; World
+                                </button>
+                                <button class="btn btn-secondary btn-small" type="button" data-open-page="sfx">
+                                    <i class="fas fa-bolt"></i> SFX
+                                </button>
+                                <button class="btn btn-secondary btn-small" type="button" data-open-page="audio-tools" data-audio-tools-view="transcribe">
+                                    <i class="fas fa-file-waveform"></i> Transcribe
+                                </button>
+                                <button class="btn btn-secondary btn-small" type="button" data-open-page="settings">
+                                    <i class="fas fa-gear"></i> Settings
                                 </button>
                             </nav>
                             <span class="workspace-session-pill" id="workspace-session-pill">New Session</span>
@@ -317,22 +329,72 @@
                     <div class="page-content">
                         <section class="page-pane active" id="home-page" aria-labelledby="workspace-title">
                             <div class="home-page-layout">
+                                <div class="home-page-columns">
+                                    <div class="workflow-section">
+                                        <div class="section-header">
+                                            <h3><i class="fas fa-folder-open"></i> Recent Projects</h3>
+                                            <div class="section-actions">
+                                                <button class="btn btn-primary btn-small" type="button" data-open-page="studio" data-open-tab="script-canvas">
+                                                    <i class="fas fa-pen-ruler"></i> Open Studio
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="section-content">
+                                            <div class="page-list" id="home-projects-preview">
+                                                <div class="empty-state compact-empty-state">
+                                                    <i class="fas fa-folder-open"></i>
+                                                    <p>No saved projects yet.</p>
+                                                    <p class="empty-state-detail">Open Studio to start your first scene.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="workflow-section">
+                                        <div class="section-header">
+                                            <h3><i class="fas fa-wave-square"></i> Top Voices</h3>
+                                            <div class="section-actions">
+                                                <button class="btn btn-secondary btn-small" data-voice-library-action="open-my-voices">Open Voice Library</button>
+                                            </div>
+                                        </div>
+                                        <div class="section-content">
+                                            <div class="page-list" id="home-voices-preview">
+                                                <div class="empty-state compact-empty-state">
+                                                    <i class="fas fa-wave-square"></i>
+                                                    <p>No local voices yet.</p>
+                                                    <p class="empty-state-detail">Create a synthetic voice or prepare a source clip, then use that label in Script Canvas.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="workflow-section home-page-feature" aria-label="Start A Flow">
                                     <div class="section-header">
-                                        <h3><i class="fas fa-rocket"></i> Start A Flow</h3>
+                                        <h3><i class="fas fa-rocket"></i> Quick Launch</h3>
                                     </div>
                                     <div class="section-content">
-                                        <div class="onboarding-path-card" aria-label="First take checklist">
-                                            <div class="onboarding-path-copy">
-                                                <span class="studio-panel-kicker">First take path</span>
-                                                <h3>Make one short scene first, then scale up.</h3>
-                                                <p>Draft to Take works best when you create or choose prepared voices, write a scene with readable roles, assign those roles, then place, generate, and export the mix.</p>
-                                            </div>
-                                            <ol class="onboarding-step-list">
-                                                <li><span>1</span><strong>Voices</strong><small>Make or import reusable speakers.</small></li>
-                                                <li><span>2</span><strong>Voice roles</strong><small>Keep readable names and assign each one in Voice Workbench.</small></li>
-                                                <li><span>3</span><strong>Script Canvas</strong><small>Write, import, place, detect emotions, generate.</small></li>
-                                            </ol>
+                                        <div class="page-card-grid">
+                                            <button class="page-launch-card" data-open-page="studio">
+                                                <span class="page-launch-icon"><i class="fas fa-pen-ruler"></i></span>
+                                                <strong>Studio</strong>
+                                                <span>Start blank, reopen a saved project, or jump back into the canvas.</span>
+                                            </button>
+                                            <button class="page-launch-card" data-open-page="voices">
+                                                <span class="page-launch-icon"><i class="fas fa-wave-square"></i></span>
+                                                <strong>Voice Library</strong>
+                                                <span>Keep local speakers and source clips in one focused library.</span>
+                                            </button>
+                                            <button class="page-launch-card" data-open-page="sfx">
+                                                <span class="page-launch-icon"><i class="fas fa-bolt"></i></span>
+                                                <strong>SFX &amp; Music</strong>
+                                                <span>Generate, audition, and place sound cues on the timeline.</span>
+                                            </button>
+                                            <button class="page-launch-card" data-open-page="audio-tools" data-audio-tools-view="transcribe">
+                                                <span class="page-launch-icon"><i class="fas fa-file-waveform"></i></span>
+                                                <strong>Transcribe &amp; Tools</strong>
+                                                <span>Turn recordings into editable scripts or batch convert audio locally.</span>
+                                            </button>
                                         </div>
                                         <div class="starter-voice-pack-card" data-starter-voice-pack-card hidden>
                                             <div class="starter-voice-pack-copy">
@@ -364,134 +426,97 @@
                                             </div>
                                             <div class="starter-voice-pack-status" data-starter-voice-pack-status aria-live="polite"></div>
                                         </div>
-                                        <div class="demo-project-guide" aria-label="Demo voice setup">
-                                            <div class="demo-project-guide-header">
-                                                <div class="demo-project-picker-copy">
-                                                    <span class="page-launch-icon"><i class="fas fa-clapperboard"></i></span>
-                                                    <div>
-                                                        <strong>Try a demo with the right voices first</strong>
-                                                        <span>Each demo opens with speaker roles. Assign any prepared library voice to each role before generating.</span>
+                                        <details class="home-onboarding-disclosure" id="home-onboarding-disclosure" open>
+                                            <summary class="home-onboarding-summary">
+                                                <span><i class="fas fa-clapperboard" aria-hidden="true"></i> Starter Guide &amp; Demo Projects (Cinematic, Podcast, Audiobook)</span>
+                                                <small>Click to expand or collapse</small>
+                                            </summary>
+                                            <div class="home-onboarding-body">
+                                                <div class="onboarding-path-card" aria-label="First take checklist">
+                                                    <div class="onboarding-path-copy">
+                                                        <span class="studio-panel-kicker">First take path</span>
+                                                        <h3>Make one short scene first, then scale up.</h3>
+                                                        <p>Draft to Take works best when you create or choose prepared voices, write a scene with readable roles, assign those roles, then place, generate, and export the mix.</p>
+                                                    </div>
+                                                    <ol class="onboarding-step-list">
+                                                        <li><span>1</span><strong>Voices</strong><small>Make or import reusable speakers.</small></li>
+                                                        <li><span>2</span><strong>Voice roles</strong><small>Keep readable names and assign each one in Voice Workbench.</small></li>
+                                                        <li><span>3</span><strong>Script Canvas</strong><small>Write, import, place, detect emotions, generate.</small></li>
+                                                    </ol>
+                                                </div>
+                                                <div class="demo-project-guide" aria-label="Demo voice setup">
+                                                    <div class="demo-project-guide-header">
+                                                        <div class="demo-project-picker-copy">
+                                                            <span class="page-launch-icon"><i class="fas fa-clapperboard"></i></span>
+                                                            <div>
+                                                                <strong>Try a demo with the right voices first</strong>
+                                                                <span>Each demo opens with speaker roles. Assign any prepared library voice to each role before generating.</span>
+                                                            </div>
+                                                        </div>
+                                                        <ol class="demo-project-setup-steps" aria-label="Demo setup order">
+                                                            <li><span>1</span>Pick voices</li>
+                                                            <li><span>2</span>Open demo script</li>
+                                                            <li><span>3</span>Place and generate</li>
+                                                        </ol>
+                                                    </div>
+                                                    <div class="demo-project-card-grid">
+                                                        <article class="demo-project-card">
+                                                            <span class="studio-panel-kicker">Cinematic</span>
+                                                            <strong>The Missing Signal</strong>
+                                                            <p>Dialogue, rain ambience, a radio burst, and a restrained music cue.</p>
+                                                            <div class="demo-project-voice-list" aria-label="Required voices for Cinematic demo">
+                                                                <span>Cinematic Voice A</span>
+                                                                <span>Cinematic Voice B</span>
+                                                                <span>Cinematic Narrator Voice</span>
+                                                            </div>
+                                                            <div class="demo-project-card-actions">
+                                                                <button class="btn btn-primary btn-small" data-prepare-demo-voices="cinematic" type="button">
+                                                                    <i class="fas fa-wave-square"></i> Pick voices
+                                                                </button>
+                                                                <button class="btn btn-secondary btn-small" data-open-demo-project="cinematic" type="button">
+                                                                    Open demo
+                                                                </button>
+                                                            </div>
+                                                        </article>
+                                                        <article class="demo-project-card">
+                                                            <span class="studio-panel-kicker">Podcast</span>
+                                                            <strong>Studio Roundtable</strong>
+                                                            <p>Studio room tone, a button click, and a short intro bed around a host, guest, and producer.</p>
+                                                            <div class="demo-project-voice-list" aria-label="Required voices for Podcast demo">
+                                                                <span>Podcast Host Voice</span>
+                                                                <span>Podcast Guest Voice</span>
+                                                                <span>Podcast Producer Voice</span>
+                                                            </div>
+                                                            <div class="demo-project-card-actions">
+                                                                <button class="btn btn-primary btn-small" data-prepare-demo-voices="podcast" type="button">
+                                                                    <i class="fas fa-wave-square"></i> Pick voices
+                                                                </button>
+                                                                <button class="btn btn-secondary btn-small" data-open-demo-project="podcast" type="button">
+                                                                    Open demo
+                                                                </button>
+                                                            </div>
+                                                        </article>
+                                                        <article class="demo-project-card">
+                                                            <span class="studio-panel-kicker">Audiobook</span>
+                                                            <strong>The Lantern Path</strong>
+                                                            <p>Storybook suspense with woodland ambience, a music bed, a lantern flicker, and one second-voice line.</p>
+                                                            <div class="demo-project-voice-list" aria-label="Required voices for Audiobook demo">
+                                                                <span>Audiobook Narrator Voice</span>
+                                                                <span>Audiobook Dialogue Voice</span>
+                                                            </div>
+                                                            <div class="demo-project-card-actions">
+                                                                <button class="btn btn-primary btn-small" data-prepare-demo-voices="audiobook" type="button">
+                                                                    <i class="fas fa-wave-square"></i> Pick voices
+                                                                </button>
+                                                                <button class="btn btn-secondary btn-small" data-open-demo-project="audiobook" type="button">
+                                                                    Open demo
+                                                                </button>
+                                                            </div>
+                                                        </article>
                                                     </div>
                                                 </div>
-                                                <ol class="demo-project-setup-steps" aria-label="Demo setup order">
-                                                    <li><span>1</span>Pick voices</li>
-                                                    <li><span>2</span>Open demo script</li>
-                                                    <li><span>3</span>Place and generate</li>
-                                                </ol>
                                             </div>
-                                            <div class="demo-project-card-grid">
-                                                <article class="demo-project-card">
-                                                    <span class="studio-panel-kicker">Cinematic</span>
-                                                    <strong>The Missing Signal</strong>
-                                                    <p>Dialogue, rain ambience, a radio burst, and a restrained music cue.</p>
-                                                    <div class="demo-project-voice-list" aria-label="Required voices for Cinematic demo">
-                                                        <span>Cinematic Voice A</span>
-                                                        <span>Cinematic Voice B</span>
-                                                        <span>Cinematic Narrator Voice</span>
-                                                    </div>
-                                                    <div class="demo-project-card-actions">
-                                                        <button class="btn btn-primary btn-small" data-prepare-demo-voices="cinematic" type="button">
-                                                            <i class="fas fa-wave-square"></i> Pick voices
-                                                        </button>
-                                                        <button class="btn btn-secondary btn-small" data-open-demo-project="cinematic" type="button">
-                                                            Open demo
-                                                        </button>
-                                                    </div>
-                                                </article>
-                                                <article class="demo-project-card">
-                                                    <span class="studio-panel-kicker">Podcast</span>
-                                                    <strong>Studio Roundtable</strong>
-                                                    <p>Studio room tone, a button click, and a short intro bed around a host, guest, and producer.</p>
-                                                    <div class="demo-project-voice-list" aria-label="Required voices for Podcast demo">
-                                                        <span>Podcast Host Voice</span>
-                                                        <span>Podcast Guest Voice</span>
-                                                        <span>Podcast Producer Voice</span>
-                                                    </div>
-                                                    <div class="demo-project-card-actions">
-                                                        <button class="btn btn-primary btn-small" data-prepare-demo-voices="podcast" type="button">
-                                                            <i class="fas fa-wave-square"></i> Pick voices
-                                                        </button>
-                                                        <button class="btn btn-secondary btn-small" data-open-demo-project="podcast" type="button">
-                                                            Open demo
-                                                        </button>
-                                                    </div>
-                                                </article>
-                                                <article class="demo-project-card">
-                                                    <span class="studio-panel-kicker">Audiobook</span>
-                                                    <strong>The Lantern Path</strong>
-                                                    <p>Storybook suspense with woodland ambience, a music bed, a lantern flicker, and one second-voice line.</p>
-                                                    <div class="demo-project-voice-list" aria-label="Required voices for Audiobook demo">
-                                                        <span>Audiobook Narrator Voice</span>
-                                                        <span>Audiobook Dialogue Voice</span>
-                                                    </div>
-                                                    <div class="demo-project-card-actions">
-                                                        <button class="btn btn-primary btn-small" data-prepare-demo-voices="audiobook" type="button">
-                                                            <i class="fas fa-wave-square"></i> Pick voices
-                                                        </button>
-                                                        <button class="btn btn-secondary btn-small" data-open-demo-project="audiobook" type="button">
-                                                            Open demo
-                                                        </button>
-                                                    </div>
-                                                </article>
-                                            </div>
-                                        </div>
-                                        <div class="page-card-grid">
-                                            <button class="page-launch-card" data-open-page="studio">
-                                                <span class="page-launch-icon"><i class="fas fa-pen-ruler"></i></span>
-                                                <strong>Studio</strong>
-                                                <span>Start blank, reopen a saved project, or jump back into the canvas.</span>
-                                            </button>
-                                            <button class="page-launch-card" data-open-page="voices">
-                                                <span class="page-launch-icon"><i class="fas fa-wave-square"></i></span>
-                                                <strong>Voice Library</strong>
-                                                <span>Keep local speakers and source clips in one focused library.</span>
-                                            </button>
-                                            <button class="page-launch-card" data-open-page="sfx">
-                                                <span class="page-launch-icon"><i class="fas fa-bolt"></i></span>
-                                                <strong>SFX & Music</strong>
-                                                <span>Generate, audition, and place sound cues on the timeline.</span>
-                                            </button>
-                                            <button class="page-launch-card" data-open-page="audio-tools">
-                                                <span class="page-launch-icon"><i class="fas fa-file-audio"></i></span>
-                                                <strong>Audio Tools</strong>
-                                                <span>Convert, normalize, and zip audio files locally.</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="home-page-columns">
-                                    <div class="workflow-section">
-                                        <div class="section-header">
-                                            <h3><i class="fas fa-wave-square"></i> Top Voices</h3>
-                                            <div class="section-actions">
-                                                <button class="btn btn-secondary btn-small" data-voice-library-action="open-my-voices">Open Voice Library</button>
-                                            </div>
-                                        </div>
-                                        <div class="section-content">
-                                            <div class="page-list" id="home-voices-preview">
-                                                <div class="empty-state compact-empty-state">
-                                                    <i class="fas fa-wave-square"></i>
-                                                    <p>No local voices yet.</p>
-                                                    <p class="empty-state-detail">Create a synthetic voice or prepare a source clip, then use that label in Script Canvas.</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="workflow-section">
-                                        <div class="section-header">
-                                            <h3><i class="fas fa-folder-open"></i> Recent Projects</h3>
-                                        </div>
-                                        <div class="section-content">
-                                            <div class="page-list" id="home-projects-preview">
-                                                <div class="empty-state compact-empty-state">
-                                                    <i class="fas fa-folder-open"></i>
-                                                    <p>No saved projects yet.</p>
-                                                    <p class="empty-state-detail">Open Studio to start your first scene.</p>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        </details>
                                     </div>
                                 </div>
                             </div>
@@ -596,6 +621,9 @@
                                         <p>Build reusable visual identities once, then cast readable script roles without changing their voice labels.</p>
                                     </div>
                                     <div class="production-studio-header-actions">
+                                        <select class="production-studio-project-select" id="production-studio-project-select" aria-label="Select timeline project for Cast and World">
+                                            <option value="">Choose a timeline project...</option>
+                                        </select>
                                         <span class="production-studio-project-pill" id="production-studio-project-pill">No active project</span>
                                         <button class="btn btn-secondary btn-small" id="production-studio-refresh-btn" type="button">
                                             <i class="fas fa-rotate"></i> Refresh
@@ -1400,128 +1428,19 @@
                             </div>
                         </section>
 
-                        <section class="page-pane" id="audio-tools-page" aria-labelledby="workspace-title">
+                        <section class="page-pane" id="audio-tools-page" aria-labelledby="workspace-title" data-audio-tools-active-view="transcribe">
                             <div class="workflow-container">
                                 <div class="audio-tools-shell">
-                                    <div class="voice-library-toolbar">
-                                        <div>
-                                            <span class="studio-panel-kicker">Audio Tools</span>
-                                            <h3>Convert audio files locally</h3>
-                                            <p>Batch convert reusable clips, normalize loudness, choose sample rate, and download single files or a zip.</p>
-                                        </div>
-                                        <div class="voice-library-toolbar-actions">
-                                            <span class="voice-count-badge" id="audio-tools-format-count">9 formats</span>
-                                            <button class="btn btn-secondary btn-small" type="button" data-audio-tool-action="reset">
-                                                <i class="fas fa-broom"></i> Clear
-                                            </button>
-                                        </div>
+                                    <div class="voice-library-tabs audio-tools-view-tabs" role="tablist" aria-label="Transcribe and Audio Tools views">
+                                        <button class="voice-library-tab active" type="button" role="tab" aria-selected="true" data-audio-tools-tab="transcribe">
+                                            <i class="fas fa-file-waveform"></i> Transcribe Audio to Script
+                                        </button>
+                                        <button class="voice-library-tab" type="button" role="tab" aria-selected="false" data-audio-tools-tab="converter">
+                                            <i class="fas fa-arrows-rotate"></i> Batch Format Converter
+                                        </button>
                                     </div>
 
-                                    <div class="audio-tools-grid">
-                                        <section class="audio-tools-card audio-tools-drop-card">
-                                            <div>
-                                                <span class="studio-panel-kicker">Batch Convert</span>
-                                                <h4>Drop in audio, choose the target, then keep working locally.</h4>
-                                                <p>Supports WAV, MP3, FLAC, M4A/AAC, OGG/Opus, WebM, and AIFF. No model loads, no VRAM pressure.</p>
-                                            </div>
-                                            <label class="audio-tools-file-picker" for="audio-tools-file-input">
-                                                <i class="fas fa-cloud-arrow-up"></i>
-                                                <strong>Choose audio files</strong>
-                                                <span id="audio-tools-file-summary">No files selected yet.</span>
-                                                <input
-                                                    type="file"
-                                                    id="audio-tools-file-input"
-                                                    multiple
-                                                    accept=".wav,.mp3,.flac,.m4a,.aac,.ogg,.opus,.webm,.aiff,.aif,audio/*,video/webm"
-                                                >
-                                            </label>
-                                            <div class="audio-tools-selected-list" id="audio-tools-selected-list">
-                                                <div class="empty-state compact-empty-state">
-                                                    <i class="fas fa-file-audio"></i>
-                                                    <p>Select one or more audio files to begin.</p>
-                                                </div>
-                                            </div>
-                                        </section>
-
-                                        <section class="audio-tools-card audio-tools-options-card">
-                                            <div class="voice-library-panel-header compact">
-                                                <div>
-                                                    <h4>Conversion settings</h4>
-                                                    <p>Pick output quality and optional cleanup steps before converting.</p>
-                                                </div>
-                                            </div>
-                                            <div class="audio-tools-options-grid">
-                                                <label>
-                                                    <span>Output format</span>
-                                                    <select id="audio-tools-format-select">
-                                                        <option value="wav">WAV</option>
-                                                        <option value="mp3" selected>MP3</option>
-                                                        <option value="flac">FLAC</option>
-                                                        <option value="m4a">M4A/AAC</option>
-                                                        <option value="aac">AAC</option>
-                                                        <option value="ogg">OGG Vorbis</option>
-                                                        <option value="opus">Opus</option>
-                                                        <option value="webm">WebM/Opus</option>
-                                                        <option value="aiff">AIFF</option>
-                                                    </select>
-                                                </label>
-                                                <label>
-                                                    <span>Quality</span>
-                                                    <select id="audio-tools-quality-select">
-                                                        <option value="small">Small file</option>
-                                                        <option value="balanced" selected>Balanced</option>
-                                                        <option value="high">High quality</option>
-                                                    </select>
-                                                </label>
-                                                <label>
-                                                    <span>Channels</span>
-                                                    <select id="audio-tools-channels-select">
-                                                        <option value="auto" selected>Keep original</option>
-                                                        <option value="mono">Mono</option>
-                                                        <option value="stereo">Stereo</option>
-                                                    </select>
-                                                </label>
-                                                <label>
-                                                    <span>Sample rate</span>
-                                                    <select id="audio-tools-sample-rate-select">
-                                                        <option value="auto" selected>Keep original</option>
-                                                        <option value="44100">44.1 kHz</option>
-                                                        <option value="48000">48 kHz</option>
-                                                        <option value="24000">24 kHz</option>
-                                                        <option value="16000">16 kHz</option>
-                                                    </select>
-                                                </label>
-                                            </div>
-                                            <label class="audio-tools-check">
-                                                <input type="checkbox" id="audio-tools-normalize-check">
-                                                <span>Normalize loudness for cleaner sharing.</span>
-                                            </label>
-                                            <div class="audio-tools-action-row">
-                                                <button class="btn btn-primary" type="button" id="audio-tools-convert-btn" data-audio-tool-action="convert">
-                                                    <i class="fas fa-arrows-rotate"></i> Convert Files
-                                                </button>
-                                                <button class="btn btn-secondary" type="button" id="audio-tools-download-zip-btn" data-audio-tool-action="download-zip" disabled>
-                                                    <i class="fas fa-file-zipper"></i> Download ZIP
-                                                </button>
-                                            </div>
-                                            <p class="audio-tools-hint" id="audio-tools-status">Converted files will appear below.</p>
-                                        </section>
-                                    </div>
-
-                                    <section class="workflow-section audio-tools-results-section">
-                                        <div class="section-header">
-                                            <h3><i class="fas fa-circle-check"></i> Converted Files</h3>
-                                        </div>
-                                        <div class="section-content">
-                                            <div class="audio-tools-results-list" id="audio-tools-results-list">
-                                                <div class="empty-state compact-empty-state">
-                                                    <i class="fas fa-file-export"></i>
-                                                    <p>No conversions yet.</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </section>
-
+                                    <div class="audio-tools-tab-panel active" data-audio-tools-panel="transcribe">
                                     <section class="workflow-section transcription-workspace-section" aria-labelledby="transcription-workspace-title">
                                         <div class="section-header transcription-section-header">
                                             <div>
@@ -1690,6 +1609,128 @@
                                             </section>
                                         </div>
                                     </section>
+                                    </div>
+
+                                    <div class="audio-tools-tab-panel" data-audio-tools-panel="converter" hidden>
+                                    <div class="voice-library-toolbar">
+                                        <div>
+                                            <span class="studio-panel-kicker">Audio Tools</span>
+                                            <h3>Convert audio files locally</h3>
+                                            <p>Batch convert reusable clips, normalize loudness, choose sample rate, and download single files or a zip.</p>
+                                        </div>
+                                        <div class="voice-library-toolbar-actions">
+                                            <span class="voice-count-badge" id="audio-tools-format-count">9 formats</span>
+                                            <button class="btn btn-secondary btn-small" type="button" data-audio-tool-action="reset">
+                                                <i class="fas fa-broom"></i> Clear
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="audio-tools-grid">
+                                        <section class="audio-tools-card audio-tools-drop-card">
+                                            <div>
+                                                <span class="studio-panel-kicker">Batch Convert</span>
+                                                <h4>Drop in audio, choose the target, then keep working locally.</h4>
+                                                <p>Supports WAV, MP3, FLAC, M4A/AAC, OGG/Opus, WebM, and AIFF. No model loads, no VRAM pressure.</p>
+                                            </div>
+                                            <label class="audio-tools-file-picker" for="audio-tools-file-input">
+                                                <i class="fas fa-cloud-arrow-up"></i>
+                                                <strong>Choose audio files</strong>
+                                                <span id="audio-tools-file-summary">No files selected yet.</span>
+                                                <input
+                                                    type="file"
+                                                    id="audio-tools-file-input"
+                                                    multiple
+                                                    accept=".wav,.mp3,.flac,.m4a,.aac,.ogg,.opus,.webm,.aiff,.aif,audio/*,video/webm"
+                                                >
+                                            </label>
+                                            <div class="audio-tools-selected-list" id="audio-tools-selected-list">
+                                                <div class="empty-state compact-empty-state">
+                                                    <i class="fas fa-file-audio"></i>
+                                                    <p>Select one or more audio files to begin.</p>
+                                                </div>
+                                            </div>
+                                        </section>
+
+                                        <section class="audio-tools-card audio-tools-options-card">
+                                            <div class="voice-library-panel-header compact">
+                                                <div>
+                                                    <h4>Conversion settings</h4>
+                                                    <p>Pick output quality and optional cleanup steps before converting.</p>
+                                                </div>
+                                            </div>
+                                            <div class="audio-tools-options-grid">
+                                                <label>
+                                                    <span>Output format</span>
+                                                    <select id="audio-tools-format-select">
+                                                        <option value="wav">WAV</option>
+                                                        <option value="mp3" selected>MP3</option>
+                                                        <option value="flac">FLAC</option>
+                                                        <option value="m4a">M4A/AAC</option>
+                                                        <option value="aac">AAC</option>
+                                                        <option value="ogg">OGG Vorbis</option>
+                                                        <option value="opus">Opus</option>
+                                                        <option value="webm">WebM/Opus</option>
+                                                        <option value="aiff">AIFF</option>
+                                                    </select>
+                                                </label>
+                                                <label>
+                                                    <span>Quality</span>
+                                                    <select id="audio-tools-quality-select">
+                                                        <option value="small">Small file</option>
+                                                        <option value="balanced" selected>Balanced</option>
+                                                        <option value="high">High quality</option>
+                                                    </select>
+                                                </label>
+                                                <label>
+                                                    <span>Channels</span>
+                                                    <select id="audio-tools-channels-select">
+                                                        <option value="auto" selected>Keep original</option>
+                                                        <option value="mono">Mono</option>
+                                                        <option value="stereo">Stereo</option>
+                                                    </select>
+                                                </label>
+                                                <label>
+                                                    <span>Sample rate</span>
+                                                    <select id="audio-tools-sample-rate-select">
+                                                        <option value="auto" selected>Keep original</option>
+                                                        <option value="44100">44.1 kHz</option>
+                                                        <option value="48000">48 kHz</option>
+                                                        <option value="24000">24 kHz</option>
+                                                        <option value="16000">16 kHz</option>
+                                                    </select>
+                                                </label>
+                                            </div>
+                                            <label class="audio-tools-check">
+                                                <input type="checkbox" id="audio-tools-normalize-check">
+                                                <span>Normalize loudness for cleaner sharing.</span>
+                                            </label>
+                                            <div class="audio-tools-action-row">
+                                                <button class="btn btn-primary" type="button" id="audio-tools-convert-btn" data-audio-tool-action="convert">
+                                                    <i class="fas fa-arrows-rotate"></i> Convert Files
+                                                </button>
+                                                <button class="btn btn-secondary" type="button" id="audio-tools-download-zip-btn" data-audio-tool-action="download-zip" disabled>
+                                                    <i class="fas fa-file-zipper"></i> Download ZIP
+                                                </button>
+                                            </div>
+                                            <p class="audio-tools-hint" id="audio-tools-status">Converted files will appear below.</p>
+                                        </section>
+                                    </div>
+
+                                    <section class="workflow-section audio-tools-results-section">
+                                        <div class="section-header">
+                                            <h3><i class="fas fa-circle-check"></i> Converted Files</h3>
+                                        </div>
+                                        <div class="section-content">
+                                            <div class="audio-tools-results-list" id="audio-tools-results-list">
+                                                <div class="empty-state compact-empty-state">
+                                                    <i class="fas fa-file-export"></i>
+                                                    <p>No conversions yet.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    </div>
                                 </div>
                             </div>
                         </section>
@@ -1734,24 +1775,6 @@
 
                             <div class="studio-tool-panel-body">
                                 <section class="studio-tool-panel-view active" data-studio-tool-panel="edit">
-                                    <div class="studio-tool-section">
-                                        <h4>Playback</h4>
-                                        <label class="studio-tool-control">
-                                            <span>Volume</span>
-                                            <input type="range" min="0" max="100" value="100">
-                                            <strong>100%</strong>
-                                        </label>
-                                        <label class="studio-tool-control">
-                                            <span>Fade In</span>
-                                            <input type="range" min="0" max="5" value="0">
-                                            <strong>0s</strong>
-                                        </label>
-                                        <label class="studio-tool-control">
-                                            <span>Fade Out</span>
-                                            <input type="range" min="0" max="5" value="0">
-                                            <strong>0s</strong>
-                                        </label>
-                                    </div>
                                     <div class="studio-tool-section">
                                         <h4>Emotion Model</h4>
                                         <div class="script-canvas-provider-summary">
@@ -2049,6 +2072,12 @@
                                                     <button class="btn btn-secondary btn-small" id="script-canvas-import-md-btn" type="button" title="Import a Markdown script with optional emotion vectors">
                                                         <i class="fas fa-file-import"></i> Import MD
                                                     </button>
+                                                    <button class="btn btn-secondary btn-small" type="button" data-open-visual-storyboard title="Open Visual Storyboard for stills, motion, and 1080p MP4 export">
+                                                        <i class="fas fa-photo-film"></i> Storyboard
+                                                    </button>
+                                                    <button class="btn btn-secondary btn-small" type="button" data-open-page="audio-tools" data-audio-tools-view="transcribe" title="Transcribe recorded audio or video into an editable Script Canvas draft">
+                                                        <i class="fas fa-file-waveform"></i> Transcribe
+                                                    </button>
                                                 </div>
                                                 <input id="script-canvas-import-md-input" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden>
                                             </div>
@@ -2069,16 +2098,21 @@
                                             </div>
                                         </div>
                                     </div>
-                                        <div class="script-canvas-workflow-hint" aria-label="Script Canvas production order">
-                                            <span><strong>1</strong> Write or import</span>
-                                            <span id="script-canvas-workflow-place-step"><strong>2</strong> Place scene</span>
-                                            <span><strong>3</strong> Detect emotions</span>
-                                            <span><strong>4</strong> Generate audio</span>
-                                            <span><strong>5</strong> Review, lock, export</span>
-                                        </div>
-                                        <div class="help-text script-canvas-generation-note" id="script-canvas-generation-note">
-                                        Use <strong>Place Active Scene</strong> for one scene or <strong>Full Episode Timeline</strong> for everything. Inline cues like <code>[[SFX: door slam | duration=1.5]]</code>, <code>[[AMBIENCE: quiet room tone | scene]]</code>, <code>[[MUSIC: low strings | duration=12]]</code>, and authored <code>&lt;!-- emotion: fear=0.2 --&gt;</code> are kept when you build audio.
-                                        </div>
+                                        <details class="script-canvas-guide-disclosure">
+                                            <summary class="script-canvas-guide-summary">
+                                                <span><i class="fas fa-circle-question" aria-hidden="true"></i> Quick workflow &amp; inline cue syntax (<code>[[SFX]]</code>, <code>[[AMBIENCE]]</code>, <code>[[MUSIC]]</code>)</span>
+                                            </summary>
+                                            <div class="script-canvas-workflow-hint" aria-label="Script Canvas production order">
+                                                <span><strong>1</strong> Write or import</span>
+                                                <span id="script-canvas-workflow-place-step"><strong>2</strong> Place scene</span>
+                                                <span><strong>3</strong> Detect emotions</span>
+                                                <span><strong>4</strong> Generate audio</span>
+                                                <span><strong>5</strong> Review, lock, export</span>
+                                            </div>
+                                            <div class="help-text script-canvas-generation-note" id="script-canvas-generation-note">
+                                            Use <strong>Place Active Scene</strong> for one scene or <strong>Full Episode Timeline</strong> for everything. Inline cues like <code>[[SFX: door slam | duration=1.5]]</code>, <code>[[AMBIENCE: quiet room tone | scene]]</code>, <code>[[MUSIC: low strings | duration=12]]</code>, and authored <code>&lt;!-- emotion: fear=0.2 --&gt;</code> are kept when you build audio.
+                                            </div>
+                                        </details>
                                     <div class="script-canvas-timeline-sync-banner" id="script-canvas-timeline-sync-banner" hidden aria-live="polite"></div>
                                     <div class="script-canvas-line-preview" id="script-canvas-line-preview" aria-live="polite">
                                         <div class="script-canvas-line-preview-empty">
@@ -2138,29 +2172,36 @@
                                 <button class="btn btn-primary btn-small" id="script-canvas-open-visuals-btn" type="button" title="Add images, camera motion, and export video">
                                     <i class="fas fa-photo-film"></i> Visuals
                                 </button>
-                                <label class="script-canvas-gap-control" title="Set the base gap used by Apply Gap">
-                                    <span>Gap</span>
-                                    <input id="script-canvas-gap-size-input" type="range" min="0" max="0.5" step="0.01" value="0.04" aria-label="Timeline base gap seconds">
-                                    <output id="script-canvas-gap-size-output" for="script-canvas-gap-size-input">0.04s</output>
-                                </label>
-                                <button class="btn btn-secondary btn-small" id="script-canvas-apply-gap-slider-btn" type="button" title="Apply the selected base gap to every dialogue clip" disabled>
-                                    <i class="fas fa-grip-lines"></i> Apply Gap
-                                </button>
-                                <button class="btn btn-secondary btn-small" id="script-canvas-gap-period-btn" type="button" title="Apply the base gap and add a small pause after periods and questions" disabled>
-                                    <i class="fas fa-circle"></i> Pause After .
-                                </button>
-                                <button class="btn btn-secondary btn-small" id="script-canvas-gap-comma-btn" type="button" title="Apply the base gap, sentence pauses, and smaller comma pauses" disabled>
-                                    <i class="fas fa-comma"></i> Pause After ,
-                                </button>
-                                <button class="btn btn-secondary btn-small" id="script-canvas-tighten-timeline-btn" type="button" title="Rebuild spacing from generated audio durations" disabled>
-                                    <i class="fas fa-compress-arrows-alt"></i> Tighten Gaps
-                                </button>
-                                <button class="btn btn-secondary btn-small" id="script-canvas-tighten-tight-btn" type="button" title="Use tighter spacing while preserving sentence-ending pauses" disabled>
-                                    <i class="fas fa-minimize"></i> Tighter Gaps
-                                </button>
-                                <button class="btn btn-secondary btn-small" id="script-canvas-tighten-more-btn" type="button" title="Close larger timeline gaps while preserving sentence-ending pauses" disabled>
-                                    <i class="fas fa-down-left-and-up-right-to-center"></i> Tighten More
-                                </button>
+                                <details class="timeline-pacing-popover" id="script-canvas-pacing-popover">
+                                    <summary class="btn btn-secondary btn-small" title="Adjust gaps, sentence pauses, and clip spacing">
+                                        <i class="fas fa-sliders"></i> Pacing &amp; Gaps
+                                    </summary>
+                                    <div class="timeline-pacing-popover-menu" role="group" aria-label="Timeline pacing and gap tools">
+                                        <label class="script-canvas-gap-control" title="Set the base gap used by Apply Gap">
+                                            <span>Gap</span>
+                                            <input id="script-canvas-gap-size-input" type="range" min="0" max="0.5" step="0.01" value="0.04" aria-label="Timeline base gap seconds">
+                                            <output id="script-canvas-gap-size-output" for="script-canvas-gap-size-input">0.04s</output>
+                                        </label>
+                                        <button class="btn btn-secondary btn-small" id="script-canvas-apply-gap-slider-btn" type="button" title="Apply the selected base gap to every dialogue clip" disabled>
+                                            <i class="fas fa-grip-lines"></i> Apply Gap
+                                        </button>
+                                        <button class="btn btn-secondary btn-small" id="script-canvas-gap-period-btn" type="button" title="Apply the base gap and add a small pause after periods and questions" disabled>
+                                            <i class="fas fa-circle"></i> Pause After .
+                                        </button>
+                                        <button class="btn btn-secondary btn-small" id="script-canvas-gap-comma-btn" type="button" title="Apply the base gap, sentence pauses, and smaller comma pauses" disabled>
+                                            <i class="fas fa-comma"></i> Pause After ,
+                                        </button>
+                                        <button class="btn btn-secondary btn-small" id="script-canvas-tighten-timeline-btn" type="button" title="Rebuild spacing from generated audio durations" disabled>
+                                            <i class="fas fa-compress-arrows-alt"></i> Tighten Gaps
+                                        </button>
+                                        <button class="btn btn-secondary btn-small" id="script-canvas-tighten-tight-btn" type="button" title="Use tighter spacing while preserving sentence-ending pauses" disabled>
+                                            <i class="fas fa-minimize"></i> Tighter Gaps
+                                        </button>
+                                        <button class="btn btn-secondary btn-small" id="script-canvas-tighten-more-btn" type="button" title="Close larger timeline gaps while preserving sentence-ending pauses" disabled>
+                                            <i class="fas fa-down-left-and-up-right-to-center"></i> Tighten More
+                                        </button>
+                                    </div>
+                                </details>
                                 <button class="btn btn-secondary btn-small" id="script-canvas-delete-timeline-btn" type="button" title="Delete current timeline project" disabled>
                                     <i class="fas fa-trash"></i> Delete Timeline
                                 </button>
@@ -2306,7 +2347,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="speaker-prep-output-name">Output Name:</label>
-                                        <input type="text" id="speaker-prep-output-name" placeholder="trump_ready">
+                                        <input type="text" id="speaker-prep-output-name" placeholder="narrator_ready">
                                     </div>
                                     <div class="form-group">
                                         <label for="speaker-prep-target-category">Save Prepared Clip To:</label>
@@ -2449,7 +2490,7 @@
                                         <div class="settings-grid">
                                             <div class="form-group">
                                                 <label for="timeline-track-name">Track Name:</label>
-                                                <input type="text" id="timeline-track-name" placeholder="Trump Lead">
+                                                <input type="text" id="timeline-track-name" placeholder="Narrator Lead">
                                             </div>
                                             <div class="form-group">
                                                 <label for="timeline-track-type">Track Type:</label>
@@ -2684,8 +2725,23 @@
                             </button>
                         </div>
 
-                        <div class="workflow-container">
-                        <div class="workflow-section">
+                        <div class="workflow-container app-settings-tabbed-container" data-active-settings-tab="models">
+                        <nav class="voice-library-tabs app-settings-category-tabs" role="tablist" aria-label="App settings categories">
+                            <button class="voice-library-tab active" type="button" role="tab" aria-selected="true" data-settings-tab="models">
+                                <i class="fas fa-boxes-stacked"></i> Models &amp; Runtime
+                            </button>
+                            <button class="voice-library-tab" type="button" role="tab" aria-selected="false" data-settings-tab="writing">
+                                <i class="fas fa-spell-check"></i> Writing &amp; Dictionary
+                            </button>
+                            <button class="voice-library-tab" type="button" role="tab" aria-selected="false" data-settings-tab="appearance">
+                                <i class="fas fa-circle-half-stroke"></i> Appearance &amp; Storage
+                            </button>
+                            <button class="voice-library-tab" type="button" role="tab" aria-selected="false" data-settings-tab="updates">
+                                <i class="fas fa-cloud-arrow-down"></i> Updates
+                            </button>
+                        </nav>
+
+                        <div class="workflow-section" data-settings-group="models">
                             <div class="section-header">
                                 <h3><i class="fas fa-plug"></i> Script Analysis Provider</h3>
                             </div>
@@ -2793,7 +2849,7 @@
                             </div>
                         </div>
 
-                        <div class="workflow-section">
+                        <div class="workflow-section" data-settings-group="models">
                             <div class="section-header">
                                 <h3><i class="fas fa-memory"></i> TTS Runtime</h3>
                             </div>
@@ -2809,7 +2865,7 @@
                             </div>
                         </div>
 
-                        <div class="workflow-section" id="language-readiness-section">
+                        <div class="workflow-section" id="language-readiness-section" data-settings-group="models">
                             <div class="section-header">
                                 <h3><i class="fas fa-language"></i> Language &amp; Dubbing Readiness</h3>
                             </div>
@@ -2863,7 +2919,7 @@
                             </div>
                         </div>
 
-                        <div class="workflow-section" id="app-update-section">
+                        <div class="workflow-section" id="app-update-section" data-settings-group="updates" hidden>
                             <div class="section-header">
                                 <h3><i class="fas fa-cloud-arrow-down"></i> App Updates</h3>
                             </div>
@@ -2895,7 +2951,7 @@
                             </div>
                         </div>
 
-                        <div class="workflow-section" id="model-manager-section">
+                        <div class="workflow-section" id="model-manager-section" data-settings-group="models">
                             <div class="section-header">
                                 <h3><i class="fas fa-boxes-stacked"></i> Model Manager</h3>
                             </div>
@@ -3291,7 +3347,7 @@
                             </div>
                         </div>
 
-                        <div class="workflow-section" id="pronunciation-dictionary-section">
+                        <div class="workflow-section" id="pronunciation-dictionary-section" data-settings-group="writing" hidden>
                             <div class="section-header">
                                 <h3><i class="fas fa-spell-check"></i> Pronunciation Dictionary</h3>
                             </div>
@@ -3344,7 +3400,7 @@
                                 <div class="pronunciation-preview-panel">
                                     <div class="form-group">
                                         <label for="pronunciation-preview-text">Preview a line before generating</label>
-                                        <textarea id="pronunciation-preview-text" rows="2" placeholder="Paste one script line here. The script itself will not be changed."></textarea>
+                                        <textarea id="pronunciation-preview-text" rows="3" placeholder="Paste one script line here. The script itself will not be changed."></textarea>
                                     </div>
                                     <button class="btn btn-secondary" id="pronunciation-preview-btn" type="button">
                                         <i class="fas fa-eye"></i> Preview Spoken Text
@@ -3354,7 +3410,7 @@
                             </div>
                         </div>
 
-                        <div class="workflow-section">
+                        <div class="workflow-section" data-settings-group="appearance" hidden>
                             <div class="section-header">
                                 <h3><i class="fas fa-circle-half-stroke"></i> Appearance</h3>
                             </div>
@@ -3371,7 +3427,7 @@
                             </div>
                         </div>
 
-                        <div class="workflow-section">
+                        <div class="workflow-section" data-settings-group="appearance" hidden>
                             <div class="section-header">
                                 <h3><i class="fas fa-folder-tree"></i> Local File Map</h3>
                             </div>
@@ -3409,7 +3465,7 @@
                             </div>
                         </div>
 
-                        <div class="workflow-section">
+                        <div class="workflow-section" data-settings-group="writing" hidden>
                             <div class="section-header">
                                 <h3><i class="fas fa-sliders"></i> Writing Defaults</h3>
                             </div>
@@ -4131,7 +4187,7 @@
     </section>
 
     <!-- JavaScript Modules -->
-    <script type="module" src="src/app.js?v=2026-12-06-ui-polish-217"></script>
+    <script type="module" src="src/app.js?v=2026-12-06-powerhouse-220"></script>
     <script src="src/custom-media-player.js?v=2026-04-15-studio-rail-44"></script>
 </body>
 </html>

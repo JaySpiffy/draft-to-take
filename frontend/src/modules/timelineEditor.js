@@ -9,9 +9,9 @@ import './timelineEditorRenderer.js';
 import './timelineEditorWaveforms.js';
 import './timelineEditorSelectedSegment.js';
 import './timelineHistory.js';
-import './timelineVisuals.js?v=2026-12-06-ui-polish-217';
-import './timelineTextOverlays.js?v=2026-12-06-ui-polish-217';
-import './timelineEditorActions.js?v=2026-12-06-ui-polish-217';
+import './timelineVisuals.js?v=2026-12-06-powerhouse-220';
+import './timelineTextOverlays.js?v=2026-12-06-powerhouse-220';
+import './timelineEditorActions.js?v=2026-12-06-powerhouse-220';
 
 IndexTTSApp.prototype.setupTimelineEditorEvents = function() {
     const bindClick = (id, handler) => {

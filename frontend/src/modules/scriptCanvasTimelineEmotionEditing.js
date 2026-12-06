@@ -17,7 +17,7 @@ import {
     normalizeScriptCanvasEmotionVector,
     safeScriptCanvasNumber,
     stripScriptCanvasSoundMarkers,
-} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+} from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 import {
     ensureTimelineState,
     getTimelineSegmentActionNoun,

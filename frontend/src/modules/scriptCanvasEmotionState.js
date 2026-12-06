@@ -9,7 +9,7 @@ import {
     normalizeScriptCanvasEmotionVector,
     normalizeScriptCanvasLineMatchText,
     normalizeScriptCanvasTimelineSyncStateValue,
-} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+} from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 
 IndexTTSApp.prototype.getScriptCanvasAutoDetectedEmotionWeightDefault = function() {
     this.scriptCanvasState.scriptCanvasAutoDetectedEmotionWeightDefault = normalizeScriptCanvasAutoDetectedEmotionWeightValue(

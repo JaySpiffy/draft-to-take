@@ -24,11 +24,13 @@ body[data-current-page="studio"][data-studio-view="editor"] .app-header {
     max-width: none;
     margin: 0;
     min-height: 48px;
-    padding: 0.45rem var(--spacing-8);
+    max-height: 48px;
+    padding: 0.35rem var(--spacing-6);
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: var(--spacing-4);
+    flex-wrap: nowrap;
+    gap: var(--spacing-3);
 }
 
 body[data-current-page="studio"][data-studio-view="editor"] .header-content {
@@ -60,18 +62,27 @@ body[data-current-page="studio"][data-studio-view="editor"] .logo {
     display: flex;
     align-items: center;
     gap: 0.45rem;
+    min-width: 0;
 }
 
 .status-indicator {
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-    padding: 0.35rem var(--spacing-3);
+    min-width: 0;
+    max-width: min(52vw, 520px);
+    padding: 0.3rem var(--spacing-3);
     background-color: var(--gray-50);
     border: 1px solid var(--gray-200);
     border-radius: var(--radius-md);
     font-size: var(--font-size-sm);
     box-shadow: none;
+}
+
+.status-indicator .status-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .status-dot {
@@ -119,6 +130,11 @@ body.sidebar-collapsed .studio-shell {
 }
 
 body[data-current-page="studio"] .main-content {
+    max-width: none;
+    padding: 48px 0 0;
+}
+
+body[data-current-page="cast-world"] .main-content {
     max-width: none;
     padding: 48px 0 0;
 }
@@ -571,6 +587,7 @@ body.sidebar-collapsed .tab-button {
 .workspace-hero {
     padding: 0 0 var(--spacing-3);
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--spacing-3);
     align-items: center;
@@ -579,11 +596,18 @@ body.sidebar-collapsed .tab-button {
 
 .workspace-hero-copy {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-2);
+    flex-direction: column;
+    gap: 0.25rem;
     align-items: flex-start;
-    flex: 1;
-    min-width: 0;
+    flex: 1 1 20rem;
+    min-width: min(100%, 18rem);
+}
+
+body[data-current-page="studio"][data-studio-view="editor"] .workspace-hero-copy {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
 }
 
 .workspace-eyebrow {
@@ -642,10 +666,14 @@ body.sidebar-collapsed .tab-button {
 }
 
 .workspace-meta-grid {
-    display: flex;
+    display: none;
     flex-wrap: wrap;
     gap: var(--spacing-2);
     min-width: 0;
+}
+
+body.sidebar-collapsed:not([data-studio-view="editor"]) .workspace-meta-grid {
+    display: flex;
 }
 
 .workspace-stat {
@@ -2614,11 +2642,11 @@ body.dark-mode .demo-project-voice-list span {
 
 .asset-browser-table-head {
     display: grid;
-    grid-template-columns: 70px minmax(280px, 1fr) minmax(170px, 0.42fr) minmax(170px, 0.38fr) auto;
+    grid-template-columns: 64px minmax(190px, 1fr) minmax(130px, 0.42fr) minmax(130px, 0.38fr) auto;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     min-height: 38px;
-    padding: 0 14px 0 66px;
+    padding: 0 14px;
     border-bottom: 1px solid rgba(226, 232, 240, 0.92);
     background: rgba(248, 250, 252, 0.7);
     color: var(--gray-500);
@@ -2643,8 +2671,8 @@ body.dark-mode .demo-project-voice-list span {
 }
 
 .voice-library-list.asset-browser-list .voice-library-row.asset-browser-row {
-    grid-template-columns: 70px minmax(280px, 1fr) minmax(170px, 0.42fr) minmax(170px, 0.38fr) auto;
-    gap: 14px;
+    grid-template-columns: 64px minmax(190px, 1fr) minmax(130px, 0.42fr) minmax(130px, 0.38fr) auto;
+    gap: 12px;
     padding: 10px 14px;
 }
 
@@ -3787,6 +3815,12 @@ body.script-settings-modal-open {
     background-color: var(--white);
     border-top: 1px solid var(--gray-200);
     margin-top: auto;
+    margin-left: 254px;
+    transition: margin-left var(--transition-normal);
+}
+
+body.sidebar-collapsed .app-footer {
+    margin-left: 72px;
 }
 
 .footer-content {

@@ -3,7 +3,7 @@ import {
     STARTER_VOICE_PACK_STORAGE_KEY,
     ensureVoiceLibrarySpeakerPrepState,
     ensureVoiceLibraryState,
-} from './voiceLibraryShared.js?v=2026-12-06-ui-polish-217';
+} from './voiceLibraryShared.js?v=2026-12-06-powerhouse-220';
 
 IndexTTSApp.prototype.applySharedAssetLibraryFields = function(item = {}, asset = {}) {
     return {

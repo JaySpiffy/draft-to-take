@@ -1,4 +1,4 @@
-import { extractScriptCanvasSoundMarkersFromText } from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+import { extractScriptCanvasSoundMarkersFromText } from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 import { ensureTimelineState } from './timelineEditorShared.js';
 import {
     SCRIPT_CANVAS_CAST_FAVORITE_STORAGE_KEY,
@@ -1073,7 +1073,7 @@ IndexTTSApp.prototype.renderScriptCanvasVoiceAssignmentModal = function(options 
                             <i class="fas fa-grip"></i> Grid
                         </button>
                     </div>
-                    <span class="script-canvas-voice-workbench-count">${voicesLoading ? 'Loading voices...' : `Showing ${visibleChoices.length} of ${filteredChoices.length} voices`}</span>
+                    <span class="script-canvas-voice-workbench-count">${voicesLoading && !visibleChoices.length ? 'Loading voices...' : `Showing ${visibleChoices.length} of ${filteredChoices.length} voices`}</span>
                     <div class="script-canvas-voice-workbench-attribute-bar">
                         ${attributeFilterMarkup}
                         <button type="button" class="btn btn-secondary btn-small" data-script-canvas-workbench-clear-filters ${hasActiveFilters ? '' : 'disabled'}>

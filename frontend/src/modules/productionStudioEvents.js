@@ -40,6 +40,23 @@ IndexTTSApp.prototype.setupProductionStudioEvents = function() {
 
     document.addEventListener('change', (event) => {
         const target = event.target;
+        if (target?.id === 'production-studio-project-select') {
+            const selectedProjectId = String(target.value || '').trim();
+            if (!selectedProjectId) {
+                if (this.timelineState) {
+                    this.timelineState.currentTimelineProjectId = '';
+                    this.timelineState.currentTimelineProject = null;
+                }
+                this.resetProductionStudioWorkspaceState?.({ render: true });
+                return;
+            }
+            Promise.resolve(this.loadTimelineProject?.(selectedProjectId))
+                .then(() => this.loadProductionStudioWorkspace?.({ force: true }))
+                .catch((error) => {
+                    console.error('Failed to switch Cast & World project:', error);
+                });
+            return;
+        }
         if (target?.id === 'production-element-type-filter') {
             state.elementTypeFilter = target.value || 'all';
             this.renderProductionStudioWorkspace?.();

@@ -1,4 +1,4 @@
-import { createScriptCanvasCollectionId } from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+import { createScriptCanvasCollectionId } from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 import { SCRIPT_CANVAS_CREATIVE_MODES } from './scriptCanvasAssistantShared.js';
 
 IndexTTSApp.prototype.renderScriptCanvasPendingRewrite = function() {

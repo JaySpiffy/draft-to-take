@@ -2,7 +2,7 @@
 ; Build with installer\windows-native\scripts\build-installer.ps1.
 
 #define MyAppName "Draft to Take"
-#define MyAppVersion "3.0.0"
+#define MyAppVersion "3.0.1"
 #define MyAppPublisher "Draft to Take"
 #define SourceRoot "..\..\release\windows-native\staging\app"
 
@@ -284,14 +284,15 @@ end;
 function InitializeSetup(): Boolean;
 begin
   Result := True;
-  if IsExistingDraftToTakeInstall() then
+  if IsExistingDraftToTakeInstall() and (not WizardSilent()) then
   begin
-    MsgBox(
+    SuppressibleMsgBox(
       'Draft to Take is already installed. This setup will update/reinstall the app files and keep your projects, voices, models, and exports.' + #13#10 + #13#10 +
       'Leave "Prepare or repair runtime" enabled to repair missing Python packages and model packs.' + #13#10 +
       'Use "Clean reinstall local runtime first" only if the local Python/runtime files seem broken.',
       mbInformation,
-      MB_OK
+      MB_OK,
+      IDOK
     );
   end;
 end;

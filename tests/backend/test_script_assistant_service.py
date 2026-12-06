@@ -38,12 +38,16 @@ def emotion_result(index, emotion_label, **values):
 
 
 class FakeScriptAssistantService(ScriptAssistantService):
-    def __init__(self, settings_path: Path, response_payload=None, response_map=None):
+    def __init__(self, settings_path: Path, response_payload=None, response_map=None, in_docker: bool = True):
+        self.in_docker = in_docker
         super().__init__(settings_path=settings_path, secret_key_path=settings_path.with_suffix(".key"))
         self.response_payload = response_payload or {}
         self.response_map = response_map or {}
         self.last_request = None
         self.request_log = []
+
+    def _is_running_in_docker(self) -> bool:
+        return self.in_docker
 
     def _send_json_request(self, method, url, config, payload=None, timeout_seconds=None):
         request_details = {
@@ -2547,6 +2551,54 @@ Here is the JSON:
             self.assertIn("Speech Canvas", harness)
             self.assertIn("speech sections", outline_message)
             self.assertIn("beats", outline_message)
+
+    def test_draft_local_qwen_saved_docker_url_maps_to_native_sidecar_outside_docker(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            settings_path = Path(temp_dir) / "app_settings.json"
+            settings_path.write_text(
+                json.dumps(
+                    {
+                        "script_assistant": {
+                            "provider_id": "draft-local-qwen",
+                            "base_url": "http://script-llm:8030/v1",
+                            "model": "qwen3-8b-q4_k_m.gguf",
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            previous_url = settings.script_llm_service_url
+            try:
+                settings.script_llm_service_url = "http://127.0.0.1:8030"
+                service = FakeScriptAssistantService(
+                    settings_path=settings_path,
+                    in_docker=False,
+                    response_map={
+                        "/api/v1/models": {
+                            "models": [
+                                {
+                                    "type": "llm",
+                                    "key": "qwen3-8b-q4_k_m.gguf",
+                                    "display_name": "Qwen3 8B",
+                                }
+                            ]
+                        }
+                    },
+                )
+                view = service.get_settings()
+                self.assertEqual(view["base_url"], "http://127.0.0.1:8030/v1")
+                self.assertEqual(
+                    service._get_request_base_url(
+                        {"provider_id": "draft-local-qwen", "base_url": "http://script-llm:8030/v1"}
+                    ),
+                    "http://127.0.0.1:8030/v1",
+                )
+                models = service.list_models()
+                self.assertEqual([item["id"] for item in models["models"]], ["qwen3-8b-q4_k_m.gguf"])
+                self.assertEqual(models["native_base_url"], "http://127.0.0.1:8030")
+                self.assertEqual(service.request_log[-1]["url"], "http://127.0.0.1:8030/api/v1/models")
+            finally:
+                settings.script_llm_service_url = previous_url
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 import {
     normalizeScriptCanvasEmotionVector,
     safeScriptCanvasNumber,
-} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+} from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 import { ensureTimelineState } from './timelineEditorShared.js';
 
 const hasScriptCanvasEmotionVectors = (segment) => {

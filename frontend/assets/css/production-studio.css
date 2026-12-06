@@ -44,8 +44,21 @@
 .production-editor-actions,
 .production-reference-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-2);
+}
+
+.production-studio-project-select {
+    min-height: 2rem;
+    max-width: 18rem;
+    padding: 0 var(--spacing-3);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--control-bg);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
 }
 
 .production-studio-project-pill,
@@ -78,7 +91,7 @@
 
 .production-studio-workspace {
     display: grid;
-    grid-template-columns: minmax(14.5rem, 0.7fr) minmax(27rem, 1.45fr) minmax(18rem, 0.9fr);
+    grid-template-columns: minmax(14.5rem, 0.72fr) minmax(20rem, 1.4fr) minmax(15rem, 0.88fr);
     height: clamp(38rem, calc(100dvh - 26rem), 58rem);
     min-height: 0;
     overflow: hidden;
@@ -649,9 +662,9 @@
 .production-studio-empty-row span,
 .production-inline-empty { color: var(--text-muted); font-size: var(--font-size-xs); }
 
-@media (max-width: 1180px) {
+@media (max-width: 1240px) {
     .production-studio-workspace {
-        grid-template-columns: minmax(13rem, 0.65fr) minmax(26rem, 1.35fr);
+        grid-template-columns: minmax(13rem, 0.65fr) minmax(20rem, 1.35fr);
         height: auto;
         max-height: none;
     }

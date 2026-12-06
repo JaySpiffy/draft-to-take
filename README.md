@@ -50,11 +50,11 @@ Write or import a script -> assign prepared voices -> detect or set delivery -> 
 
 Prerequisites: Windows 10/11 (64-bit) + NVIDIA GPU with current drivers (12–16 GB VRAM recommended). Python and FFmpeg are managed automatically.
 
-1. Download **`DraftToTake-Setup-v3.0.0.exe`** from the [**Latest Release**](https://github.com/JaySpiffy/draft-to-take/releases/latest).
+1. Download **`DraftToTake-Setup-v3.0.1.exe`** from the [**Latest Release**](https://github.com/JaySpiffy/draft-to-take/releases/latest).
    *(Because the open-source installer is not Authenticode-signed yet, click **`More info -> Run anyway`** if Windows SmartScreen prompts on first launch.)*
 2. Choose where to store your shared data and downloaded AI models (supports secondary drives such as `D:\DraftToTake\shared` if your `C:` drive is low on space).
 3. Select **`Full Studio (recommended)`** for dialogue, Qwen script/emotion analysis, OmniVoice Voice Designer, MOSS SFX/ambience, ACE-Step music, and Whisper local transcription—or **`Core dialogue only`** for a lighter install.
-4. Launch **Draft to Take** (`http://127.0.0.1:3000`), then manage model packs anytime in **`Settings -> Model Manager`** or check verified updates in **`Settings -> App Updates`**.
+4. Launch **Draft to Take** (`http://127.0.0.1:3000`), then manage model packs anytime in **`Settings -> Models & Runtime`** or check verified updates in **`Settings -> Updates`**.
 5. **Clean Uninstall:** Uninstalling from Windows Settings removes all Python runtimes and package caches automatically and asks whether you also want to reclaim disk space from downloaded AI models while keeping your voices and projects safe by default.
 
 ### Option B: Run From Source With Docker (Developers, Contributors & Linux)

@@ -6,7 +6,7 @@ import {
     createScriptCanvasCollectionId,
     normalizeScriptCanvasAutoDetectedEmotionWeightValue,
     normalizeScriptCanvasTimelineSyncStateValue,
-} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+} from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 
 function buildDefaultScriptCanvasScene(source = {}, {
     chapterIndex = 0,

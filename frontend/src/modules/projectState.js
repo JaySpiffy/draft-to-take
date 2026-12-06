@@ -165,7 +165,7 @@ IndexTTSApp.prototype.renderSavedProjects = function(selectedSaveName = '') {
     if (!select) return;
 
     const selectedValue = selectedSaveName || select.value;
-    select.innerHTML = '<option value="">Select a saved projectÃ¢â‚¬Â¦</option>';
+    select.innerHTML = '<option value="">Select a saved project\u2026</option>';
 
     this.projectState.savedProjects.forEach(project => {
         const option = document.createElement('option');

@@ -114,10 +114,20 @@ IndexTTSApp.prototype.loadWebMcpScript = function() {
         return Promise.resolve(window.WebMCP);
     }
 
+    const configuredUrl = typeof window.__INDEXTTS_WEBMCP_SCRIPT_URL === 'string'
+        ? window.__INDEXTTS_WEBMCP_SCRIPT_URL.trim()
+        : '';
+    const optInQuery = typeof window.location?.search === 'string'
+        && new URLSearchParams(window.location.search).get('webmcp') === '1';
+    if (!configuredUrl && !optInQuery) {
+        return Promise.reject(new Error('External WebMCP loader disabled by default for offline studio startup'));
+    }
+
     if (this.webMcpScriptPromise) {
         return this.webMcpScriptPromise;
     }
 
+    const targetScriptUrl = configuredUrl || WEBMCP_SCRIPT_URL;
     this.webMcpScriptPromise = new Promise((resolve, reject) => {
         const existingScript = document.querySelector('script[data-webmcp-loader="true"]');
         if (existingScript) {
@@ -127,7 +137,7 @@ IndexTTSApp.prototype.loadWebMcpScript = function() {
         }
 
         const script = document.createElement('script');
-        script.src = WEBMCP_SCRIPT_URL;
+        script.src = targetScriptUrl;
         script.async = true;
         script.defer = true;
         script.dataset.webmcpLoader = 'true';

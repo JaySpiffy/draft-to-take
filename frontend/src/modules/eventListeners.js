@@ -25,12 +25,12 @@ IndexTTSApp.prototype.setupEventListeners = function() {
         });
 
         document.addEventListener('click', async (event) => {
-            const visualStoryboardButton = event.target.closest('#script-canvas-open-visuals-btn, #timeline-open-visuals-btn');
+            const visualStoryboardButton = event.target.closest('#script-canvas-open-visuals-btn, #timeline-open-visuals-btn, [data-open-visual-storyboard]');
             if (!visualStoryboardButton) return;
             event.preventDefault();
             try {
                 if (typeof this.openVisualStoryboard !== 'function') {
-                    await import(`./timelineVisuals.js?v=${window.__INDEXTTS_BUILD_VERSION || '2026-12-06-ui-polish-217'}`);
+                    await import(`./timelineVisuals.js?v=${window.__INDEXTTS_BUILD_VERSION || '2026-12-06-powerhouse-220'}`);
                 }
                 this.setupVisualStoryboardEvents?.();
                 await this.openVisualStoryboard?.();
@@ -49,6 +49,11 @@ IndexTTSApp.prototype.setupEventListeners = function() {
             }
 
             this.hideTimelineContextMenu?.();
+
+            const pacingPopover = document.getElementById('script-canvas-pacing-popover');
+            if (pacingPopover?.open && !pacingPopover.contains(event.target)) {
+                pacingPopover.open = false;
+            }
 
             const scriptCanvasCornerMenu = document.getElementById('script-canvas-corner-menu');
             if (
@@ -127,8 +132,14 @@ IndexTTSApp.prototype.setupEventListeners = function() {
             if (pageTarget) {
                 const pageName = pageTarget.dataset.openPage;
                 const tabName = pageTarget.dataset.openTab;
+                const forceHub = pageTarget.dataset.forceStudioHub === 'true';
+                const audioToolView = pageTarget.dataset.audioToolsView || '';
                 if (pageName === 'studio' && tabName) {
                     this.switchPage('studio', { targetTab: tabName });
+                } else if (pageName === 'studio' && forceHub) {
+                    this.switchPage('studio', { forceHub: true });
+                } else if (pageName === 'audio-tools' && audioToolView) {
+                    this.switchPage('audio-tools', { audioToolView });
                 } else {
                     this.switchPage(pageName);
                 }
@@ -365,6 +376,16 @@ IndexTTSApp.prototype.setupEventListeners = function() {
                 this.closeScriptCanvasSettingsModal();
             }
             if (event.key === 'Escape') {
+                const storyboardModal = document.getElementById('visual-storyboard-modal');
+                if (storyboardModal && (storyboardModal.classList.contains('show') || storyboardModal.getAttribute('aria-hidden') === 'false')) {
+                    event.preventDefault();
+                    if (typeof this.closeVisualStoryboard === 'function') {
+                        this.closeVisualStoryboard();
+                    } else {
+                        storyboardModal.classList.remove('show');
+                        storyboardModal.setAttribute('aria-hidden', 'true');
+                    }
+                }
                 this.hideTimelineContextMenu?.();
             }
             this.handleTimelineKeyboardCommand?.(event);

@@ -177,11 +177,37 @@ class ScriptAssistantService:
             return base_url[: -len("/v1")]
         return base_url
 
+    def _is_running_in_docker(self) -> bool:
+        return Path("/.dockerenv").exists()
+
+    def _resolve_portable_local_base_url(self, provider_id: str, base_url: str) -> str:
+        cleaned = self._normalize_base_url(base_url)
+        if provider_id != "draft-local-qwen" or not cleaned:
+            return cleaned
+
+        managed_default = self._normalize_base_url(
+            self.provider_map.get("draft-local-qwen", {}).get("base_url", "")
+        )
+        if not managed_default:
+            return cleaned
+
+        in_docker = self._is_running_in_docker()
+        lower = cleaned.lower()
+        if not in_docker and lower.startswith(("http://script-llm:8030", "https://script-llm:8030")):
+            return managed_default
+        if in_docker and lower.startswith(("http://127.0.0.1:8030", "http://localhost:8030")):
+            return managed_default
+        return cleaned
+
     def _get_request_base_url(self, config: Dict[str, Any]) -> str:
-        base_url = str(config.get("base_url") or "").rstrip("/")
+        provider_id = str(config.get("provider_id") or "").strip()
+        base_url = self._resolve_portable_local_base_url(
+            provider_id,
+            str(config.get("base_url") or "").rstrip("/"),
+        )
         if not self._is_lm_studio_local(config):
             return base_url
-        if not Path("/.dockerenv").exists():
+        if not self._is_running_in_docker():
             return base_url
 
         replacements = {
@@ -296,6 +322,7 @@ class ScriptAssistantService:
         base_url = self._normalize_base_url(base_url)
         if not base_url and preset.get("base_url"):
             base_url = self._normalize_base_url(preset["base_url"])
+        base_url = self._resolve_portable_local_base_url(provider_id, base_url)
 
         incoming_api_key = payload.get("api_key")
         clear_api_key = bool(payload.get("clear_api_key"))

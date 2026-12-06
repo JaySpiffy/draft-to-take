@@ -5,7 +5,7 @@ import {
     normalizeScriptCanvasLineMatchText,
     normalizeScriptCanvasTimelineSyncStateValue,
     safeScriptCanvasNumber,
-} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
+} from './scriptCanvasUtils.js?v=2026-12-06-powerhouse-220';
 
 IndexTTSApp.prototype.setScriptCanvasChapterTimelineSyncState = function(chapterId, state = null, { persist = false } = {}) {
     if (!chapterId) {

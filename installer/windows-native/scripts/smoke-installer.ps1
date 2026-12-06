@@ -71,11 +71,11 @@ foreach ($relative in $requiredRepoFiles) {
 }
 
 $iss = Get-Content -Raw -LiteralPath $issPath
-if ($iss -notmatch 'MyAppVersion "3\.0\.0"') {
-    throw "Native installer version does not match the current 3.0.0 release channel"
+if ($iss -notmatch 'MyAppVersion "3\.0\.1"') {
+    throw "Native installer version does not match the current 3.0.1 release channel"
 }
 $updateChannel = Get-Content -Raw -LiteralPath (Join-Path $repoRoot "installer\windows-native\update-channel.json") | ConvertFrom-Json
-if ($updateChannel.current_version -ne "3.0.0") {
+if ($updateChannel.current_version -ne "3.0.1") {
     throw "Native update channel version does not match the installer"
 }
 if ($iss -notmatch "PrivilegesRequired=lowest") {

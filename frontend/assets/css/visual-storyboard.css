@@ -44,10 +44,34 @@
 
 .visual-storyboard-body {
     display: grid;
-    grid-template-columns: minmax(360px, 1.2fr) minmax(280px, 0.82fr) minmax(330px, 1fr);
+    grid-template-columns: minmax(300px, 1.15fr) minmax(260px, 0.85fr) minmax(300px, 1fr);
     min-height: 0;
     flex: 1;
     overflow: hidden;
+}
+
+@media (max-width: 1120px) {
+    .visual-storyboard-body {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        overflow-y: auto;
+    }
+
+    .visual-storyboard-shot {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--border-color);
+    }
+}
+
+@media (max-width: 760px) {
+    .visual-storyboard-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .visual-storyboard-create {
+        border-left: 0;
+        border-top: 1px solid var(--border-color);
+    }
 }
 
 .visual-storyboard-library,

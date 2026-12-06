@@ -109,4 +109,33 @@ const workflowsCss = fs.readFileSync(
 assert.match(workflowsCss, /\.script-canvas-timeline-warnings\s*\{[\s\S]*?background:\s*var\(--surface-panel\)/);
 assert.match(workflowsCss, /body\.dark-mode\s+\.script-canvas-timeline-warnings\s*\{[\s\S]*?background:\s*var\(--surface-elevated\)/);
 
+// 4. Powerhouse UI simplification contracts (Settings tabs, Transcribe-first Audio Tools, Pacing popover, Offline WebMCP)
+const indexHtml = fs.readFileSync(path.join(__dirname, '..', '..', 'frontend', 'index.html'), 'utf8');
+const webmcpJs = fs.readFileSync(path.join(__dirname, '..', '..', 'frontend', 'src', 'modules', 'webmcp.js'), 'utf8');
+assert.equal(indexHtml.includes('id="home-onboarding-disclosure"'), true);
+assert.equal(indexHtml.includes('id="script-canvas-pacing-popover"'), true);
+assert.equal(indexHtml.includes('id="production-studio-project-select"'), true);
+assert.equal(indexHtml.includes('data-audio-tools-tab="transcribe"'), true);
+assert.equal(indexHtml.includes('data-audio-tools-tab="converter"'), true);
+assert.equal(indexHtml.includes('data-settings-tab="models"'), true);
+assert.equal(indexHtml.includes('data-settings-tab="writing"'), true);
+assert.equal(indexHtml.includes('data-settings-tab="appearance"'), true);
+assert.equal(indexHtml.includes('data-settings-tab="updates"'), true);
+assert.equal(indexHtml.includes('placeholder="trump_ready"'), false);
+assert.equal(indexHtml.includes('placeholder="Trump Lead"'), false);
+assert.match(webmcpJs, /External WebMCP loader disabled by default for offline studio startup/);
+assert.match(
+    workflowsCss,
+    /\.voice-library-tabs\.audio-tools-view-tabs,\s*\.voice-library-tabs\.app-settings-category-tabs\s*\{[\s\S]*?order:\s*-1;/,
+);
+const timelineVisualsJs = fs.readFileSync(path.join(__dirname, '..', '..', 'frontend', 'src', 'modules', 'timelineVisuals.js'), 'utf8');
+assert.match(
+    timelineVisualsJs,
+    /IndexTTSApp\.prototype\.openVisualStoryboard\s*=\s*async\s*function\(\)\s*\{\s*ensureTimelineState\(this\);\s*this\.setupVisualStoryboardEvents\?\.\(\);/,
+);
+const voiceLibraryBrowserJs = fs.readFileSync(path.join(__dirname, '..', '..', 'frontend', 'src', 'modules', 'voiceLibraryBrowser.js'), 'utf8');
+const projectStateJs = fs.readFileSync(path.join(__dirname, '..', '..', 'frontend', 'src', 'modules', 'projectState.js'), 'utf8');
+assert.equal(voiceLibraryBrowserJs.includes('Â·'), false);
+assert.equal(projectStateJs.includes('Ã¢'), false);
+
 console.log('[unit] Script Canvas quality polish contracts passed.');

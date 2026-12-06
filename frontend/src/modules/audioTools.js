@@ -26,6 +26,7 @@ const AUDIO_TOOLS_STATE_DEFAULTS = {
     audioToolJob: null,
     audioToolBusy: false,
     audioToolFormats: null,
+    activeAudioToolsView: 'transcribe',
 };
 
 const AUDIO_TOOLS_STATE_KEYS = Object.keys(AUDIO_TOOLS_STATE_DEFAULTS);
@@ -295,6 +296,30 @@ IndexTTSApp.prototype.downloadAudioToolZip = async function() {
     }
 };
 
+IndexTTSApp.prototype.setAudioToolsView = function(view = 'transcribe') {
+    const audioToolsState = ensureAudioToolsState(this);
+    const normalized = view === 'converter' ? 'converter' : 'transcribe';
+    audioToolsState.activeAudioToolsView = normalized;
+    if (typeof document === 'undefined') {
+        return normalized;
+    }
+    const page = document.getElementById('audio-tools-page');
+    if (page) {
+        page.dataset.audioToolsActiveView = normalized;
+    }
+    document.querySelectorAll('[data-audio-tools-tab]').forEach((tab) => {
+        const active = tab.dataset.audioToolsTab === normalized;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('[data-audio-tools-panel]').forEach((panel) => {
+        const active = panel.dataset.audioToolsPanel === normalized;
+        panel.classList.toggle('active', active);
+        panel.hidden = !active;
+    });
+    return normalized;
+};
+
 IndexTTSApp.prototype.setupAudioToolsEvents = function() {
     if (this.audioToolsEventsBound) {
         return;
@@ -309,6 +334,12 @@ IndexTTSApp.prototype.setupAudioToolsEvents = function() {
     });
 
     document.addEventListener('click', (event) => {
+        const tab = event.target.closest('[data-audio-tools-tab]');
+        if (tab) {
+            event.preventDefault();
+            this.setAudioToolsView?.(tab.dataset.audioToolsTab || 'transcribe');
+            return;
+        }
         const action = event.target.closest('[data-audio-tool-action]');
         if (!action) {
             return;

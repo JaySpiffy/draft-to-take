@@ -160,6 +160,9 @@ IndexTTSApp.prototype.getProductionStudioProjectId = function() {
 
 IndexTTSApp.prototype.loadProductionStudioWorkspace = async function({ force = false } = {}) {
     const state = this.productionStudioState;
+    if (!Array.isArray(this.timelineState?.timelineProjects) || !this.timelineState.timelineProjects.length) {
+        await Promise.resolve(this.loadTimelineProjects?.()).catch(() => {});
+    }
     const projectId = this.getProductionStudioProjectId();
     if (!state || !projectId) {
         this.resetProductionStudioWorkspaceState({ render: true });
@@ -619,9 +622,23 @@ IndexTTSApp.prototype.renderProductionStudioWorkspace = function() {
 
     const project = this.timelineState?.currentTimelineProject;
     const projectId = this.getProductionStudioProjectId();
+    const projectSelect = document.getElementById('production-studio-project-select');
     const projectPill = document.getElementById('production-studio-project-pill');
     const refreshButton = document.getElementById('production-studio-refresh-btn');
     const addButton = document.getElementById('production-studio-add-btn');
+    if (projectSelect) {
+        const projects = Array.isArray(this.timelineState?.timelineProjects) ? this.timelineState.timelineProjects : [];
+        const optionsMarkup = [
+            `<option value="">${projects.length ? 'Select a timeline project...' : 'No saved timeline projects yet'}</option>`,
+            ...projects.map((item) => {
+                const id = String(item?.project_id || '');
+                const label = item?.project_name || id || 'Untitled project';
+                return `<option value="${this.escapeHtml(id)}"${id === projectId ? ' selected' : ''}>${this.escapeHtml(label)}</option>`;
+            }),
+        ].join('');
+        projectSelect.innerHTML = optionsMarkup;
+        projectSelect.value = projectId || '';
+    }
     if (projectPill) projectPill.textContent = projectId ? (project?.project_name || 'Active project') : 'No active project';
     if (refreshButton) refreshButton.disabled = !projectId || state.loading;
     if (addButton) {

@@ -321,6 +321,7 @@ IndexTTSApp.prototype.loadVisualAssets = async function({ preserveSelection = tr
 
 IndexTTSApp.prototype.openVisualStoryboard = async function() {
     ensureTimelineState(this);
+    this.setupVisualStoryboardEvents?.();
     const timing = this.getSuggestedVisualTiming();
     const modal = document.getElementById('visual-storyboard-modal');
     modal?.classList.add('show');
@@ -826,5 +827,13 @@ IndexTTSApp.prototype.setupVisualStoryboardEvents = function() {
     });
     document.getElementById('visual-storyboard-modal')?.addEventListener('click', (event) => {
         if (event.target.id === 'visual-storyboard-modal') this.closeVisualStoryboard();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        const modal = document.getElementById('visual-storyboard-modal');
+        if (modal && (modal.classList.contains('show') || modal.getAttribute('aria-hidden') === 'false')) {
+            event.preventDefault();
+            this.closeVisualStoryboard();
+        }
     });
 };
