@@ -1,0 +1,56 @@
+# Isolated pyannote Community-1 worker.
+# pyannote.audio 4 requires NumPy 2 and Torch 2.8+, which must not replace the
+# IndexTTS2 backend's pinned dependency family.
+FROM nvidia/cuda:12.8.0-devel-ubuntu24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    python3-dev \
+    python3-pip \
+    python3-venv \
+    ffmpeg \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /opt/pyannote-venv
+ENV VIRTUAL_ENV=/opt/pyannote-venv
+ENV PATH="/opt/pyannote-venv/bin:${PATH}"
+
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel
+
+RUN python -m pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cu128 \
+    --extra-index-url https://pypi.org/simple \
+    torch==2.8.0+cu128 torchaudio==2.8.0+cu128
+
+RUN python -m pip install --no-cache-dir \
+    pyannote.audio==4.0.7 \
+    fastapi \
+    uvicorn \
+    pydantic \
+    "huggingface_hub>=0.36.0"
+
+COPY docker/pyannote_diarization_service.py ./docker/pyannote_diarization_service.py
+
+RUN mkdir -p /app/shared/data/transcriptions /app/shared/models/checkpoints/hf_cache
+
+ENV PYANNOTE_DIARIZATION_HOST=0.0.0.0
+ENV PYANNOTE_DIARIZATION_PORT=8085
+ENV PYANNOTE_DIARIZATION_DEVICE=auto
+ENV PYANNOTE_DIARIZATION_MODEL_ID=pyannote/speaker-diarization-community-1
+ENV PYANNOTE_DIARIZATION_MODEL_REVISION=3533c8cf8e369892e6b79ff1bf80f7b0286a54ee
+ENV PYANNOTE_DIARIZATION_SHARED_ROOT=/app/shared/data/transcriptions
+ENV PYANNOTE_METRICS_ENABLED=0
+ENV HF_HOME=/app/shared/models/checkpoints/hf_cache
+ENV HF_HUB_CACHE=/app/shared/models/checkpoints/hf_cache
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8085
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+    CMD /bin/sh -c "curl -fsS http://localhost:8085/health | grep -q '\"status\":\"ok\"'" || exit 1
+
+CMD ["python", "/app/docker/pyannote_diarization_service.py"]

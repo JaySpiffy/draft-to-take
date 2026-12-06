@@ -1,0 +1,52 @@
+Draft to Take
+Copyright 2026 JaySpiffy and Draft to Take Contributors
+
+Draft-to-Take-owned application code (including backend/api, frontend, docker
+orchestration, installer scripts, compliance manifests, and test suites) is
+licensed under the Apache License, Version 2.0 (see root LICENSE).
+
+-------------------------------------------------------------------------------
+Embedded Upstream IndexTTS2 Runtime (backend/indextts/ and indextts/)
+-------------------------------------------------------------------------------
+
+Portions of this repository under `backend/indextts/` and `indextts/` originate
+from the official IndexTTS / IndexTTS2 project (https://github.com/index-tts/index-tts)
+and remain subject to the bilibili Model Use License Agreement located at:
+
+  - backend/indextts/LICENSE
+  - backend/indextts/LICENSE_ZH.txt
+
+Required notice pursuant to Section 4.1(a) of the bilibili Model Use License Agreement:
+"Any modifications made to the original model in this Derivative Work are not
+endorsed, warranted, or guaranteed by the original right-holder of the original
+model, and the original right-holder disclaims all liability related to this
+Derivative Work."
+
+-------------------------------------------------------------------------------
+Additional Upstream Runtime Attributions Inside backend/indextts/
+-------------------------------------------------------------------------------
+
+- Hugging Face Transformers utilities (`backend/indextts/gpt/transformers_*.py`):
+  Copyright The HuggingFace Inc. team. Licensed under Apache-2.0.
+- NVIDIA BigVGAN (`backend/indextts/BigVGAN/`, `backend/indextts/s2mel/modules/bigvgan/`):
+  Copyright (c) 2024 NVIDIA CORPORATION. Licensed under the MIT License.
+- Amphion / MaskGCT & FAcodec (`backend/indextts/utils/maskgct/`, including small
+  upstream normalization/pitch-tracker runtime artifacts `wav2vec2bert_stats.pt`
+  and `bst.t7`):
+  Copyright (c) Amphion Contributors (open-mmlab/Amphion). Licensed under the MIT License.
+- Descript Audio Codec (`backend/indextts/s2mel/dac/`):
+  Copyright (c) Descript. Licensed under the MIT License.
+- OpenVoice & Tortoise-TTS derived modules:
+  Licensed under the MIT / Apache-2.0 Licenses respectively.
+
+-------------------------------------------------------------------------------
+External Model Weights (Never Bundled)
+-------------------------------------------------------------------------------
+
+Draft to Take does not bundle or redistribute pretrained AI model weights.
+Models downloaded by the user on their own machine (such as IndexTeam/IndexTTS-2,
+Qwen/Qwen3-8B-GGUF, k2-fsa/OmniVoice, OpenMOSS-Team/MOSS-SoundEffect-v2.0,
+ACE-Step/Ace-Step1.5, Systran/faster-whisper-large-v3-turbo, and
+speechbrain/spkrec-ecapa-voxceleb) are governed by each model publisher's own
+license terms. In particular, published `k2-fsa/OmniVoice` pretrained weights
+are non-commercial. See `LICENSE_SCOPE.md` and `THIRD_PARTY_NOTICES.md`.

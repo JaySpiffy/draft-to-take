@@ -1,71 +1,82 @@
 name: Bug report
-description: Report a Draft to Take beta failure or broken workflow.
+description: Report a reproducible app bug or regression.
 title: "[Bug]: "
-labels: ["bug", "beta"]
+labels:
+  - bug
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing Draft to Take. Do not upload private scripts, voices, tokens, or personal audio.
+        Thanks for reporting a bug.
+
+        Before filing:
+        - Make sure you are using the latest `main` or the latest release.
+        - If this is a startup problem, check the Docker-first setup docs in [docker/README.md](../docker/README.md).
+        - If this is a UI workflow problem, check the manual in [docs/manual/USER_MANUAL.md](../docs/manual/USER_MANUAL.md).
   - type: textarea
     id: summary
     attributes:
       label: What happened?
-      description: Describe the failure in a few sentences.
+      description: Describe the bug clearly and briefly.
+      placeholder: Script Canvas placed the lines, but Generate Audio never finished.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
+      description: Give the shortest set of steps needed to reproduce the problem.
       placeholder: |
-        1. Ran start.bat
-        2. Opened Script Canvas
-        3. Clicked ...
+        1. Run docker\start.bat
+        2. Open http://localhost:3000
+        3. Go to Studio -> Script Canvas
+        4. Place a scene on the timeline and click Generate Audio
+        5. See error
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: What did you expect?
+      label: What did you expect to happen?
+      placeholder: The selected Script Canvas lines should generate audio and appear on the timeline.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app is affected?
+      options:
+        - Studio / Script Canvas
+        - Voice Library
+        - Speaker Prep
+        - Timeline Editor
+        - Docker / Startup
+        - Models / Downloads
+        - Documentation
+        - Other
     validations:
       required: true
   - type: input
-    id: windows
+    id: version
     attributes:
-      label: Windows version
-      placeholder: Windows 11 23H2
-  - type: input
-    id: gpu
+      label: App version or commit
+      description: Release version, tag, or commit if known.
+      placeholder: v2.0.0
+  - type: textarea
+    id: environment
     attributes:
-      label: GPU and VRAM
-      placeholder: RTX 4090, 24GB
-  - type: input
-    id: ram
-    attributes:
-      label: System RAM
-      placeholder: 32GB
-  - type: input
-    id: docker
-    attributes:
-      label: Docker Desktop version
-  - type: dropdown
-    id: gpu_check
-    attributes:
-      label: Did Docker GPU detection pass?
-      options:
-        - "Yes"
-        - "No"
-        - "Not sure"
+      label: Environment
+      description: Include OS, GPU, and Docker details if relevant.
+      placeholder: |
+        Windows 11
+        NVIDIA RTX 3060 Ti
+        Docker Desktop 4.x
+        CUDA/NVIDIA container runtime working
+    validations:
+      required: true
   - type: textarea
     id: logs
     attributes:
-      label: Safe log excerpt
-      description: Paste only logs you are comfortable sharing publicly. Remove tokens, private paths, and private script text.
-      render: text
-  - type: checkboxes
-    id: diagnostics
-    attributes:
-      label: Diagnostics
-      options:
-        - label: I ran collect-diagnostics.bat and reviewed it for private information before sharing any excerpts.
+      label: Logs, screenshots, or console output
+      description: Paste any useful backend logs, browser errors, or screenshots.
+      render: shell

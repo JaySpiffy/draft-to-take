@@ -1,0 +1,43 @@
+FROM nvidia/cuda:12.8.1-runtime-ubuntu24.04
+
+ARG MOSS_SOURCE_REPO=https://github.com/OpenMOSS/MOSS-TTS.git
+ARG MOSS_SOURCE_REVISION=ad99ec5f26debf1d6c1a4dc8461b2bcb787ec9af
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PATH=/opt/venv/bin:$PATH \
+    TORCHDYNAMO_DISABLE=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        curl \
+        ffmpeg \
+        git \
+        libsndfile1 \
+        python3.12 \
+        python3.12-dev \
+        python3.12-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3.12 -m venv /opt/venv \
+    && python -m pip install --upgrade pip setuptools wheel
+
+RUN git clone --filter=blob:none "${MOSS_SOURCE_REPO}" /opt/MOSS-TTS \
+    && git -C /opt/MOSS-TTS checkout "${MOSS_SOURCE_REVISION}" \
+    && python -m pip install \
+        --extra-index-url https://download.pytorch.org/whl/cu128 \
+        "/opt/MOSS-TTS/moss_soundeffect_v2[torch-cu128]" \
+    && python -m pip install "fastapi>=0.115,<1" "uvicorn[standard]>=0.32,<1"
+
+WORKDIR /app
+COPY docker/sound_service_common.py /app/sound_service_common.py
+COPY docker/moss_sfx_service.py /app/moss_sfx_service.py
+
+EXPOSE 8020
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=5 \
+    CMD curl -fsS http://127.0.0.1:8020/health || exit 1
+
+CMD ["python", "/app/moss_sfx_service.py"]

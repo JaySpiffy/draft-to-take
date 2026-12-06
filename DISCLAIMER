@@ -1,0 +1,37 @@
+Draft to Take Safety Disclaimer
+
+Draft to Take is a local voice-production application. It can help users prepare
+speaker prompts, generate speech, and export mixes. Users are responsible for
+how they use the app, the models it runs, and any outputs they create.
+
+Use Draft to Take only with audio, voices, scripts, and outputs that you have
+the legal right to use.
+
+Do not use Draft to Take to:
+
+- clone or imitate a voice without authorization
+- impersonate another person
+- mislead people about who is speaking
+- commit fraud, harassment, abuse, or defamation
+- violate privacy, publicity, copyright, trademark, data-protection, or other
+  rights
+- create or distribute unlawful content
+- deploy the app in medical, legal, financial, safety-critical, surveillance,
+  military, or other high-risk settings without independent compliance review
+
+Generated audio can be wrong, unstable, or misleading. Voice similarity and
+audio quality depend heavily on the user's source clips, local models, settings,
+and hardware. The automatic quality judge is a triage helper, not a guarantee.
+
+Draft to Take does not bundle private speaker files, generated outputs, or model
+weights. Users who download or run third-party models must follow the applicable
+third-party model licenses and terms.
+
+See:
+
+- `LICENSE_SCOPE.md`
+- `THIRD_PARTY_NOTICES.md`
+- `LICENSE`
+- `LICENSE_ZH.txt`
+
+Last updated: 2026-04-26

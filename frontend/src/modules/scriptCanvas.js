@@ -1,0 +1,19 @@
+// Script Canvas entry point. Domain modules extend IndexTTSApp at load time.
+import './scriptCanvasTimelineSync.js';
+import './scriptCanvasTimelinePlacementActions.js';
+import './scriptCanvasTimelineAudioActions.js';
+import './scriptCanvasTimelineEditing.js';
+import './scriptCanvasVisualPlanning.js';
+import './scriptCanvasTimelineSummaryView.js';
+import './scriptCanvasLineTakesView.js';
+import './scriptCanvasStructure.js';
+import './scriptCanvasEmotionState.js';
+import './scriptCanvasMarkdownImport.js';
+import './scriptCanvasBookImport.js';
+import './scriptCanvasAssistantUi.js';
+import './scriptCanvasAssistantWorkflow.js';
+import './scriptCanvasEpisodeBuilder.js';
+import './scriptCanvasCoreControls.js';
+import './scriptCanvasVoiceAssignments.js';
+import './scriptCanvasCastBrowser.js';
+import './scriptCanvasEditingState.js';

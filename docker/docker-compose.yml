@@ -1,0 +1,396 @@
+﻿# Draft to Take Docker Compose Stack
+# Usage: docker compose up -d
+
+name: draft-to-take
+
+services:
+  # Backend service - FastAPI with TTS engine
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+      args:
+        INSTALL_DEEPSPEED: ${INDTEXTS_INSTALL_DEEPSPEED:-true}
+    container_name: draft-to-take-backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_BACKEND_HOST_PORT:-8001}:8000"
+    volumes:
+      # Use local project data directly so Docker can run against the same
+      # models and user assets you already have on disk.
+      - "${DRAFT_TO_TAKE_MODELS_ROOT:-${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/models}:/app/shared/models"
+      - "${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/audio:/app/shared/audio"
+      - "${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/data:/app/shared/data"
+      - "${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/images:/app/shared/images"
+      - "${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/video:/app/shared/video"
+      - draft-to-take-torch-extensions:/root/.cache/torch_extensions
+      - draft-to-take-deepfilter-cache:/root/.cache/DeepFilterNet
+      - draft-to-take-triton-cache:/root/.triton
+    environment:
+      INDTEXTS_HOST: 0.0.0.0
+      INDTEXTS_PORT: 8000
+      INDTEXTS_USE_GPU: ${INDTEXTS_USE_GPU:-true}
+      INDTEXTS_DEVICE: ${INDTEXTS_DEVICE:-auto}
+      INDTEXTS_USE_FP16: ${INDTEXTS_USE_FP16:-auto}
+      INDTEXTS_USE_DEEPSPEED: ${INDTEXTS_USE_DEEPSPEED:-true}
+      INDTEXTS_SPEAKER_ANALYSIS_DEVICE: ${INDTEXTS_SPEAKER_ANALYSIS_DEVICE:-cpu}
+      INDTEXTS_AUTO_DOWNLOAD_MODELS: ${INDTEXTS_AUTO_DOWNLOAD_MODELS:-true}
+      INDTEXTS_MODEL_REPO: ${INDTEXTS_MODEL_REPO:-IndexTeam/IndexTTS-2}
+      INDTEXTS_MODEL_REVISION: ${INDTEXTS_MODEL_REVISION:-740dcaff396282ffb241903d150ac011cd4b1ede}
+      INDTEXTS_DEBUG: ${INDTEXTS_DEBUG:-false}
+      INDTEXTS_OMNIVOICE_SERVICE_URL: ${INDTEXTS_OMNIVOICE_SERVICE_URL:-http://omnivoice:8010}
+      INDTEXTS_OMNIVOICE_SERVICE_TIMEOUT: ${INDTEXTS_OMNIVOICE_SERVICE_TIMEOUT:-10}
+      INDTEXTS_QWEN_VOICE_SERVICE_URL: ${INDTEXTS_QWEN_VOICE_SERVICE_URL:-http://qwen-voice:8055}
+      INDTEXTS_QWEN_VOICE_SERVICE_TIMEOUT: ${INDTEXTS_QWEN_VOICE_SERVICE_TIMEOUT:-900}
+      INDTEXTS_COSY_DIALOGUE_SERVICE_URL: ${INDTEXTS_COSY_DIALOGUE_SERVICE_URL:-http://cosy-dialogue:8065}
+      INDTEXTS_COSY_DIALOGUE_SERVICE_TIMEOUT: ${INDTEXTS_COSY_DIALOGUE_SERVICE_TIMEOUT:-900}
+      INDTEXTS_QWEN_DIALOGUE_SERVICE_URL: ${INDTEXTS_QWEN_DIALOGUE_SERVICE_URL:-http://qwen-dialogue:8075}
+      INDTEXTS_QWEN_DIALOGUE_SERVICE_TIMEOUT: ${INDTEXTS_QWEN_DIALOGUE_SERVICE_TIMEOUT:-900}
+      INDTEXTS_PYANNOTE_DIARIZATION_SERVICE_URL: ${INDTEXTS_PYANNOTE_DIARIZATION_SERVICE_URL:-}
+      INDTEXTS_PYANNOTE_DIARIZATION_SERVICE_TIMEOUT: ${INDTEXTS_PYANNOTE_DIARIZATION_SERVICE_TIMEOUT:-900}
+      INDTEXTS_SCRIPT_LLM_SERVICE_URL: ${INDTEXTS_SCRIPT_LLM_SERVICE_URL:-http://script-llm:8030}
+      INDTEXTS_SCRIPT_LLM_SERVICE_TIMEOUT: ${INDTEXTS_SCRIPT_LLM_SERVICE_TIMEOUT:-180}
+      INDTEXTS_SCRIPT_LLM_LOAD_TIMEOUT_SECONDS: ${INDTEXTS_SCRIPT_LLM_LOAD_TIMEOUT_SECONDS:-330}
+      INDTEXTS_SFX_SERVICE_URL: ${INDTEXTS_SFX_SERVICE_URL:-http://sfx:8020}
+      INDTEXTS_MUSIC_SERVICE_URL: ${INDTEXTS_MUSIC_SERVICE_URL:-http://music:8040}
+      INDTEXTS_SFX_SERVICE_TIMEOUT: ${INDTEXTS_SFX_SERVICE_TIMEOUT:-900}
+      INDTEXTS_SFX_AUTO_UNLOAD_AFTER_GENERATION: ${INDTEXTS_SFX_AUTO_UNLOAD_AFTER_GENERATION:-true}
+      INDTEXTS_VRAM_GUARD_ENABLED: ${INDTEXTS_VRAM_GUARD_ENABLED:-true}
+      INDTEXTS_VRAM_GUARD_TTS_MIN_FREE_MB: ${INDTEXTS_VRAM_GUARD_TTS_MIN_FREE_MB:-4096}
+      INDTEXTS_VRAM_GUARD_LLM_MIN_FREE_MB: ${INDTEXTS_VRAM_GUARD_LLM_MIN_FREE_MB:-2048}
+      INDTEXTS_VRAM_GUARD_SFX_MIN_FREE_MB: ${INDTEXTS_VRAM_GUARD_SFX_MIN_FREE_MB:-4096}
+      INDTEXTS_VRAM_GUARD_MUSIC_MIN_FREE_MB: ${INDTEXTS_VRAM_GUARD_MUSIC_MIN_FREE_MB:-4096}
+      INDTEXTS_VRAM_GUARD_WAIT_TIMEOUT_SECONDS: ${INDTEXTS_VRAM_GUARD_WAIT_TIMEOUT_SECONDS:-120}
+      INDTEXTS_VRAM_GUARD_POLL_SECONDS: ${INDTEXTS_VRAM_GUARD_POLL_SECONDS:-2}
+      INDTEXTS_VRAM_GUARD_UNLOAD_IDLE_LM_STUDIO: ${INDTEXTS_VRAM_GUARD_UNLOAD_IDLE_LM_STUDIO:-true}
+      INDTEXTS_VRAM_GUARD_UNLOAD_MANUAL_LM_STUDIO: ${INDTEXTS_VRAM_GUARD_UNLOAD_MANUAL_LM_STUDIO:-false}
+      HF_HOME: /app/shared/models/checkpoints/hf_cache
+      HF_HUB_CACHE: /app/shared/models/checkpoints/hf_cache
+      HF_TOKEN: ${HF_TOKEN:-}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health | grep -q '\"status\":\"healthy\"'"]
+      interval: 30s
+      timeout: 30s
+      retries: 3
+      start_period: 900s
+    networks:
+      - draft-to-take-network
+
+  # Optional managed Qwen/llama.cpp script writer.
+  # Draft to Take talks to this through an OpenAI-compatible /v1 endpoint and
+  # uses /api/v1/models/load|unload for VRAM-aware model lifecycle control.
+  script-llm:
+    profiles: ["llm"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.llm
+    container_name: draft-to-take-script-llm
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_SCRIPT_LLM_HOST_PORT:-8030}:8030"
+    volumes:
+      - "${DRAFT_TO_TAKE_MODELS_ROOT:-${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/models}:/app/shared/models"
+      - draft-to-take-script-llm-cache:/root/.cache
+    environment:
+      SCRIPT_LLM_HOST: 0.0.0.0
+      SCRIPT_LLM_PORT: 8030
+      SCRIPT_LLM_INNER_PORT: 8031
+      SCRIPT_LLM_MODEL_ROOT: ${SCRIPT_LLM_MODEL_ROOT:-/app/shared/models/llm}
+      SCRIPT_LLM_DEFAULT_MODEL: ${SCRIPT_LLM_DEFAULT_MODEL:-}
+      SCRIPT_LLM_AUTO_LOAD: ${SCRIPT_LLM_AUTO_LOAD:-true}
+      SCRIPT_LLM_AUTO_DOWNLOAD: ${SCRIPT_LLM_AUTO_DOWNLOAD:-true}
+      SCRIPT_LLM_MODEL_REPO_ID: ${SCRIPT_LLM_MODEL_REPO_ID:-Qwen/Qwen3-8B-GGUF}
+      SCRIPT_LLM_MODEL_REVISION: ${SCRIPT_LLM_MODEL_REVISION:-7c41481f57cb95916b40956ab2f0b139b296d974}
+      SCRIPT_LLM_MODEL_FILENAME: ${SCRIPT_LLM_MODEL_FILENAME:-Qwen3-8B-Q4_K_M.gguf}
+      SCRIPT_LLM_CTX_SIZE: ${SCRIPT_LLM_CTX_SIZE:-10000}
+      SCRIPT_LLM_GPU_LAYERS: ${SCRIPT_LLM_GPU_LAYERS:--1}
+      SCRIPT_LLM_PARALLEL: ${SCRIPT_LLM_PARALLEL:-1}
+      SCRIPT_LLM_LOAD_TIMEOUT_SECONDS: ${SCRIPT_LLM_LOAD_TIMEOUT_SECONDS:-300}
+      SCRIPT_LLM_REQUEST_TIMEOUT_SECONDS: ${SCRIPT_LLM_REQUEST_TIMEOUT_SECONDS:-180}
+      SCRIPT_LLM_DISABLE_THINKING: ${SCRIPT_LLM_DISABLE_THINKING:-true}
+      SCRIPT_LLM_EXTRA_ARGS: ${SCRIPT_LLM_EXTRA_ARGS:-}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8030/health | grep -q '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - draft-to-take-network
+
+  # Research-only OmniVoice reusable voice forge. The published pretrained
+  # weights are non-commercial; never enable this profile in a commercial build.
+  # This intentionally lives outside the main backend so OmniVoice dependency
+  # versions cannot replace the IndexTTS2-pinned Python stack.
+  omnivoice:
+    profiles: ["omnivoice"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.omnivoice
+    container_name: draft-to-take-omnivoice
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_OMNIVOICE_HOST_PORT:-8010}:8010"
+    volumes:
+      - "${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/audio:/app/shared/audio"
+      - "${DRAFT_TO_TAKE_MODELS_ROOT:-${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/models}:/app/shared/models"
+      - draft-to-take-omnivoice-cache:/root/.cache
+    environment:
+      OMNIVOICE_HOST: 0.0.0.0
+      OMNIVOICE_PORT: 8010
+      OMNIVOICE_DEVICE: ${OMNIVOICE_DEVICE:-auto}
+      OMNIVOICE_MODEL_ID: ${OMNIVOICE_MODEL_ID:-k2-fsa/OmniVoice}
+      OMNIVOICE_MODEL_REVISION: ${OMNIVOICE_MODEL_REVISION:-c5fdb5ccb189668d56333f77ba2629f4cd7535f4}
+      OMNIVOICE_AUTO_DOWNLOAD: ${OMNIVOICE_AUTO_DOWNLOAD:-true}
+      OMNIVOICE_DOWNLOAD_ON_START: ${OMNIVOICE_DOWNLOAD_ON_START:-true}
+      HF_HOME: /app/shared/models/checkpoints/hf_cache
+      HF_HUB_CACHE: /app/shared/models/checkpoints/hf_cache
+      HF_TOKEN: ${HF_TOKEN:-}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8010/health | grep -q '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    networks:
+      - draft-to-take-network
+
+  # Commercially usable free-form Voice Designer. The official Qwen runtime
+  # is isolated because it pins a different transformers stack from IndexTTS2.
+  # Model weights download into the shared Hugging Face cache on first use.
+  qwen-voice:
+    profiles: ["qwen-voice"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.qwen-voice
+    container_name: draft-to-take-qwen-voice
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_QWEN_VOICE_HOST_PORT:-8055}:8055"
+    volumes:
+      - "${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/audio:/app/shared/audio"
+      - "${DRAFT_TO_TAKE_MODELS_ROOT:-${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/models}:/app/shared/models"
+    environment:
+      QWEN_VOICE_HOST: 0.0.0.0
+      QWEN_VOICE_PORT: 8055
+      QWEN_VOICE_DEVICE: ${QWEN_VOICE_DEVICE:-auto}
+      QWEN_VOICE_MODEL_ID: ${QWEN_VOICE_MODEL_ID:-Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign}
+      QWEN_VOICE_MODEL_REVISION: ${QWEN_VOICE_MODEL_REVISION:-5ecdb67327fd37bb2e042aab12ff7391903235d3}
+      QWEN_VOICE_AUTO_DOWNLOAD: ${QWEN_VOICE_AUTO_DOWNLOAD:-true}
+      QWEN_VOICE_DOWNLOAD_ON_START: ${QWEN_VOICE_DOWNLOAD_ON_START:-false}
+      HF_HOME: /app/shared/models/checkpoints/hf_cache
+      HF_HUB_CACHE: /app/shared/models/checkpoints/hf_cache
+      HF_TOKEN: ${HF_TOKEN:-}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8055/health | grep -q '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - draft-to-take-network
+
+  # Qwen3-TTS Base clones prepared reference voices for dialogue. It is a
+  # separate engine from VoiceDesign and deliberately exposes reference-style
+  # conditioning rather than authored emotion vectors or instructions.
+  qwen-dialogue:
+    profiles: ["qwen-dialogue"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.qwen-dialogue
+    container_name: draft-to-take-qwen-dialogue
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_QWEN_DIALOGUE_HOST_PORT:-8075}:8075"
+    volumes:
+      - "${DRAFT_TO_TAKE_MODELS_ROOT:-${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/models}:/app/shared/models"
+    environment:
+      QWEN_DIALOGUE_HOST: 0.0.0.0
+      QWEN_DIALOGUE_PORT: 8075
+      QWEN_DIALOGUE_DEVICE: ${QWEN_DIALOGUE_DEVICE:-auto}
+      QWEN_DIALOGUE_MODEL_ID: ${QWEN_DIALOGUE_MODEL_ID:-Qwen/Qwen3-TTS-12Hz-0.6B-Base}
+      QWEN_DIALOGUE_MODEL_REVISION: ${QWEN_DIALOGUE_MODEL_REVISION:-5d83992436eae1d760afd27aff78a71d676296fc}
+      QWEN_DIALOGUE_AUTO_DOWNLOAD: ${QWEN_DIALOGUE_AUTO_DOWNLOAD:-true}
+      QWEN_DIALOGUE_DOWNLOAD_ON_START: ${QWEN_DIALOGUE_DOWNLOAD_ON_START:-false}
+      HF_HOME: /app/shared/models/checkpoints/hf_cache
+      HF_HUB_CACHE: /app/shared/models/checkpoints/hf_cache
+      HF_TOKEN: ${HF_TOKEN:-}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8075/health | grep -q '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - draft-to-take-network
+
+  # Optional production-dialogue alternative. CosyVoice3 is isolated from the
+  # IndexTTS2 backend and downloads its pinned model into the shared cache only
+  # when the user enables/selects this profile.
+  cosy-dialogue:
+    profiles: ["cosy-dialogue"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.cosy-dialogue
+      args:
+        COSY_SOURCE_REVISION: ${COSY_SOURCE_REVISION:-074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc}
+    container_name: draft-to-take-cosy-dialogue
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_COSY_DIALOGUE_HOST_PORT:-8065}:8065"
+    volumes:
+      - "${DRAFT_TO_TAKE_MODELS_ROOT:-${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/models}:/app/shared/models"
+    environment:
+      COSY_DIALOGUE_HOST: 0.0.0.0
+      COSY_DIALOGUE_PORT: 8065
+      COSY_DIALOGUE_DEVICE: ${COSY_DIALOGUE_DEVICE:-auto}
+      COSY_DIALOGUE_MODEL_ID: ${COSY_DIALOGUE_MODEL_ID:-FunAudioLLM/Fun-CosyVoice3-0.5B-2512}
+      COSY_DIALOGUE_MODEL_REVISION: ${COSY_DIALOGUE_MODEL_REVISION:-29e01c4e8d000f4bcd70751be16fa94bf3d85a18}
+      COSY_DIALOGUE_SOURCE_REVISION: ${COSY_SOURCE_REVISION:-074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc}
+      COSY_DIALOGUE_AUTO_DOWNLOAD: ${COSY_DIALOGUE_AUTO_DOWNLOAD:-true}
+      COSY_DIALOGUE_DOWNLOAD_ON_START: ${COSY_DIALOGUE_DOWNLOAD_ON_START:-false}
+      HF_HOME: /app/shared/models/checkpoints/hf_cache
+      HF_HUB_CACHE: /app/shared/models/checkpoints/hf_cache
+      HF_TOKEN: ${HF_TOKEN:-}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8065/health | grep -q '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - draft-to-take-network
+
+  # Commercial-safe SFX and ambience worker. MOSS has a pinned, isolated
+  # Python/Torch runtime so it cannot alter the IndexTTS2 backend environment.
+  sfx:
+    profiles: ["sfx"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.moss-sfx
+      args:
+        MOSS_SOURCE_REVISION: ${MOSS_SOURCE_REVISION:-ad99ec5f26debf1d6c1a4dc8461b2bcb787ec9af}
+    container_name: draft-to-take-sfx
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_SFX_HOST_PORT:-8020}:8020"
+    volumes:
+      - "${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/audio:/app/shared/audio"
+      - "${DRAFT_TO_TAKE_MODELS_ROOT:-${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/models}:/app/shared/models"
+    environment:
+      MOSS_SFX_HOST: 0.0.0.0
+      MOSS_SFX_PORT: 8020
+      MOSS_SFX_DEVICE: ${MOSS_SFX_DEVICE:-cuda}
+      MOSS_SFX_MODEL_ID: ${MOSS_SFX_MODEL_ID:-OpenMOSS-Team/MOSS-SoundEffect-v2.0}
+      MOSS_SFX_MODEL_REVISION: ${MOSS_SFX_MODEL_REVISION:-e35df4d82fbe87fcd5d14e5d100e349c0c3c076d}
+      MOSS_SFX_MODEL_CACHE: /app/shared/models/moss-sfx
+      MOSS_SFX_INFERENCE_STEPS: ${MOSS_SFX_INFERENCE_STEPS:-100}
+      MOSS_SFX_CFG_SCALE: ${MOSS_SFX_CFG_SCALE:-4.0}
+      MOSS_SFX_AUTO_UNLOAD_AFTER_GENERATION: ${INDTEXTS_SFX_AUTO_UNLOAD_AFTER_GENERATION:-true}
+      HF_TOKEN: ${HF_TOKEN:-}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8020/health | grep -q '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - draft-to-take-network
+
+  # Commercial-safe instrumental music worker. ACE-Step is separate from MOSS
+  # because the projects pin different Python and PyTorch environments.
+  music:
+    profiles: ["music"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.ace-music
+      args:
+        ACE_SOURCE_REVISION: ${ACE_SOURCE_REVISION:-6d467e4b5081ccb0abf1ec1bf4fdf9051a2d34b0}
+    container_name: draft-to-take-music
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_MUSIC_HOST_PORT:-8040}:8040"
+    volumes:
+      - "${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/audio:/app/shared/audio"
+      - "${DRAFT_TO_TAKE_MODELS_ROOT:-${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/models}:/app/shared/models"
+    environment:
+      ACE_MUSIC_HOST: 0.0.0.0
+      ACE_MUSIC_PORT: 8040
+      ACE_MUSIC_DEVICE: ${ACE_MUSIC_DEVICE:-cuda}
+      ACE_MUSIC_MODEL_ID: ${ACE_MUSIC_MODEL_ID:-ACE-Step/Ace-Step1.5}
+      ACE_MUSIC_MODEL_REVISION: ${ACE_MUSIC_MODEL_REVISION:-19671f406d603126926c1b7e2adc169acbcade22}
+      ACE_MUSIC_MODEL_NAME: ${ACE_MUSIC_MODEL_NAME:-acestep-v15-turbo}
+      ACE_MUSIC_INFERENCE_STEPS: ${ACE_MUSIC_INFERENCE_STEPS:-8}
+      ACE_MUSIC_AUTO_UNLOAD_AFTER_GENERATION: ${INDTEXTS_SFX_AUTO_UNLOAD_AFTER_GENERATION:-true}
+      ACESTEP_CHECKPOINTS_DIR: /app/shared/models/ace-step
+      HF_TOKEN: ${HF_TOKEN:-}
+    shm_size: "2gb"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8040/health | grep -q '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - draft-to-take-network
+
+  # Optional full speaker-diarization worker. Community-1 is gated, so this
+  # profile remains off until the user accepts the upstream conditions and
+  # supplies HF_TOKEN. Its NumPy/Torch family is isolated from IndexTTS2.
+  pyannote-diarization:
+    profiles: ["pyannote"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.pyannote-diarization
+    container_name: draft-to-take-pyannote-diarization
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_PYANNOTE_DIARIZATION_HOST_PORT:-8085}:8085"
+    volumes:
+      - "${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/data:/app/shared/data:ro"
+      - "${DRAFT_TO_TAKE_MODELS_ROOT:-${DRAFT_TO_TAKE_SHARED_ROOT:-../shared}/models}:/app/shared/models"
+    environment:
+      PYANNOTE_DIARIZATION_HOST: 0.0.0.0
+      PYANNOTE_DIARIZATION_PORT: 8085
+      PYANNOTE_DIARIZATION_DEVICE: ${PYANNOTE_DIARIZATION_DEVICE:-auto}
+      PYANNOTE_DIARIZATION_MODEL_ID: ${PYANNOTE_DIARIZATION_MODEL_ID:-pyannote/speaker-diarization-community-1}
+      PYANNOTE_DIARIZATION_MODEL_REVISION: ${PYANNOTE_DIARIZATION_MODEL_REVISION:-3533c8cf8e369892e6b79ff1bf80f7b0286a54ee}
+      PYANNOTE_DIARIZATION_SHARED_ROOT: /app/shared/data/transcriptions
+      PYANNOTE_METRICS_ENABLED: ${PYANNOTE_METRICS_ENABLED:-0}
+      HF_HOME: /app/shared/models/checkpoints/hf_cache
+      HF_HUB_CACHE: /app/shared/models/checkpoints/hf_cache
+      HF_TOKEN: ${HF_TOKEN:-}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8085/health | grep -q '\"status\":\"ok\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - draft-to-take-network
+
+  # Frontend service - Nginx static file server
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: draft-to-take-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${INDTEXTS_FRONTEND_HOST_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - draft-to-take-network
+
+networks:
+  draft-to-take-network:
+    driver: bridge
+
+volumes:
+  draft-to-take-deepfilter-cache:
+  draft-to-take-omnivoice-cache:
+  draft-to-take-script-llm-cache:
+  draft-to-take-torch-extensions:
+  draft-to-take-triton-cache:

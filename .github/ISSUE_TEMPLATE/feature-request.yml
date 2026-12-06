@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest an improvement or new workflow feature.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: It is hard to keep continuity while generating a long Script Canvas episode.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      placeholder: A Script Canvas continuity panel that summarizes previous scenes before drafting the next one.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area does this relate to?
+      options:
+        - Studio / Script Canvas
+        - Voice Library
+        - Speaker Prep
+        - Timeline Editor
+        - Docker / Startup
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Why would this help?
+      placeholder: It would make long-form drafting safer and reduce continuity mistakes.

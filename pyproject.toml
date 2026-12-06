@@ -1,0 +1,116 @@
+[project]
+name = "draft-to-take"
+version = "0.1.0a0"
+description = "Draft to Take, a local-first voice studio built on top of the official IndexTTS2 models"
+authors = [{ name = "Draft to Take Maintainers" }]
+license = "Apache-2.0 AND LicenseRef-Bilibili-IndexTTS2"
+license-files = ["LICENSE", "NOTICE", "LICENSE_SCOPE.md", "THIRD_PARTY_NOTICES.md"]
+readme = "README.md"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+
+  "Natural Language :: English",
+
+  "Programming Language :: Python :: 3",
+
+  "Operating System :: OS Independent",
+]
+requires-python = ">=3.10"
+dependencies = [
+  "accelerate==1.8.1",
+  "cn2an==0.5.22",
+  "cython==3.0.7",
+  "deepfilternet==0.5.6",
+  "descript-audiotools==0.7.2",
+  "einops>=0.8.1",
+  "ffmpeg-python==0.2.0",
+  "faster-whisper==1.2.1",
+  "g2p-en==2.1.0",
+  "huggingface_hub>=0.36.0",
+  "jieba==0.42.1",
+  "json5==0.10.0",
+  "keras==2.9.0",
+  "librosa==0.10.2.post1",
+  "matplotlib==3.8.2",
+  "modelscope==1.27.0",
+  "munch==4.0.0",
+  "numba==0.58.1",
+  "numpy==1.26.2",
+  "omegaconf>=2.3.0",
+  "opencv-python==4.9.0.80",
+  "pandas==2.3.2",
+  "safetensors==0.5.2",
+  "sentencepiece>=0.2.1",
+  "speechbrain>=1.0.3",
+  "pydub>=0.25.1",
+  "tensorboard==2.9.1",
+  "textstat>=0.7.10",
+  "tokenizers==0.21.0",
+  "torch==2.8.*",
+  "torchaudio==2.8.*",
+  "tqdm>=4.67.1",
+  "transformers==4.52.1",
+  # Use "wetext" on Windows/Mac, otherwise "WeTextProcessing" on Linux.
+  "wetext>=0.0.9; sys_platform != 'linux'",
+  "WeTextProcessing; sys_platform == 'linux'",
+  "moviepy>=1.0.3",
+  "noisereduce>=1.0.0",
+  "scipy>=1.15.3",
+  "python-multipart>=0.0.20",
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "pydantic-settings>=2.0.0",
+]
+
+[project.optional-dependencies]
+webui = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "pydantic-settings>=2.0.0",
+]
+deepspeed = [
+  "deepspeed==0.17.1",
+]
+test = [
+  "pytest>=8.3,<9",
+]
+
+[project.urls]
+UpstreamIndexTTSHomepage = "https://github.com/index-tts/index-tts"
+UpstreamIndexTTSModel = "https://huggingface.co/IndexTeam/IndexTTS-2"
+OptionalOmniVoiceModel = "https://huggingface.co/k2-fsa/OmniVoice"
+
+[project.scripts]
+# Set the installed binary names and entry points.
+indextts = "indextts.cli:main"
+
+[build-system]
+# How to build the project as a CLI tool or PyPI package.
+# NOTE: Docker is the primary runtime path for this project.
+requires = ["hatchling >= 1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend", "indextts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/backend"]
+filterwarnings = [
+  "ignore:builtin type SwigPyPacked has no __module__ attribute:DeprecationWarning",
+  "ignore:builtin type SwigPyObject has no __module__ attribute:DeprecationWarning",
+  "ignore:builtin type swigvarlink has no __module__ attribute:DeprecationWarning",
+]
+norecursedirs = [
+  ".git",
+  ".pytest_cache",
+  "frontend",
+  "indextts",
+  "shared",
+  "tools",
+]

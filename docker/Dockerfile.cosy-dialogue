@@ -1,0 +1,79 @@
+# Optional CosyVoice3 production-dialogue sidecar.
+# The source and model revisions are pinned; model weights download to the
+# user's shared cache and are not bundled into the image.
+FROM nvidia/cuda:12.8.0-devel-ubuntu22.04
+
+ARG COSY_SOURCE_REVISION=074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc
+
+ENV DEBIAN_FRONTEND=noninteractive
+WORKDIR /opt
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    python3-dev \
+    python3-pip \
+    python3-venv \
+    build-essential \
+    curl \
+    ffmpeg \
+    git \
+    git-lfs \
+    libsox-dev \
+    sox \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /opt/cosy-dialogue-venv
+ENV VIRTUAL_ENV=/opt/cosy-dialogue-venv
+ENV PATH="/opt/cosy-dialogue-venv/bin:${PATH}"
+
+RUN python -m pip install --no-cache-dir --upgrade pip "setuptools<81" wheel
+RUN python -m pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cu128 \
+    --extra-index-url https://pypi.org/simple \
+    torch==2.8.0+cu128 torchaudio==2.8.0+cu128
+
+RUN git lfs install && \
+    git clone --recursive https://github.com/FunAudioLLM/CosyVoice.git /opt/CosyVoice && \
+    cd /opt/CosyVoice && \
+    git checkout "${COSY_SOURCE_REVISION}" && \
+    git submodule sync --recursive && \
+    git submodule update --init --recursive
+
+# Keep CosyVoice isolated while using the CUDA/PyTorch build needed by current
+# NVIDIA hardware. TensorRT, DeepSpeed, and the upstream old Torch pins are not
+# needed by this worker's standard inference path.
+RUN grep -Ev '^(--extra-index-url|deepspeed==|tensorrt|torch==|torchaudio==|openai-whisper==)' \
+        /opt/CosyVoice/requirements.txt > /tmp/cosy-requirements.txt && \
+    python -m pip install --no-cache-dir pynini==2.1.5 && \
+    python -m pip install --no-cache-dir -r /tmp/cosy-requirements.txt && \
+    python -m pip install --no-cache-dir more-itertools numba tiktoken && \
+    python -m pip install --no-cache-dir --no-build-isolation --no-deps openai-whisper==20231117 && \
+    python -m pip install --no-cache-dir "huggingface_hub>=0.36.0" && \
+    python -c "import torch, torchaudio; assert torch.__version__.startswith('2.8.0'); assert torchaudio.__version__.startswith('2.8.0')" && \
+    rm -f /tmp/cosy-requirements.txt
+
+ENV PYTHONPATH="/opt/CosyVoice:/opt/CosyVoice/third_party/Matcha-TTS"
+WORKDIR /app
+
+COPY docker/cosy_dialogue_service.py ./docker/cosy_dialogue_service.py
+
+RUN mkdir -p /app/shared/models/checkpoints/hf_cache
+
+ENV COSY_DIALOGUE_HOST=0.0.0.0
+ENV COSY_DIALOGUE_PORT=8065
+ENV COSY_DIALOGUE_DEVICE=auto
+ENV COSY_DIALOGUE_MODEL_ID=FunAudioLLM/Fun-CosyVoice3-0.5B-2512
+ENV COSY_DIALOGUE_MODEL_REVISION=29e01c4e8d000f4bcd70751be16fa94bf3d85a18
+ENV COSY_DIALOGUE_SOURCE_REVISION=${COSY_SOURCE_REVISION}
+ENV COSY_DIALOGUE_AUTO_DOWNLOAD=true
+ENV COSY_DIALOGUE_DOWNLOAD_ON_START=false
+ENV HF_HOME=/app/shared/models/checkpoints/hf_cache
+ENV HF_HUB_CACHE=/app/shared/models/checkpoints/hf_cache
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8065
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+    CMD /bin/sh -c "curl -fsS http://localhost:8065/health | grep -q '\"status\":\"ok\"'" || exit 1
+
+CMD ["python", "/app/docker/cosy_dialogue_service.py"]

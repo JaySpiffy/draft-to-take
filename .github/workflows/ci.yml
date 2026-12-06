@@ -1,0 +1,36 @@
+name: CI Checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-and-frontend:
+    name: Hygiene, License Gate & Frontend Contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run open-source release & hygiene gate
+        run: python3 tools/check_open_source_release.py
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run JavaScript syntax & 25 frontend unit contract suites
+        working-directory: tests/frontend
+        run: |
+          npm run syntax
+          npm run unit

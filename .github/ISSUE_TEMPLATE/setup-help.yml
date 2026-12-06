@@ -1,44 +1,64 @@
 name: Setup help
-description: Ask for help getting the Docker beta running.
+description: Get help with installation, Docker startup, models, or first-run setup.
 title: "[Setup]: "
-labels: ["setup", "beta"]
+labels:
+  - setup
+  - support
 body:
   - type: markdown
     attributes:
       value: |
-        Use this when the app does not start, Docker cannot pull images, or model downloads fail.
-  - type: textarea
-    id: problem
+        Thanks for trying the app.
+
+        Before opening a setup issue, please check:
+        - [README.md](../README.md)
+        - [docker/README.md](../docker/README.md)
+        - [docs/manual/USER_MANUAL.md](../docs/manual/USER_MANUAL.md)
+        - The pinned support issue for common fixes and first-run notes
+  - type: dropdown
+    id: setup-area
     attributes:
-      label: What are you stuck on?
+      label: What do you need help with?
+      options:
+        - Docker startup
+        - Model download / placement
+        - GPU / CUDA / NVIDIA runtime
+        - Voices / source clips
+        - Browser / frontend connection
+        - Generation workflow
+        - Timeline workflow
+        - Something else
     validations:
       required: true
-  - type: input
-    id: windows
-    attributes:
-      label: Windows version
-  - type: input
-    id: gpu
-    attributes:
-      label: GPU and VRAM
-  - type: input
-    id: docker
-    attributes:
-      label: Docker Desktop version
-  - type: dropdown
-    id: stage
-    attributes:
-      label: Where did it fail?
-      options:
-        - Docker Desktop not running
-        - Docker GPU check failed
-        - Image pull failed
-        - Container startup failed
-        - Model download failed
-        - Frontend did not open
-        - Other
   - type: textarea
-    id: logs
+    id: trying
     attributes:
-      label: Safe log excerpt
-      render: text
+      label: What are you trying to do?
+      placeholder: I am trying to start the app for the first time and get the backend to load on my GPU.
+    validations:
+      required: true
+  - type: textarea
+    id: blocked
+    attributes:
+      label: Where are you blocked?
+      description: Include the exact error, message, or point where things stop working.
+      placeholder: The frontend loads, but the API stays disconnected and the backend never becomes healthy.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: System details
+      placeholder: |
+        OS:
+        GPU:
+        Docker version:
+        Are you using the Docker-first path from the repo? yes/no
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you already tried?
+      placeholder: I restarted Docker, ran docker\start.bat again, and checked the backend logs.
+

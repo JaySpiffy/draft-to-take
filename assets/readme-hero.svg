@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Draft to Take Script Canvas workflow preview</title>
+  <desc id="desc">A product hero image showing the Draft to Take flow from AI Thread to Script Canvas, timeline review, locked takes, and downloaded mix.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.46" stop-color="#102347"/>
+      <stop offset="1" stop-color="#0b3d4f"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#e8f1fb"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#020617" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="1030" cy="80" r="210" fill="#38bdf8" opacity="0.13"/>
+  <circle cx="112" cy="546" r="270" fill="#2563eb" opacity="0.16"/>
+  <path d="M0 504 C 214 448, 382 618, 600 548 S 1040 470, 1280 584 L1280 640 L0 640 Z" fill="#07111f" opacity="0.42"/>
+
+  <g transform="translate(74 78)">
+    <rect x="0" y="0" width="152" height="152" rx="36" fill="#0f172a" opacity="0.92" filter="url(#softShadow)"/>
+    <circle cx="76" cy="60" r="34" fill="none" stroke="#60a5fa" stroke-width="7"/>
+    <rect x="63" y="28" width="26" height="64" rx="13" fill="#f8fafc"/>
+    <path d="M51 96 C 51 121, 101 121, 101 96" fill="none" stroke="#22d3ee" stroke-width="7" stroke-linecap="round"/>
+    <path d="M76 122 L76 137" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+    <path d="M44 134 L108 134" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+    <rect x="28" y="104" width="6" height="22" rx="3" fill="#22d3ee"/>
+    <rect x="40" y="114" width="6" height="20" rx="3" fill="#818cf8"/>
+    <rect x="106" y="112" width="6" height="23" rx="3" fill="#818cf8"/>
+    <rect x="118" y="101" width="6" height="25" rx="3" fill="#22d3ee"/>
+  </g>
+
+  <g transform="translate(264 86)">
+    <text x="0" y="0" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="800" dominant-baseline="hanging">Draft to Take</text>
+    <text x="0" y="84" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="500">Script Canvas-first local voice studio</text>
+    <text x="0" y="134" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="22">Write scenes, generate local TTS, lock good takes, retry weak lines, download the mix.</text>
+  </g>
+
+  <g transform="translate(74 276)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="1132" height="254" rx="30" fill="url(#card)"/>
+    <rect x="28" y="28" width="328" height="198" rx="22" fill="#ffffff" stroke="#dbe7f3"/>
+    <rect x="384" y="28" width="432" height="198" rx="22" fill="#ffffff" stroke="#dbe7f3"/>
+    <rect x="844" y="28" width="260" height="198" rx="22" fill="#ffffff" stroke="#dbe7f3"/>
+
+    <g transform="translate(52 56)">
+      <text x="0" y="0" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">AI Thread</text>
+      <rect x="0" y="34" width="280" height="42" rx="18" fill="#eef6ff"/>
+      <text x="18" y="61" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="16">Plan a 3-scene sitcom...</text>
+      <rect x="52" y="94" width="228" height="42" rx="18" fill="#2563eb"/>
+      <text x="72" y="121" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16">Use these local voices?</text>
+      <rect x="0" y="152" width="118" height="32" rx="16" fill="#dcfce7"/>
+      <text x="20" y="174" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Yes, draft</text>
+      <rect x="128" y="152" width="122" height="32" rx="16" fill="#e0e7ff"/>
+      <text x="146" y="174" fill="#3730a3" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Change cast</text>
+    </g>
+
+    <g transform="translate(412 56)">
+      <text x="0" y="0" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">Script Canvas</text>
+      <g transform="translate(0 36)">
+        <rect x="0" y="0" width="76" height="28" rx="14" fill="#dcfce7" stroke="#86efac"/>
+        <text x="17" y="19" fill="#047857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Voice A</text>
+        <rect x="90" y="2" width="278" height="24" rx="8" fill="#ecfccb"/>
+        <text x="102" y="19" fill="#111827" font-family="Segoe UI, Arial, sans-serif" font-size="15">We need a better plan than shouting.</text>
+      </g>
+      <g transform="translate(0 78)">
+        <rect x="0" y="0" width="76" height="28" rx="14" fill="#dbeafe" stroke="#93c5fd"/>
+        <text x="17" y="19" fill="#1d4ed8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Voice B</text>
+        <rect x="90" y="2" width="236" height="24" rx="8" fill="#e0f2fe"/>
+        <text x="102" y="19" fill="#111827" font-family="Segoe UI, Arial, sans-serif" font-size="15">I brought a spreadsheet.</text>
+      </g>
+      <g transform="translate(0 120)">
+        <rect x="0" y="0" width="76" height="28" rx="14" fill="#fef3c7" stroke="#fbbf24"/>
+        <text x="12" y="19" fill="#92400e" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Narrator</text>
+        <rect x="90" y="2" width="304" height="24" rx="8" fill="#fef9c3"/>
+        <text x="102" y="19" fill="#111827" font-family="Segoe UI, Arial, sans-serif" font-size="15">The room goes quiet for once.</text>
+      </g>
+      <rect x="0" y="164" width="106" height="34" rx="12" fill="#2563eb"/>
+      <text x="18" y="187" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Generate</text>
+      <rect x="116" y="164" width="86" height="34" rx="12" fill="#e2e8f0"/>
+      <text x="142" y="187" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Judge</text>
+      <rect x="212" y="164" width="76" height="34" rx="12" fill="#e2e8f0"/>
+      <text x="237" y="187" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Lock</text>
+    </g>
+
+    <g transform="translate(872 56)">
+      <text x="0" y="0" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">Timeline</text>
+      <line x1="4" y1="54" x2="218" y2="54" stroke="#cbd5e1" stroke-width="3"/>
+      <rect x="4" y="75" width="72" height="34" rx="10" fill="#bbf7d0" stroke="#22c55e"/>
+      <rect x="82" y="75" width="112" height="34" rx="10" fill="#dbeafe" stroke="#60a5fa"/>
+      <rect x="132" y="119" width="88" height="34" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+      <circle cx="108" cy="176" r="18" fill="#0f172a"/>
+      <polygon points="103,166 103,186 119,176" fill="#ffffff"/>
+      <rect x="140" y="160" width="88" height="34" rx="12" fill="url(#accent)"/>
+      <text x="157" y="183" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Download</text>
+    </g>
+  </g>
+
+  <g transform="translate(74 574)">
+    <rect x="0" y="0" width="202" height="36" rx="18" fill="#ecfeff" opacity="0.96"/>
+    <text x="22" y="24" fill="#155e75" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">Docker-first local app</text>
+    <rect x="220" y="0" width="168" height="36" rx="18" fill="#f0fdf4" opacity="0.96"/>
+    <text x="242" y="24" fill="#166534" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">BYO voices</text>
+    <rect x="406" y="0" width="248" height="36" rx="18" fill="#eff6ff" opacity="0.96"/>
+    <text x="428" y="24" fill="#1d4ed8" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">Powered by IndexTTS2</text>
+  </g>
+</svg>

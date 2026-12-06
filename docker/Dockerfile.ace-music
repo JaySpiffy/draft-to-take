@@ -1,0 +1,53 @@
+ARG UV_VERSION=0.7
+FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv_runtime
+FROM nvidia/cuda:12.8.1-runtime-ubuntu22.04
+
+ARG ACE_SOURCE_REPO=https://github.com/ace-step/ACE-Step-1.5.git
+ARG ACE_SOURCE_REVISION=6d467e4b5081ccb0abf1ec1bf4fdf9051a2d34b0
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    TOKENIZERS_PARALLELISM=false
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        curl \
+        ffmpeg \
+        git \
+        libffi-dev \
+        libsndfile1 \
+        libsndfile1-dev \
+        libssl-dev \
+        software-properties-common \
+    && add-apt-repository ppa:deadsnakes/ppa \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+        python3.11 \
+        python3.11-dev \
+        python3.11-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=uv_runtime /uv /uvx /bin/
+
+RUN git clone --filter=blob:none "${ACE_SOURCE_REPO}" /opt/ACE-Step-1.5 \
+    && git -C /opt/ACE-Step-1.5 checkout "${ACE_SOURCE_REVISION}"
+
+WORKDIR /opt/ACE-Step-1.5
+RUN uv sync --frozen --no-dev --python python3.11
+
+COPY docker/sound_service_common.py /app/sound_service_common.py
+COPY docker/ace_music_service.py /app/ace_music_service.py
+
+ENV PATH=/opt/ACE-Step-1.5/.venv/bin:$PATH \
+    ACE_MUSIC_PROJECT_ROOT=/opt/ACE-Step-1.5
+
+EXPOSE 8040
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=5 \
+    CMD curl -fsS http://127.0.0.1:8040/health || exit 1
+
+CMD ["python", "/app/ace_music_service.py"]

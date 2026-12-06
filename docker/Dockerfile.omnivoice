@@ -1,0 +1,44 @@
+# Draft to Take OmniVoice sidecar - isolated from the IndexTTS2 backend deps
+FROM nvidia/cuda:12.8.0-devel-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.10 \
+    python3.10-dev \
+    python3-pip \
+    ffmpeg \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3.10 -m pip install --no-cache-dir --upgrade pip setuptools wheel
+
+RUN python3.10 -m pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cu128 \
+    --extra-index-url https://pypi.org/simple \
+    torch==2.8.0+cu128 torchaudio==2.8.0+cu128
+
+RUN python3.10 -m pip install --no-cache-dir omnivoice fastapi uvicorn pydantic "huggingface_hub>=0.36.0"
+
+COPY docker/omnivoice_service.py ./docker/omnivoice_service.py
+
+RUN mkdir -p /app/shared/audio/speakers /app/shared/models/checkpoints/hf_cache
+
+ENV OMNIVOICE_HOST=0.0.0.0
+ENV OMNIVOICE_PORT=8010
+ENV OMNIVOICE_DEVICE=auto
+ENV OMNIVOICE_MODEL_ID=k2-fsa/OmniVoice
+ENV OMNIVOICE_AUTO_DOWNLOAD=true
+ENV OMNIVOICE_DOWNLOAD_ON_START=true
+ENV HF_HOME=/app/shared/models/checkpoints/hf_cache
+ENV HF_HUB_CACHE=/app/shared/models/checkpoints/hf_cache
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8010
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=3 \
+    CMD /bin/sh -c "curl -fsS http://localhost:8010/health | grep -q '\"status\":\"ok\"'" || exit 1
+
+CMD ["python3.10", "/app/docker/omnivoice_service.py"]

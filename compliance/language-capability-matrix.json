@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "policy_id": "draft-to-take-production-language-gate-v1",
+  "production_dialogue_engine": "indextts2",
+  "prepared_voice_designer": "omnivoice",
+  "current_supported_languages": [
+    {
+      "code": "en",
+      "label": "English",
+      "status": "production_supported"
+    }
+  ],
+  "candidate_languages": [],
+  "minimum_evidence": {
+    "prepared_voices": 4,
+    "voice_variety": [
+      "different genders",
+      "different ages",
+      "different accents or speaking styles"
+    ],
+    "hardware_profiles": [
+      "supported Docker NVIDIA GPU runtime",
+      "native Windows NVIDIA GPU runtime",
+      "NVIDIA RTX 5070 Ti 16 GB primary qualification profile"
+    ],
+    "sample_types": [
+      "short dialogue",
+      "long-form narration",
+      "emotionally directed dialogue",
+      "numbers and punctuation",
+      "mixed-language boundary text"
+    ]
+  },
+  "required_dimensions": [
+    {
+      "id": "pronunciation",
+      "gate": "Human reviewers confirm stable pronunciation across the approved test script."
+    },
+    {
+      "id": "intelligibility",
+      "gate": "Human reviewers can transcribe the generated speech without relying on the source text."
+    },
+    {
+      "id": "speaker_similarity",
+      "gate": "Prepared-voice identity remains recognisable across short and long samples."
+    },
+    {
+      "id": "emotion_retention",
+      "gate": "Directed emotions remain audible without unacceptable identity loss or instability."
+    },
+    {
+      "id": "punctuation_and_numbers",
+      "gate": "Dates, currency, abbreviations, punctuation, and numbers are spoken consistently."
+    },
+    {
+      "id": "long_form_stability",
+      "gate": "Paragraph and multi-line generation remains coherent without drift or repeated failures."
+    },
+    {
+      "id": "mixed_language_behavior",
+      "gate": "Foreign names and mixed-language boundary cases fail clearly or render predictably."
+    },
+    {
+      "id": "hardware_reproducibility",
+      "gate": "The same pinned engine build passes on every supported runtime and hardware profile."
+    },
+    {
+      "id": "commercial_license_review",
+      "gate": "Code, weights, dependencies, and generated-output terms are recorded as commercially acceptable."
+    },
+    {
+      "id": "human_listening_review",
+      "gate": "At least two recorded human reviewers approve the fixed listening pack."
+    }
+  ],
+  "promotion_rule": "A candidate language remains unavailable until every required dimension passes with linked evidence."
+}

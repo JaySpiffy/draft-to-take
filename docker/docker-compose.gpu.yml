@@ -1,0 +1,19 @@
+services:
+  backend:
+    gpus: all
+  script-llm:
+    gpus: all
+  omnivoice:
+    gpus: all
+  qwen-voice:
+    gpus: all
+  qwen-dialogue:
+    gpus: all
+  cosy-dialogue:
+    gpus: all
+  sfx:
+    gpus: all
+  music:
+    gpus: all
+  pyannote-diarization:
+    gpus: all

@@ -1,0 +1,28 @@
+FROM ghcr.io/ggml-org/llama.cpp:server-cuda
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        curl \
+        python3 \
+        python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m pip install --break-system-packages \
+    "fastapi>=0.115.0" \
+    "huggingface_hub>=0.36.0" \
+    "pydantic>=2.10.0" \
+    "uvicorn[standard]>=0.32.0"
+
+COPY docker/script_llm_service.py /app/script_llm_service.py
+
+EXPOSE 8030
+
+ENTRYPOINT []
+CMD ["python3", "/app/script_llm_service.py"]

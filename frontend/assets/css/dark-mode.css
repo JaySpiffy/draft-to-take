@@ -1,0 +1,845 @@
+/* Dark mode readability overrides. Loaded last so shared tokens and hard-coded light surfaces are corrected together. */
+:root {
+    --text-primary: var(--gray-900);
+    --text-secondary: var(--gray-600);
+    --text-muted: var(--gray-500);
+    --border-color: var(--gray-200);
+    --primary-blue: var(--primary-color);
+    --primary-blue-dark: var(--primary-hover);
+    --error-red: var(--error-color);
+    --gray-950: #020617;
+}
+
+body.dark-mode {
+    --primary-color: #60a5fa;
+    --primary-hover: #93c5fd;
+    --primary-light: rgba(96, 165, 250, 0.18);
+    --secondary-color: #cbd5e1;
+    --secondary-hover: #f1f5f9;
+    --success-color: #4ade80;
+    --warning-color: #facc15;
+    --error-color: #f87171;
+    --info-color: #93c5fd;
+    --gray-50: #08111f;
+    --gray-100: #0f172a;
+    --gray-200: #1e293b;
+    --gray-300: #334155;
+    --gray-400: #64748b;
+    --gray-500: #94a3b8;
+    --gray-600: #cbd5e1;
+    --gray-700: #e2e8f0;
+    --gray-800: #f1f5f9;
+    --gray-900: #f8fafc;
+    --gray-950: #ffffff;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #9aa9bc;
+    --border-color: rgba(148, 163, 184, 0.28);
+    --surface-ground: #08111f;
+    --surface-shell: #0f172a;
+    --surface-panel: #111c2f;
+    --surface-panel-strong: #17233a;
+    --surface-elevated: #1e293b;
+    --surface-soft: rgba(15, 23, 42, 0.72);
+    --primary-blue: #60a5fa;
+    --primary-blue-dark: #2563eb;
+    --error-red: #f87171;
+    background: var(--surface-ground);
+    color: var(--text-primary);
+}
+
+body.dark-mode .onboarding-path-card,
+body.dark-mode .production-order-card {
+    background: var(--surface-panel);
+    border-color: var(--border-color);
+    box-shadow: var(--panel-shadow);
+}
+
+body.dark-mode[data-current-page="home"] .home-page-feature .page-launch-card {
+    border: 1px solid var(--border-color);
+    background:
+        linear-gradient(180deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.98)),
+        var(--surface-panel);
+    color: var(--text-primary);
+}
+
+body.dark-mode[data-current-page="home"] .home-page-feature .page-launch-card:hover,
+body.dark-mode[data-current-page="home"] .home-page-feature .page-launch-card:focus-visible {
+    border-color: rgba(96, 165, 250, 0.48);
+    background: rgba(30, 64, 175, 0.2);
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.36);
+}
+
+body.dark-mode[data-current-page="home"] .home-page-feature .page-launch-icon {
+    background: var(--surface-elevated);
+    color: #bfdbfe;
+    box-shadow: inset 0 0 0 1px var(--border-color);
+}
+
+body.dark-mode[data-current-page="home"] .home-page-feature .page-launch-card strong {
+    color: var(--text-primary);
+}
+
+body.dark-mode[data-current-page="home"] .home-page-feature .page-launch-card span:last-child {
+    color: var(--text-secondary);
+}
+
+body.dark-mode[data-current-page="studio"] .studio-canvas-workspace {
+    background: var(--surface-ground);
+    border-color: var(--border-color);
+}
+
+body.dark-mode[data-current-page="studio"] .studio-tool-rail {
+    background: #0b1526;
+    border-right-color: var(--border-color);
+}
+
+body.dark-mode[data-current-page="studio"] .studio-tool-panel {
+    background: var(--surface-shell);
+    border-right-color: var(--border-color);
+}
+
+body.dark-mode[data-current-page="studio"] .studio-canvas-workspace .workflow-section,
+body.dark-mode[data-current-page="studio"] .studio-canvas-workspace .section-header {
+    background: var(--surface-ground);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode[data-current-page="studio"] .studio-tool-search,
+body.dark-mode[data-current-page="studio"] .script-canvas-command-bar,
+body.dark-mode[data-current-page="studio"] .script-canvas-project-save-strip,
+body.dark-mode[data-current-page="studio"] .script-canvas-generation-field {
+    background: var(--surface-panel);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode[data-current-page="studio"] .script-canvas-workflow-hint span,
+body.dark-mode[data-current-page="studio"] .script-canvas-line-preview-empty,
+body.dark-mode[data-current-page="studio"] .script-canvas-selection-status {
+    background: var(--surface-panel-strong);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+body.dark-mode[data-current-page="studio"] .script-canvas-generation-note,
+body.dark-mode[data-current-page="studio"] .script-canvas-raw-editor-summary,
+body.dark-mode[data-current-page="studio"] .script-canvas-raw-editor-summary small,
+body.dark-mode[data-current-page="studio"] .script-canvas-generation-field small {
+    color: var(--text-secondary);
+}
+
+body.dark-mode[data-current-page="studio"] #script-canvas-editor {
+    background: var(--surface-panel-strong);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode[data-current-page="studio"] #script-canvas-editor::placeholder {
+    color: var(--text-muted);
+}
+
+body.dark-mode #app-settings.settings-modal-active {
+    background: rgba(2, 6, 23, 0.82);
+}
+
+body.dark-mode #app-settings.settings-modal-active .app-settings-surface {
+    background: var(--surface-ground);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+    box-shadow: 0 28px 80px rgba(2, 6, 23, 0.62);
+}
+
+body.dark-mode #app-settings.settings-modal-active .app-settings-header {
+    background: var(--surface-ground);
+    border-bottom-color: var(--border-color);
+}
+
+body.dark-mode .asset-browser-chip,
+body.dark-mode .asset-browser-view-toggle,
+body.dark-mode .asset-browser-view-toggle button,
+body.dark-mode .sound-browser-chip,
+body.dark-mode .sound-browser-view-toggle,
+body.dark-mode .sound-browser-view-toggle button {
+    background: var(--control-bg-muted);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+body.dark-mode .asset-browser-chip:disabled,
+body.dark-mode .asset-browser-view-toggle button:disabled,
+body.dark-mode .sound-browser-chip:disabled,
+body.dark-mode .sound-browser-view-toggle button:disabled,
+body.dark-mode .btn:disabled {
+    background: rgba(30, 41, 59, 0.72);
+    border-color: rgba(148, 163, 184, 0.18);
+    color: #8998aa;
+    opacity: 0.72;
+}
+
+body.dark-mode .asset-browser-chip.active,
+body.dark-mode .asset-browser-view-toggle button.active,
+body.dark-mode .sound-browser-chip.active,
+body.dark-mode .sound-browser-view-toggle button.active {
+    background: var(--accent-selected);
+    border-color: rgba(96, 165, 250, 0.46);
+    color: #dbeafe;
+}
+
+body.dark-mode ::selection {
+    background: rgba(96, 165, 250, 0.38);
+    color: #ffffff;
+}
+
+body.dark-mode .skip-link {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+body.dark-mode .app-container,
+body.dark-mode .main-content,
+body.dark-mode .studio-workspace,
+body.dark-mode .page-content,
+body.dark-mode .tab-content,
+body.dark-mode .page-pane,
+body.dark-mode .tool-content {
+    background: var(--surface-ground);
+    color: var(--text-primary);
+}
+
+body.dark-mode .app-header {
+    background: rgba(8, 17, 31, 0.94);
+    border-bottom-color: var(--border-color);
+}
+
+body.dark-mode .notification-history-toggle {
+    background: var(--surface-panel);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+body.dark-mode .notification-history-toggle:hover,
+body.dark-mode .notification-history-toggle:focus-visible,
+body.dark-mode .notification-history-toggle.is-open {
+    background: rgba(37, 99, 235, 0.22);
+    border-color: rgba(96, 165, 250, 0.42);
+    color: #bfdbfe;
+}
+
+body.dark-mode .notification-history-panel {
+    background: rgba(15, 23, 42, 0.98);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .notification-history-header {
+    border-bottom-color: var(--border-color);
+}
+
+body.dark-mode .notification-history-header strong,
+body.dark-mode .notification-history-copy strong {
+    color: var(--text-primary);
+}
+
+body.dark-mode .notification-history-header span,
+body.dark-mode .notification-history-copy span {
+    color: var(--text-secondary);
+}
+
+body.dark-mode .notification-history-copy small,
+body.dark-mode .notification-history-empty {
+    color: var(--text-muted);
+}
+
+body.dark-mode .notification-history-close {
+    background: var(--surface-elevated);
+    color: var(--text-secondary);
+}
+
+body.dark-mode .notification-history-close:hover,
+body.dark-mode .notification-history-close:focus-visible {
+    background: #334155;
+    color: var(--text-primary);
+}
+
+body.dark-mode .notification-history-item {
+    background: var(--surface-panel);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .studio-sidebar {
+    background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(8, 17, 31, 0.98)),
+        var(--surface-shell);
+    border-right-color: var(--border-color);
+    box-shadow: 1px 0 0 rgba(148, 163, 184, 0.08);
+}
+
+body.dark-mode .workspace-title,
+body.dark-mode .workspace-stat-value,
+body.dark-mode .studio-brand-panel h2,
+body.dark-mode .studio-panel-header h3,
+body.dark-mode .tool-header h3,
+body.dark-mode .tab-header h2,
+body.dark-mode .section-header h3,
+body.dark-mode .voice-library-toolbar h3,
+body.dark-mode .voice-library-panel-header h4,
+body.dark-mode .voice-library-inspector h4,
+body.dark-mode .voice-library-home-hero h4,
+body.dark-mode .voice-flow-card strong,
+body.dark-mode .page-launch-card strong,
+body.dark-mode .saved-project-card-title,
+body.dark-mode .page-list-item-title,
+body.dark-mode .voice-library-row-copy strong,
+body.dark-mode .voice-library-row-title,
+body.dark-mode .voice-library-inspector-title,
+body.dark-mode .voice-library-synth-header h5,
+body.dark-mode .voice-library-baseline-copy h5,
+body.dark-mode .asset-browser-summary strong,
+body.dark-mode .asset-browser-row-meta strong,
+body.dark-mode .sound-browser-header strong,
+body.dark-mode .sound-asset-title,
+body.dark-mode .app-settings-header h3,
+body.dark-mode .settings-advanced-disclosure summary,
+body.dark-mode .onboarding-path-copy h3,
+body.dark-mode .onboarding-step-list li strong,
+body.dark-mode .production-order-card strong,
+body.dark-mode .studio-hub-hero-copy h3,
+body.dark-mode .form-group label,
+body.dark-mode .voice-library-profile-form label,
+body.dark-mode .voice-library-synth-grid label,
+body.dark-mode .voice-library-baseline-limit,
+body.dark-mode .voice-attribute-filter-title span {
+    color: var(--text-primary);
+}
+
+body.dark-mode .workspace-description,
+body.dark-mode .workspace-stat-label,
+body.dark-mode .studio-brand-panel p,
+body.dark-mode .studio-sidebar-note,
+body.dark-mode .studio-sidebar-mini-list,
+body.dark-mode .tab-header p,
+body.dark-mode .section-header p,
+body.dark-mode .page-launch-card span:last-child,
+body.dark-mode .saved-project-card-copy,
+body.dark-mode .saved-project-card-meta,
+body.dark-mode .page-list-item-copy,
+body.dark-mode .page-support-copy,
+body.dark-mode .voice-library-toolbar p,
+body.dark-mode .voice-library-panel-header p,
+body.dark-mode .voice-library-inspector p,
+body.dark-mode .voice-library-home-hero p,
+body.dark-mode .voice-flow-card span:not(.studio-panel-kicker):not(.voice-flow-icon),
+body.dark-mode .voice-flow-card small,
+body.dark-mode .voice-library-home-strip p,
+body.dark-mode .voice-library-row-copy span,
+body.dark-mode .voice-library-row-copy small,
+body.dark-mode .voice-library-inspector-meta,
+body.dark-mode .voice-library-inspector-meta dt,
+body.dark-mode .voice-library-synth-header p,
+body.dark-mode .voice-library-synth-grid small,
+body.dark-mode .voice-library-baseline-copy p,
+body.dark-mode .voice-library-baseline-stats,
+body.dark-mode .voice-library-baseline-progress-row,
+body.dark-mode .asset-browser-hint,
+body.dark-mode .asset-browser-sort,
+body.dark-mode .asset-browser-row-meta span,
+body.dark-mode .asset-browser-row-meta small,
+body.dark-mode .asset-browser-row-status > small,
+body.dark-mode .sound-browser-header p,
+body.dark-mode .sound-browser-sort,
+body.dark-mode .help-text,
+body.dark-mode .empty-state,
+body.dark-mode .empty-state-detail,
+body.dark-mode .onboarding-path-copy p,
+body.dark-mode .onboarding-step-list li small,
+body.dark-mode .production-order-card p,
+body.dark-mode .studio-hub-hero-copy p,
+body.dark-mode .footer-content,
+body.dark-mode .status-text {
+    color: var(--text-secondary);
+}
+
+body.dark-mode .studio-panel-kicker,
+body.dark-mode .workspace-eyebrow,
+body.dark-mode .voice-attribute-filter span {
+    color: #93a4bb;
+}
+
+body.dark-mode .studio-brand-panel,
+body.dark-mode .studio-panel,
+body.dark-mode .sidebar-context-panel.active,
+body.dark-mode .workflow-section,
+body.dark-mode .section-header,
+body.dark-mode .tool-header,
+body.dark-mode .tab-navigation,
+body.dark-mode .onboarding-step-list li,
+body.dark-mode .production-order-steps li,
+body.dark-mode .page-launch-card,
+body.dark-mode .saved-project-card,
+body.dark-mode .saved-project-card-shell,
+body.dark-mode .page-list-item,
+body.dark-mode .workspace-stat,
+body.dark-mode .workspace-session-pill,
+body.dark-mode .voice-library-home-hero,
+body.dark-mode .voice-flow-card,
+body.dark-mode .voice-library-home-strip,
+body.dark-mode .voice-library-toolbar,
+body.dark-mode .voice-library-row,
+body.dark-mode .voice-library-inspector,
+body.dark-mode .voice-library-synth-card,
+body.dark-mode .voice-library-character-builder,
+body.dark-mode .voice-library-synth-prompt-preview,
+body.dark-mode .voice-library-synth-advanced,
+body.dark-mode .voice-library-baseline-builder,
+body.dark-mode .voice-library-baseline-status,
+body.dark-mode .asset-browser-toolbar,
+body.dark-mode .voice-library-list.asset-browser-list,
+body.dark-mode .sound-browser-toolbar,
+body.dark-mode .sound-browser-filter-row,
+body.dark-mode .sound-asset-table,
+body.dark-mode .app-settings-surface,
+body.dark-mode .settings-advanced-disclosure,
+body.dark-mode .modal-content,
+body.dark-mode .empty-state,
+body.dark-mode .compact-empty-state,
+body.dark-mode .result-container,
+body.dark-mode .upload-area {
+    background: var(--surface-panel);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+body.dark-mode .onboarding-step-list li span,
+body.dark-mode .production-order-steps li span,
+body.dark-mode .home-voice-group-heading span {
+    background: rgba(96, 165, 250, 0.18);
+    color: #bfdbfe;
+}
+
+body.dark-mode .workflow-section,
+body.dark-mode .page-launch-card,
+body.dark-mode .voice-flow-card,
+body.dark-mode .voice-library-home-hero,
+body.dark-mode .asset-browser-toolbar,
+body.dark-mode .voice-library-list.asset-browser-list,
+body.dark-mode .sound-asset-table {
+    background:
+        linear-gradient(180deg, rgba(30, 41, 59, 0.74), rgba(15, 23, 42, 0.92)),
+        var(--surface-panel);
+}
+
+body.dark-mode .page-launch-card:hover,
+body.dark-mode .page-launch-card:focus-visible,
+body.dark-mode .voice-flow-card:hover,
+body.dark-mode .voice-flow-card:focus-visible,
+body.dark-mode .voice-library-row:hover,
+body.dark-mode .voice-library-row:focus-visible,
+body.dark-mode .voice-library-row.selected,
+body.dark-mode .sound-asset-row:hover,
+body.dark-mode .sound-asset-row:focus-visible,
+body.dark-mode .sound-asset-row.selected {
+    background: rgba(37, 99, 235, 0.18);
+    border-color: rgba(96, 165, 250, 0.44);
+    box-shadow: inset 3px 0 0 rgba(96, 165, 250, 0.74);
+}
+
+body.dark-mode .studio-sidebar-toggle,
+body.dark-mode .page-nav-button,
+body.dark-mode .tab-button,
+body.dark-mode .voice-library-tab,
+body.dark-mode .asset-browser-chip,
+body.dark-mode .asset-browser-view-toggle,
+body.dark-mode .asset-browser-view-toggle button,
+body.dark-mode .sound-browser-chip,
+body.dark-mode .sound-browser-view-toggle,
+body.dark-mode .sound-browser-view-toggle button,
+body.dark-mode .script-canvas-cast-filter,
+body.dark-mode .script-canvas-voice-workbench-view-switch button {
+    color: var(--text-secondary);
+}
+
+body.dark-mode .studio-sidebar-toggle {
+    background: var(--surface-panel-strong);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .studio-sidebar-toggle:hover,
+body.dark-mode .page-nav-button:hover,
+body.dark-mode .tab-button:hover,
+body.dark-mode .voice-library-tab:hover,
+body.dark-mode .asset-browser-chip:hover,
+body.dark-mode .sound-browser-chip:hover {
+    background: rgba(96, 165, 250, 0.14);
+    color: var(--text-primary);
+}
+
+body.dark-mode .page-nav-button.active,
+body.dark-mode .page-nav-button.active i,
+body.dark-mode .tab-button.active,
+body.dark-mode .voice-library-tab.active,
+body.dark-mode .asset-browser-chip.active,
+body.dark-mode .asset-browser-view-toggle button.active,
+body.dark-mode .sound-browser-chip.active,
+body.dark-mode .sound-browser-view-toggle button.active,
+body.dark-mode .script-canvas-cast-filter.active,
+body.dark-mode .script-canvas-voice-workbench-view-switch button.active {
+    background: rgba(96, 165, 250, 0.2);
+    border-color: rgba(96, 165, 250, 0.44);
+    color: #dbeafe;
+}
+
+body.dark-mode .page-nav-button i {
+    color: #9fb0c5;
+}
+
+body.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .voice-library-search,
+body.dark-mode .studio-tool-search,
+body.dark-mode .voice-library-search input,
+body.dark-mode .studio-tool-search input,
+body.dark-mode .voice-library-profile-form input,
+body.dark-mode .voice-library-profile-form select,
+body.dark-mode .voice-library-profile-form textarea,
+body.dark-mode .voice-library-synth-grid input,
+body.dark-mode .voice-library-synth-grid select,
+body.dark-mode .voice-library-synth-grid textarea,
+body.dark-mode .voice-library-baseline-limit input,
+body.dark-mode .asset-browser-sort select,
+body.dark-mode .voice-attribute-filter select,
+body.dark-mode .sound-browser-sort select {
+    background: #0b1220;
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+    border-color: rgba(96, 165, 250, 0.72);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+    outline: 0;
+}
+
+body.dark-mode .btn-secondary,
+body.dark-mode .btn-small.btn-secondary,
+body.dark-mode .asset-browser-show-more,
+body.dark-mode .sound-browser-show-more {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .btn-secondary:hover:not(:disabled),
+body.dark-mode .asset-browser-show-more:hover,
+body.dark-mode .asset-browser-show-more:focus-visible,
+body.dark-mode .sound-browser-show-more:hover,
+body.dark-mode .sound-browser-show-more:focus-visible {
+    background: rgba(96, 165, 250, 0.18);
+    color: #dbeafe;
+}
+
+body.dark-mode .btn-primary {
+    background: #2563eb;
+    border-color: rgba(147, 197, 253, 0.34);
+    color: #ffffff;
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.18);
+}
+
+body.dark-mode .btn-primary:hover:not(:disabled),
+body.dark-mode .btn-primary:focus-visible:not(:disabled) {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+body.dark-mode .studio-badge,
+body.dark-mode .studio-badge-muted,
+body.dark-mode .voice-count-badge,
+body.dark-mode .asset-browser-selection-pill,
+body.dark-mode .demo-project-voice-list span,
+body.dark-mode .voice-library-baseline-stats span,
+body.dark-mode .voice-library-baseline-progress-row span,
+body.dark-mode .voice-library-baseline-progress-row strong,
+body.dark-mode .workspace-session-pill {
+    background: rgba(96, 165, 250, 0.16);
+    border-color: rgba(96, 165, 250, 0.28);
+    color: #dbeafe;
+}
+
+body.dark-mode .voice-origin-badge.voice-origin-ai-synth,
+body.dark-mode .asset-library-badge.ai-synth {
+    background: rgba(168, 85, 247, 0.2);
+    color: #e9d5ff;
+}
+
+body.dark-mode .voice-origin-badge.voice-origin-audio-clone,
+body.dark-mode .asset-library-badge.audio-clone {
+    background: rgba(14, 165, 233, 0.2);
+    color: #bae6fd;
+}
+
+body.dark-mode .asset-library-badge,
+body.dark-mode .asset-library-tag {
+    background: rgba(148, 163, 184, 0.16);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+body.dark-mode .asset-library-badge.warning,
+body.dark-mode .voice-count-badge.offline {
+    background: rgba(245, 158, 11, 0.28);
+    color: #fef3c7;
+}
+
+body.dark-mode .asset-library-badge.locked,
+body.dark-mode .asset-library-badge.linked {
+    background: rgba(34, 197, 94, 0.18);
+    color: #bbf7d0;
+}
+
+body.dark-mode .asset-library-badge.favorite {
+    background: rgba(244, 114, 182, 0.18);
+    color: #fbcfe8;
+}
+
+body.dark-mode .asset-browser-table-head,
+body.dark-mode .sound-asset-table-head,
+body.dark-mode .asset-browser-toolbar-row.secondary,
+body.dark-mode .asset-browser-toolbar-row.voice-attribute-row {
+    background: rgba(8, 17, 31, 0.66);
+    border-color: var(--border-color);
+    color: #b6c2d4;
+}
+
+body.dark-mode .voice-library-list.asset-browser-list .voice-library-row,
+body.dark-mode .sound-asset-row {
+    border-color: rgba(148, 163, 184, 0.18);
+    color: var(--text-primary);
+}
+
+body.dark-mode .voice-library-list.asset-browser-list[data-asset-browser-view="grid"] .voice-library-row.asset-browser-row,
+body.dark-mode .sound-asset-browser[data-sound-browser-view="grid"] .sound-asset-row {
+    background:
+        linear-gradient(180deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.96)),
+        var(--surface-panel);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .voice-library-list.asset-browser-list[data-asset-browser-view="grid"] .asset-browser-row-meta {
+    border-top-color: var(--border-color);
+}
+
+body.dark-mode .voice-flow-card::after,
+body.dark-mode[data-current-page="home"] .home-page-feature .page-launch-card::after,
+body.dark-mode[data-current-page="studio"]:not([data-studio-view="editor"]) .studio-hub-entry-grid .page-launch-card::after {
+    background: rgba(96, 165, 250, 0.12);
+}
+
+body.dark-mode .voice-flow-card-source .voice-flow-icon,
+body.dark-mode .voice-flow-card-library .voice-flow-icon,
+body.dark-mode .voice-flow-card-character .voice-flow-icon,
+body.dark-mode .page-launch-icon,
+body.dark-mode .demo-project-picker-copy .page-launch-icon {
+    background: rgba(96, 165, 250, 0.16);
+    color: #bfdbfe;
+}
+
+body.dark-mode #voices-page[data-voice-library-mode="home"] .voice-flow-icon,
+body.dark-mode #characters-page[data-character-library-mode="home"] .voice-flow-icon {
+    background: var(--surface-elevated);
+    color: #bfdbfe;
+    box-shadow: inset 0 0 0 1px var(--border-color);
+}
+
+body.dark-mode .demo-project-guide,
+body.dark-mode .starter-voice-pack-card,
+body.dark-mode .demo-project-card,
+body.dark-mode .demo-project-setup-steps li,
+body.dark-mode .demo-project-picker,
+body.dark-mode .demo-project-launch-card {
+    background: var(--surface-panel);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .demo-project-card p,
+body.dark-mode .demo-project-setup-steps li,
+body.dark-mode .starter-voice-pack-copy p,
+body.dark-mode .starter-voice-pack-status,
+body.dark-mode .demo-project-picker-copy span:last-child {
+    color: var(--text-secondary);
+}
+
+body.dark-mode .demo-project-picker-copy strong,
+body.dark-mode .starter-voice-pack-copy strong,
+body.dark-mode .demo-project-card strong {
+    color: var(--text-primary);
+}
+
+body.dark-mode .starter-voice-pack-list span {
+    background: rgba(96, 165, 250, 0.16);
+    color: #dbeafe;
+}
+
+body.dark-mode .starter-voice-pack-progress {
+    background: rgba(148, 163, 184, 0.22);
+}
+
+body.dark-mode .home-voice-preview-tabs {
+    background: rgba(148, 163, 184, 0.12);
+}
+
+body.dark-mode .home-voice-preview-tab,
+body.dark-mode .home-voice-group-heading,
+body.dark-mode .home-voice-group-heading strong {
+    color: #cbd5e1;
+}
+
+body.dark-mode .home-voice-preview-tab small {
+    background: rgba(30, 41, 59, 0.92);
+    color: #dbeafe;
+}
+
+body.dark-mode .home-voice-preview-tab:hover,
+body.dark-mode .home-voice-preview-tab:focus-visible,
+body.dark-mode .home-voice-preview-tab.active {
+    background: rgba(96, 165, 250, 0.18);
+    color: #f8fafc;
+}
+
+body.dark-mode .voice-library-home-strip,
+body.dark-mode #voices-page[data-voice-library-mode="home"] .voice-library-home-strip,
+body.dark-mode #characters-page[data-character-library-mode="home"] .voice-library-home-strip {
+    background: var(--surface-panel);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .voice-library-home-strip strong {
+    color: var(--text-primary);
+}
+
+body.dark-mode .voice-library-home-strip p {
+    color: var(--text-secondary);
+}
+
+body.dark-mode #voices-page[data-voice-library-mode="home"] .voice-flow-card,
+body.dark-mode #characters-page[data-character-library-mode="home"] .voice-flow-card {
+    background:
+        linear-gradient(180deg, rgba(30, 41, 59, 0.86), rgba(15, 23, 42, 0.96)),
+        var(--surface-panel);
+    border: 1px solid var(--border-color);
+}
+
+body.dark-mode[data-current-page] .workspace-session-pill,
+body.dark-mode[data-current-page] .workspace-stat {
+    background: rgba(96, 165, 250, 0.16);
+    border-color: rgba(96, 165, 250, 0.28);
+    color: #dbeafe;
+}
+
+body.dark-mode[data-current-page="studio"]:not([data-studio-view="editor"]) .workflow-section,
+body.dark-mode[data-current-page="studio"]:not([data-studio-view="editor"]) .section-header {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+body.dark-mode[data-current-page="studio"]:not([data-studio-view="editor"]) .studio-hub-entry-grid .page-launch-card {
+    background:
+        linear-gradient(180deg, rgba(30, 41, 59, 0.86), rgba(15, 23, 42, 0.96)),
+        var(--surface-panel);
+    border: 1px solid var(--border-color);
+}
+
+body.dark-mode[data-current-page="studio"]:not([data-studio-view="editor"]) .studio-hub-entry-grid .page-launch-icon {
+    background: rgba(96, 165, 250, 0.16);
+    color: #bfdbfe;
+}
+
+body.dark-mode .voice-count-badge.offline,
+body.dark-mode span.voice-count-badge.offline,
+body.dark-mode #sfx-service-status.offline {
+    background: rgba(245, 158, 11, 0.28);
+    color: #fef3c7;
+}
+
+body.dark-mode[data-current-page="studio"]:not([data-studio-view="editor"]) .workspace-eyebrow,
+body.dark-mode[data-current-page="voices"] .workspace-eyebrow,
+body.dark-mode[data-current-page="settings"] .workspace-eyebrow,
+body.dark-mode[data-current-page="home"] .workspace-eyebrow {
+    color: #cbd5e1;
+}
+
+body.dark-mode .script-canvas-voice-workbench-view-switch button:hover,
+body.dark-mode .script-canvas-voice-workbench-view-switch button.active,
+body.dark-mode .script-canvas-cast-filter:hover,
+body.dark-mode .script-canvas-cast-filter.active {
+    background: rgba(96, 165, 250, 0.2);
+    color: #dbeafe;
+}
+
+body.dark-mode .script-canvas-line-text-highlight {
+    background: rgba(132, 204, 22, 0.22);
+    color: #ecfccb;
+}
+
+body.dark-mode .script-canvas-line-speaker-pill,
+body.dark-mode .script-canvas-line-row.locked .script-canvas-line-lock {
+    background: rgba(34, 197, 94, 0.2);
+    color: #bbf7d0;
+}
+
+body.dark-mode .studio-inline-timeline-track-label,
+body.dark-mode .timeline-track-header,
+body.dark-mode .timeline-ruler,
+body.dark-mode .timeline-ruler-spacer,
+body.dark-mode .studio-bottom-timeline,
+body.dark-mode .timeline-inline-playback {
+    background: var(--surface-panel);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .studio-inline-timeline-lane,
+body.dark-mode .timeline-track-lane {
+    background:
+        linear-gradient(90deg, rgba(148, 163, 184, 0.14) 1px, transparent 1px) 0 0 / 44px 100%,
+        rgba(8, 17, 31, 0.68);
+}
+
+body.dark-mode .timeline-context-menu {
+    border-color: rgba(148, 163, 184, 0.28);
+    background: #111827;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+}
+
+body.dark-mode .timeline-context-menu button {
+    color: #e5e7eb;
+}
+
+body.dark-mode .timeline-context-menu button:hover:not(:disabled),
+body.dark-mode .timeline-context-menu button:focus-visible:not(:disabled) {
+    background: rgba(59, 130, 246, 0.18);
+}
+
+body.dark-mode .timeline-context-menu button.danger:hover:not(:disabled),
+body.dark-mode .timeline-context-menu button.danger:focus-visible:not(:disabled) {
+    background: rgba(248, 113, 113, 0.16);
+    color: #fecaca;
+}
+
+body.dark-mode .timeline-context-shortcut {
+    color: #94a3b8;
+}
+
+body.dark-mode .app-footer {
+    background: var(--surface-shell);
+    border-top-color: var(--border-color);
+}

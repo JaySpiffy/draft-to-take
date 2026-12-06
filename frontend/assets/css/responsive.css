@@ -1,0 +1,570 @@
+/* Responsive Design */
+
+/* Tablet and below */
+@media (max-width: 1360px) {
+    body[data-current-page="studio"] .studio-canvas-workspace {
+        grid-template-columns: 72px minmax(236px, 284px) minmax(0, 1fr);
+    }
+
+    body[data-current-page="studio"] .studio-canvas-workspace.tool-panel-collapsed {
+        grid-template-columns: 72px 40px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1180px) {
+    body[data-current-page="studio"] .studio-canvas-workspace {
+        grid-template-columns: 72px minmax(224px, 280px) minmax(0, 1fr);
+    }
+
+    body[data-current-page="studio"] .studio-canvas-workspace.tool-panel-collapsed {
+        grid-template-columns: 72px 40px minmax(0, 1fr);
+    }
+
+    body[data-current-page="studio"] .studio-canvas-workspace .script-canvas-layout {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-current-page="studio"] .script-canvas-resizer {
+        display: none;
+    }
+
+    body[data-current-page="studio"] .studio-bottom-timeline-header {
+        padding-inline: var(--spacing-3);
+    }
+
+    body[data-current-page="studio"] .studio-bottom-timeline-body {
+        padding-inline: var(--spacing-3);
+    }
+
+    body[data-current-page="studio"] .studio-inline-timeline-toolbar,
+    body[data-current-page="studio"] .studio-inline-selected-clip {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    body[data-current-page="studio"] .studio-inline-timeline {
+        min-width: 620px;
+    }
+}
+
+@media (max-width: 768px) {
+    #app-settings.settings-modal-active {
+        padding: 0;
+    }
+
+    #app-settings.settings-modal-active .app-settings-surface {
+        width: 100%;
+        min-height: 100%;
+        border-radius: 0;
+        padding: var(--spacing-4);
+    }
+
+    #app-settings.settings-modal-active .app-settings-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    body[data-current-page="studio"] .studio-inline-timeline {
+        min-width: 560px;
+    }
+
+    .header-content {
+        padding: var(--spacing-3) var(--spacing-4);
+    }
+    
+    .main-content {
+        padding: var(--spacing-4);
+    }
+
+    .studio-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-sidebar {
+        position: static;
+    }
+
+    .workspace-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .workspace-meta-grid {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .workspace-stat {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .tab-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .page-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .tab-button {
+        flex: 1;
+        min-width: 120px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .page-nav-button {
+        flex: 1;
+        min-width: 120px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .workspace-title {
+        font-size: 1.5rem;
+    }
+
+    .page-card-grid,
+    .studio-hub-entry-grid,
+    .demo-project-card-grid,
+    .home-page-columns,
+    .voice-library-grid,
+    .saved-projects-grid,
+    .file-card-grid,
+    .voice-library-content {
+        grid-template-columns: 1fr;
+    }
+
+    .demo-project-guide-header {
+        grid-template-columns: 1fr;
+    }
+
+    .starter-voice-pack-card {
+        grid-template-columns: 1fr;
+    }
+
+    .starter-voice-pack-actions {
+        justify-content: flex-start;
+    }
+
+    .demo-project-setup-steps {
+        justify-content: flex-start;
+    }
+
+    .voice-library-toolbar,
+    .voice-library-search-row,
+    .voice-library-panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .voice-library-toolbar-actions,
+    .voice-library-tabs {
+        justify-content: flex-start;
+    }
+
+    .voice-library-tabs {
+        flex-wrap: wrap;
+    }
+
+    .voice-library-search {
+        width: 100%;
+    }
+
+    .voice-library-synth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .voice-library-synth-advanced-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .voice-library-synth-header {
+        flex-direction: column;
+    }
+
+    .voice-library-row {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .voice-library-row-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+    .voice-library-inspector {
+        position: static;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .script-canvas-layout,
+    .script-canvas-pending-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .script-canvas-generation-bar,
+    .script-canvas-generation-fields,
+    .script-canvas-generation-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .studio-canvas-workspace,
+    body[data-current-page="studio"] .studio-canvas-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .script-canvas-corner-popover {
+        min-width: min(220px, calc(100vw - 2rem));
+    }
+
+    .studio-tool-rail,
+    body[data-current-page="studio"] .studio-tool-rail {
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .studio-tool-tab,
+    body[data-current-page="studio"] .studio-tool-tab {
+        min-width: 74px;
+    }
+
+    .studio-tool-panel,
+    body[data-current-page="studio"] .studio-tool-panel {
+        border-right: 0;
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .studio-tool-panel.collapsed,
+    body[data-current-page="studio"] .studio-tool-panel.collapsed {
+        display: none;
+    }
+
+    .studio-canvas-workspace .script-canvas-layout,
+    body[data-current-page="studio"] .studio-canvas-workspace .script-canvas-layout {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-current-page="studio"] .studio-tool-panel-body {
+        height: auto;
+        max-height: 360px;
+    }
+
+    .studio-bottom-timeline-header,
+    body[data-current-page="studio"] .studio-bottom-timeline-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: var(--spacing-3);
+    }
+
+    .studio-bottom-timeline-actions,
+    body[data-current-page="studio"] .studio-bottom-timeline-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .vectors-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .versions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .progress-header {
+        flex-direction: column;
+        gap: var(--spacing-3);
+        align-items: flex-start;
+    }
+    
+    .result-header {
+        flex-direction: column;
+        gap: var(--spacing-3);
+        align-items: center;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        gap: var(--spacing-3);
+        align-items: flex-start;
+    }
+    
+    .line-header {
+        flex-direction: column;
+        gap: var(--spacing-3);
+        align-items: flex-start;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: var(--spacing-4);
+    }
+    
+    .notification-container {
+        left: var(--spacing-4);
+        right: var(--spacing-4);
+    }
+    
+    .notification {
+        min-width: auto;
+        max-width: none;
+    }
+    
+    /* Batch Processing Responsive */
+    .batch-modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .batch-modal-header {
+        padding: var(--spacing-4);
+    }
+    
+    .batch-modal-body {
+        padding: var(--spacing-4);
+    }
+    
+    .batch-parsing-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .batch-settings-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .batch-template-presets {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .batch-preview-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .batch-modal-actions {
+        flex-direction: column;
+        gap: var(--spacing-3);
+    }
+    
+    .batch-modal-actions-left,
+    .batch-modal-actions-right {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .batch-text-actions {
+        flex-direction: column;
+    }
+    
+    /* Line Editor Responsive */
+    .line-editor-panel {
+        padding: var(--spacing-3);
+    }
+    
+    .line-editor-header {
+        flex-direction: column;
+        gap: var(--spacing-2);
+        align-items: flex-start;
+    }
+    
+    .line-editor-actions {
+        flex-direction: column;
+    }
+    
+    .line-editor-modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .line-editor-modal-header {
+        padding: var(--spacing-4);
+    }
+    
+    .line-editor-modal-body {
+        padding: var(--spacing-4);
+    }
+    
+    .line-editor-modal-footer {
+        flex-direction: column;
+        gap: var(--spacing-3);
+    }
+    
+    .line-editor-modal-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .draggable-segment .segment-text {
+        max-width: 150px;
+    }
+    
+    .preview-segment .segment-text {
+        max-width: 150px;
+    }
+    
+    /* Edit Segment Modal Responsive */
+    .edit-segment-modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .edit-segment-modal-header {
+        padding: var(--spacing-4);
+    }
+    
+    .edit-segment-modal-body {
+        padding: var(--spacing-4);
+    }
+    
+    .edit-segment-modal-footer {
+        flex-direction: column;
+        gap: var(--spacing-3);
+    }
+    
+    .edit-segment-modal-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Keyboard Shortcuts Modal Responsive */
+    .keyboard-shortcuts-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .keyboard-shortcuts-header {
+        padding: var(--spacing-4);
+    }
+    
+    .keyboard-shortcuts-body {
+        padding: var(--spacing-4);
+    }
+    
+    .keyboard-shortcuts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .keyboard-shortcuts-footer {
+        padding: var(--spacing-4);
+    }
+    
+    /* Emotion Timeline Responsive */
+    .emotion-control-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .emotion-presets {
+        grid-template-columns: 1fr;
+    }
+    
+    .emotion-keyframe-editor-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .emotion-keyframe-editor-header {
+        padding: var(--spacing-4);
+    }
+    
+    .emotion-keyframe-editor-body {
+        padding: var(--spacing-4);
+    }
+    
+    .emotion-keyframe-editor-footer {
+        flex-direction: column;
+        gap: var(--spacing-3);
+    }
+    
+    .emotion-keyframe-editor-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .emotion-preview-controls {
+        flex-direction: column;
+        gap: var(--spacing-3);
+    }
+    
+    .emotion-preview-progress {
+        width: 100%;
+    }
+    
+    .emotion-preview-time {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 980px) {
+    .studio-hub-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .studio-hub-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .workspace-meta-grid,
+    .studio-project-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .tab-header h2 {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .tab-header p {
+        font-size: var(--font-size-base);
+    }
+    
+    .tool-header h3 {
+        font-size: var(--font-size-lg);
+    }
+    
+    .section-header h3 {
+        font-size: var(--font-size-lg);
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Batch Processing Mobile */
+    .batch-template-presets {
+        grid-template-columns: 1fr;
+    }
+    
+    .batch-preview-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .batch-tab-button {
+        padding: var(--spacing-3) var(--spacing-2);
+        font-size: var(--font-size-sm);
+    }
+    
+    .batch-tab-button i {
+        display: none;
+    }
+}

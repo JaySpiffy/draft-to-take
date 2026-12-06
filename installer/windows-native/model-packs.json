@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "groups": {
+    "core": ["core-indextts2"],
+    "script": ["script-llm-qwen"],
+    "voice-forge": ["omnivoice"],
+    "sound-design": ["moss-sfx", "ace-music"],
+    "transcription": ["whisper-large-v3-turbo", "speechbrain-speaker-ecapa"],
+    "full-studio": [
+      "core-indextts2",
+      "script-llm-qwen",
+      "omnivoice",
+      "moss-sfx",
+      "ace-music",
+      "whisper-large-v3-turbo",
+      "speechbrain-speaker-ecapa"
+    ]
+  },
+  "packs": [
+    {
+      "id": "core-indextts2",
+      "model_registry_id": "indextts2",
+      "label": "Dialogue Voice Engine",
+      "description": "Official IndexTTS2 checkpoint bundle used for Script Canvas dialogue generation.",
+      "kind": "indextts2",
+      "repo_id": "IndexTeam/IndexTTS-2",
+      "revision": "740dcaff396282ffb241903d150ac011cd4b1ede",
+      "target_env": "INDTEXTS_MODEL_PATH",
+      "download_size_bytes": 5895818637,
+      "required": true,
+      "commercial_use": true
+    },
+    {
+      "id": "script-llm-qwen",
+      "model_registry_id": "qwen3-8b-gguf",
+      "label": "AI Script Writer",
+      "description": "Qwen3 GGUF model used by the managed script assistant sidecar once native LLM packaging is enabled.",
+      "kind": "hf_file",
+      "repo_id": "Qwen/Qwen3-8B-GGUF",
+      "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+      "filename": "Qwen3-8B-Q4_K_M.gguf",
+      "reuse_glob": "*.gguf",
+      "target_relative_to_shared": "models/llm",
+      "download_size_bytes": 5027783488,
+      "commercial_use": true
+    },
+    {
+      "id": "omnivoice",
+      "model_registry_id": "omnivoice-pretrained",
+      "label": "OmniVoice Voice Designer",
+      "description": "Creates original prepared voices without requiring a voice-clone recording. The published model is licensed for non-commercial use.",
+      "kind": "hf_snapshot_cache",
+      "repo_id": "k2-fsa/OmniVoice",
+      "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+      "cache_relative_to_shared": "models/omnivoice-native",
+      "download_size_bytes": 3267470260,
+      "commercial_use": false,
+      "license_note": "Current published OmniVoice weights are non-commercial."
+    },
+    {
+      "id": "moss-sfx",
+      "model_registry_id": "moss-soundeffect-v2",
+      "label": "MOSS Sound Effects",
+      "description": "Commercial-safe MOSS-SoundEffect v2.0 weights for SFX and ambience generation.",
+      "kind": "hf_snapshot_cache",
+      "repo_id": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "e35df4d82fbe87fcd5d14e5d100e349c0c3c076d",
+      "cache_relative_to_shared": "models/moss-sfx-native",
+      "download_size_bytes": 11230170282,
+      "commercial_use": true,
+      "required_files": [
+        {"path": "model_index.json", "min_bytes": 1},
+        {"path": "text_encoder/model.safetensors.index.json", "min_bytes": 1},
+        {"path": "text_encoder/model-00001-of-00002.safetensors", "min_bytes": 1048576},
+        {"path": "text_encoder/model-00002-of-00002.safetensors", "min_bytes": 1048576},
+        {"path": "transformer/diffusion_pytorch_model.safetensors", "min_bytes": 1048576},
+        {"path": "vae/vae_128d_48k.pth", "min_bytes": 1048576}
+      ]
+    },
+    {
+      "id": "ace-music",
+      "model_registry_id": "ace-step-1.5",
+      "label": "ACE-Step Music",
+      "description": "Commercial-safe ACE-Step 1.5 model bundle for instrumental music generation.",
+      "kind": "hf_snapshot_local",
+      "repo_id": "ACE-Step/Ace-Step1.5",
+      "revision": "19671f406d603126926c1b7e2adc169acbcade22",
+      "target_relative_to_shared": "models/ace-step",
+      "download_size_bytes": 10092102593,
+      "commercial_use": true,
+      "required_files": [
+        {"path": "config.json", "min_bytes": 1},
+        {"path": "acestep-v15-turbo/config.json", "min_bytes": 1},
+        {"path": "acestep-v15-turbo/model.safetensors", "min_bytes": 1048576},
+        {"path": "acestep-5Hz-lm-1.7B/config.json", "min_bytes": 1},
+        {"path": "acestep-5Hz-lm-1.7B/model.safetensors", "min_bytes": 1048576},
+        {"path": "Qwen3-Embedding-0.6B/config.json", "min_bytes": 1},
+        {"path": "Qwen3-Embedding-0.6B/model.safetensors", "min_bytes": 1048576},
+        {"path": "vae/config.json", "min_bytes": 1},
+        {"path": "vae/diffusion_pytorch_model.safetensors", "min_bytes": 1048576}
+      ]
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "model_registry_id": "whisper-large-v3-turbo",
+      "label": "Multilingual Local Transcription",
+      "description": "Pinned MIT-licensed Whisper Large v3 Turbo conversion for multilingual transcription and speech-to-English translation.",
+      "kind": "hf_snapshot_local",
+      "repo_id": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+      "revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+      "target_relative_to_shared": "models/transcription/whisper-large-v3-turbo",
+      "download_size_bytes": 1621668947,
+      "commercial_use": true,
+      "license_note": "MIT source weights and conversion. English is qualified; other languages require user review.",
+      "required_files": [
+        {"path": "config.json", "min_bytes": 1},
+        {"path": "model.bin", "min_bytes": 1048576},
+        {"path": "tokenizer.json", "min_bytes": 1048576},
+        {"path": "vocabulary.json", "min_bytes": 1024}
+      ]
+    },
+    {
+      "id": "faster-whisper-small-en",
+      "model_registry_id": "faster-whisper-small-en",
+      "label": "Local English Transcription",
+      "description": "Pinned MIT-licensed faster-whisper small.en model for imported-audio transcription.",
+      "kind": "hf_snapshot_local",
+      "repo_id": "Systran/faster-whisper-small.en",
+      "revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+      "target_relative_to_shared": "models/transcription/whisper-small-en",
+      "download_size_bytes": 509607936,
+      "commercial_use": true,
+      "license_note": "MIT model weights; English transcription only.",
+      "required_files": [
+        {"path": "config.json", "min_bytes": 1},
+        {"path": "model.bin", "min_bytes": 1048576},
+        {"path": "tokenizer.json", "min_bytes": 1048576},
+        {"path": "vocabulary.txt", "min_bytes": 1024}
+      ]
+    },
+    {
+      "id": "speechbrain-speaker-ecapa",
+      "model_registry_id": "speechbrain-speaker-ecapa",
+      "label": "Speaker Analysis",
+      "description": "Apache-2.0 ECAPA voice embeddings for editable baseline speaker segmentation and voice-quality evidence.",
+      "kind": "hf_snapshot_local",
+      "repo_id": "speechbrain/spkrec-ecapa-voxceleb",
+      "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+      "target_relative_to_shared": "models/pretrained/spkrec-ecapa-voxceleb",
+      "download_size_bytes": 93428122,
+      "commercial_use": true,
+      "license_note": "Apache-2.0 model; diarization is an editable baseline, not a final speaker-identification guarantee.",
+      "required_files": [
+        {"path": "hyperparams.yaml", "min_bytes": 1},
+        {"path": "embedding_model.ckpt", "min_bytes": 1048576},
+        {"path": "mean_var_norm_emb.ckpt", "min_bytes": 1},
+        {"path": "classifier.ckpt", "min_bytes": 1}
+      ]
+    }
+  ]
+}

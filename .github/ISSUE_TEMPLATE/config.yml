@@ -1,5 +1,8 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
-  - name: Draft to Take beta setup notes
-    url: https://github.com/JaySpiffy/draft-to-take
-    about: Check the main project page before filing a setup issue.
+  - name: User manual
+    url: https://github.com/JaySpiffy/draft-to-take-source/blob/main/docs/manual/USER_MANUAL.md
+    about: Check the current Script Canvas-first user manual.
+  - name: Docker setup guide
+    url: https://github.com/JaySpiffy/draft-to-take-source/blob/main/docker/README.md
+    about: Use this for first-run setup, model download notes, and Docker troubleshooting.

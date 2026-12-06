@@ -1,0 +1,41 @@
+"""Trusted built-in adapters for existing Draft to Take engines."""
+
+from .builtin import (
+    ComfyUIImageGenerationAdapter,
+    ComfyUIVideoGenerationAdapter,
+    CompatibleLocalDialogueAdapter,
+    CompatibleLocalVoiceDesignerAdapter,
+    CosyVoice3DialogueAdapter,
+    DeepFilterNetRestorationAdapter,
+    FasterWhisperTranscriptionAdapter,
+    IndexTTS2DialogueAdapter,
+    OmniVoiceDesignerAdapter,
+    PyannoteCommunityDiarizationAdapter,
+    Qwen3BaseDialogueAdapter,
+    QwenVoiceDesignerAdapter,
+    OpenAICompatibleScriptAdapter,
+    SidecarMusicAdapter,
+    SidecarSoundEffectAdapter,
+    SpeechBrainDiarizationAdapter,
+    WhisperLargeV3TurboTranscriptionAdapter,
+)
+
+__all__ = [
+    "ComfyUIImageGenerationAdapter",
+    "ComfyUIVideoGenerationAdapter",
+    "CompatibleLocalDialogueAdapter",
+    "CompatibleLocalVoiceDesignerAdapter",
+    "CosyVoice3DialogueAdapter",
+    "DeepFilterNetRestorationAdapter",
+    "FasterWhisperTranscriptionAdapter",
+    "IndexTTS2DialogueAdapter",
+    "OmniVoiceDesignerAdapter",
+    "PyannoteCommunityDiarizationAdapter",
+    "Qwen3BaseDialogueAdapter",
+    "QwenVoiceDesignerAdapter",
+    "OpenAICompatibleScriptAdapter",
+    "SidecarMusicAdapter",
+    "SidecarSoundEffectAdapter",
+    "SpeechBrainDiarizationAdapter",
+    "WhisperLargeV3TurboTranscriptionAdapter",
+]

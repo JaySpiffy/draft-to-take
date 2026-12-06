@@ -1,0 +1,13 @@
+{
+  "name": "draft-to-take-frontend-regressions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "syntax": "node check_syntax.mjs",
+    "unit": "node check_script_canvas_utils.mjs && node check_script_canvas_markdown_import.mjs && node check_script_canvas_ui_contract.mjs && node check_script_canvas_sound_batch.mjs && node check_script_canvas_emotion_provenance.mjs && node check_script_ai_project_selection.mjs && node check_sfx_asset_library_paging.mjs && node check_voice_library_asset_metadata.mjs && node check_voice_designer_contract.mjs && node check_audio_tools_contract.mjs && node check_local_transcription_contract.mjs && node check_language_capability_contract.mjs && node check_semantic_theme_tokens.mjs && node check_model_manager_contract.mjs && node check_update_manager_contract.mjs && node check_pronunciation_dictionary_contract.mjs && node check_timeline_take_history_contract.mjs && node check_timeline_editing_commands.mjs && node check_timeline_export_package_contract.mjs && node check_timeline_performance_direction_contract.mjs && node check_visual_storyboard_contract.mjs && node check_timeline_text_overlay_contract.mjs && node check_production_studio_contract.mjs && node check_script_canvas_visual_planning_contract.mjs && node check_script_canvas_quality_polish.mjs",
+    "test": "node run_frontend_regressions.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

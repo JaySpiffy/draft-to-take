@@ -1,0 +1,101 @@
+﻿# Draft to Take Backend - FastAPI with CUDA support
+FROM nvidia/cuda:12.8.0-devel-ubuntu22.04
+
+# Prevent interactive prompts during build
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Set working directory
+WORKDIR /app
+
+ARG INSTALL_DEEPSPEED=true
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.10 \
+    python3.10-dev \
+    python3.10-venv \
+    python3-pip \
+    ffmpeg \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install pip tooling
+RUN python3.10 -m pip install --no-cache-dir --upgrade pip setuptools wheel
+ENV HF_HOME="/app/shared/models/checkpoints/hf_cache"
+ENV HF_HUB_CACHE="/app/shared/models/checkpoints/hf_cache"
+
+# Install CUDA-enabled PyTorch before copying frequently edited project docs so
+# README/license changes do not invalidate this multi-gigabyte layer.
+RUN python3.10 -m pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cu128 \
+    --extra-index-url https://pypi.org/simple \
+    torch==2.8.0+cu128 torchaudio==2.8.0+cu128
+
+# Copy project metadata and install third-party dependencies before application
+# source. This keeps the multi-gigabyte dependency layer reusable when only
+# backend code changes.
+COPY pyproject.toml README.md LICENSE NOTICE LICENSE_SCOPE.md THIRD_PARTY_NOTICES.md ./
+
+RUN mkdir -p backend indextts \
+    && touch backend/__init__.py indextts/__init__.py \
+    && if [ "$INSTALL_DEEPSPEED" = "true" ] || [ "$INSTALL_DEEPSPEED" = "1" ]; then \
+        python3.10 -m pip install --no-cache-dir ".[webui,deepspeed,test]"; \
+    else \
+        python3.10 -m pip install --no-cache-dir ".[webui,test]"; \
+    fi \
+    && rm -rf backend indextts
+
+# Copy application code
+COPY backend ./backend
+COPY tests ./tests
+COPY indextts ./indextts
+COPY compliance ./compliance
+COPY installer/windows-native/scripts/install_model_packs.py ./installer/windows-native/scripts/install_model_packs.py
+COPY docker/download_models.py ./docker/download_models.py
+COPY docker/backend-entrypoint.sh ./docker/backend-entrypoint.sh
+COPY docker/script_llm_service.py ./docker/script_llm_service.py
+COPY docker/sound_service_common.py ./docker/sound_service_common.py
+COPY docker/moss_sfx_service.py ./docker/moss_sfx_service.py
+COPY docker/ace_music_service.py ./docker/ace_music_service.py
+COPY docker/qwen_dialogue_service.py ./docker/qwen_dialogue_service.py
+COPY docker/pyannote_diarization_service.py ./docker/pyannote_diarization_service.py
+COPY docker/Dockerfile.pyannote-diarization ./docker/Dockerfile.pyannote-diarization
+COPY docker/docker-compose.yml ./docker/docker-compose.yml
+COPY docker/docker-compose.gpu.yml ./docker/docker-compose.gpu.yml
+COPY docker/start.bat ./docker/start.bat
+
+# Replace the metadata-only wheel above with the real local package without
+# reinstalling its already-cached dependencies.
+RUN python3.10 -m pip install --no-cache-dir --no-deps .
+
+# Included for the sidecar contract tests; the backend never imports or starts
+# CosyVoice runtime dependencies during normal operation.
+COPY docker/cosy_dialogue_service.py ./docker/cosy_dialogue_service.py
+
+# Create required directories
+RUN mkdir -p /app/shared/audio/uploads /app/shared/audio/outputs /app/shared/audio/temp /app/shared/audio/speakers /app/shared/audio/source_clips /app/shared/audio/temp_conversation_segments /app/shared/data/project_saves /app/shared/data/timeline_projects /app/shared/images/generated /app/shared/images/imported /app/shared/models/checkpoints /app/shared/models/pretrained /app/shared/models/checkpoints/hf_cache /root/.cache/torch_extensions /root/.triton/autotune \
+    && chmod +x /app/docker/backend-entrypoint.sh
+
+# Set environment variables
+ENV INDTEXTS_HOST=0.0.0.0
+ENV INDTEXTS_PORT=8000
+ENV INDTEXTS_USE_GPU=true
+ENV INDTEXTS_DEVICE=auto
+ENV INDTEXTS_USE_FP16=auto
+ENV INDTEXTS_USE_DEEPSPEED=true
+ENV INDTEXTS_SPEAKER_ANALYSIS_DEVICE=cpu
+ENV INDTEXTS_AUTO_DOWNLOAD_MODELS=true
+ENV INDTEXTS_MODEL_REPO=IndexTeam/IndexTTS-2
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH="/app/backend:/app"
+
+# Expose port
+EXPOSE 8000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD /bin/sh -c "curl -fsS http://localhost:8000/health | grep -q '\"model_loaded\":true'" || exit 1
+
+# Run the FastAPI server
+CMD ["/app/docker/backend-entrypoint.sh"]

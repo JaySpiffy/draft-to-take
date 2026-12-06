@@ -1,0 +1,228 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    /* Color Palette */
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #dbeafe;
+    --secondary-color: #64748b;
+    --secondary-hover: #475569;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --error-color: #ef4444;
+    --info-color: #3b82f6;
+    
+    /* Neutral Colors */
+    --white: #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+
+    /* Semantic theme colors */
+    --surface-ground: #f5f7fb;
+    --surface-shell: #ffffff;
+    --surface-panel: #ffffff;
+    --surface-panel-strong: #f8fafc;
+    --surface-elevated: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --surface-selected: #eff6ff;
+    --surface-warning: #fffbeb;
+    --control-bg: #ffffff;
+    --control-bg-muted: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-inverse: #ffffff;
+    --border-color: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --focus-ring: rgba(37, 99, 235, 0.3);
+    --accent-soft: rgba(37, 99, 235, 0.1);
+    --accent-selected: rgba(37, 99, 235, 0.16);
+    --panel-shadow: 0 16px 42px rgba(15, 23, 42, 0.06);
+    --status-info-bg: #dbeafe;
+    --status-info-text: #1d4ed8;
+    --status-success-bg: #dcfce7;
+    --status-success-text: #166534;
+    --status-warning-bg: #fef3c7;
+    --status-warning-text: #92400e;
+    --status-danger-bg: #fee2e2;
+    --status-danger-text: #991b1b;
+    --status-neutral-bg: #f1f5f9;
+    --status-neutral-text: #475569;
+    --button-strong-bg: #0f172a;
+    --button-strong-text: #ffffff;
+    
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    
+    /* Spacing */
+    --spacing-1: 0.25rem;
+    --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
+    --spacing-4: 1rem;
+    --spacing-5: 1.25rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-10: 2.5rem;
+    --spacing-12: 3rem;
+    --spacing-16: 4rem;
+
+    /* Compact product density */
+    --control-height: 2.25rem;
+    --page-gutter: clamp(1rem, 1.8vw, 1.5rem);
+    --panel-padding: 0.875rem;
+    --section-gap: 0.75rem;
+    
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* Transitions */
+    --transition-fast: 150ms ease-in-out;
+    --transition-normal: 300ms ease-in-out;
+    --transition-slow: 500ms ease-in-out;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: var(--text-primary);
+    background-color: var(--surface-ground);
+    min-height: 100vh;
+    color-scheme: light;
+}
+
+.skip-link {
+    position: absolute;
+    left: var(--spacing-4);
+    top: -48px;
+    z-index: 1200;
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--radius-md);
+    background-color: var(--gray-900);
+    color: var(--white);
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: var(--spacing-4);
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Dark Mode Color Variables */
+body.dark-mode {
+    /* Dark Mode Color Variables */
+    --dm-primary-color: #60a5fa;
+    --dm-primary-hover: #93c5fd;
+    --dm-primary-light: #1e3a8a;
+    --dm-secondary-color: #94a3b8;
+    --dm-secondary-hover: #cbd5e1;
+    --dm-success-color: #34d399;
+    --dm-warning-color: #fbbf24;
+    --dm-error-color: #f87171;
+    --dm-info-color: #60a5fa;
+    
+    /* Dark Mode Neutral Colors */
+    --dm-white: #0f172a;
+    --dm-gray-50: #1e293b;
+    --dm-gray-100: #334155;
+    --dm-gray-200: #475569;
+    --dm-gray-300: #64748b;
+    --dm-gray-400: #94a3b8;
+    --dm-gray-500: #cbd5e1;
+    --dm-gray-600: #e2e8f0;
+    --dm-gray-700: #f1f5f9;
+    --dm-gray-800: #f8fafc;
+    --dm-gray-900: #ffffff;
+
+    --surface-ground: #08111f;
+    --surface-shell: #0f172a;
+    --surface-panel: #111c2f;
+    --surface-panel-strong: #17233a;
+    --surface-elevated: #1e293b;
+    --surface-subtle: #162238;
+    --surface-selected: rgba(37, 99, 235, 0.2);
+    --surface-warning: rgba(245, 158, 11, 0.14);
+    --control-bg: #0b1220;
+    --control-bg-muted: #17233a;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #9aa9bc;
+    --text-inverse: #08111f;
+    --border-color: rgba(148, 163, 184, 0.28);
+    --border-strong: rgba(148, 163, 184, 0.45);
+    --focus-ring: rgba(96, 165, 250, 0.34);
+    --accent-soft: rgba(96, 165, 250, 0.14);
+    --accent-selected: rgba(96, 165, 250, 0.22);
+    --panel-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    --status-info-bg: rgba(59, 130, 246, 0.18);
+    --status-info-text: #bfdbfe;
+    --status-success-bg: rgba(34, 197, 94, 0.18);
+    --status-success-text: #bbf7d0;
+    --status-warning-bg: rgba(245, 158, 11, 0.18);
+    --status-warning-text: #fde68a;
+    --status-danger-bg: rgba(239, 68, 68, 0.18);
+    --status-danger-text: #fecaca;
+    --status-neutral-bg: rgba(148, 163, 184, 0.14);
+    --status-neutral-text: #cbd5e1;
+    --button-strong-bg: #f8fafc;
+    --button-strong-text: #08111f;
+    
+    /* Apply dark mode colors */
+    color: var(--text-primary);
+    background-color: var(--surface-ground);
+    color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
