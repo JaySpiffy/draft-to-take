@@ -17,6 +17,9 @@
 }
 
 .form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"],
+.form-group input[type="search"],
 .form-group input[type="url"],
 .form-group input[type="number"],
 .form-group input[type="range"],
@@ -53,6 +56,33 @@
 
 .form-group input[type="checkbox"] {
     margin-right: var(--spacing-2);
+}
+
+.form-group input[type="file"] {
+    width: 100%;
+    min-height: var(--control-height);
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--control-bg);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+}
+
+.form-group input[type="file"]::file-selector-button {
+    margin-right: var(--spacing-3);
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm, 6px);
+    background-color: var(--control-bg-muted);
+    color: var(--text-primary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background-color: var(--border-color);
 }
 
 /* Buttons */
@@ -214,13 +244,23 @@ body.dark-mode .form-group label {
 }
 
 body.dark-mode .form-group input[type="text"],
+body.dark-mode .form-group input[type="password"],
+body.dark-mode .form-group input[type="email"],
+body.dark-mode .form-group input[type="search"],
 body.dark-mode .form-group input[type="url"],
 body.dark-mode .form-group input[type="number"],
 body.dark-mode .form-group input[type="range"],
+body.dark-mode .form-group input[type="file"],
 body.dark-mode .form-group select,
 body.dark-mode .form-group textarea {
     background-color: var(--dm-gray-200);
     border-color: var(--dm-gray-300);
+    color: var(--dm-gray-800);
+}
+
+body.dark-mode .form-group input[type="file"]::file-selector-button {
+    background-color: var(--dm-gray-300);
+    border-color: var(--dm-gray-400);
     color: var(--dm-gray-800);
 }
 

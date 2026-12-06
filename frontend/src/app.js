@@ -1,6 +1,6 @@
 // IndexTTS2 Frontend Application - Main Entry Point
 // Import all modules with proper error handling
-const FRONTEND_BUILD_VERSION = '2026-12-06-quality-polish-216';
+const FRONTEND_BUILD_VERSION = '2026-12-06-ui-polish-217';
 window.__INDEXTTS_BUILD_VERSION = FRONTEND_BUILD_VERSION;
 
 // Initialize the app with proper module loading

@@ -12,7 +12,7 @@ import {
     normalizeScriptCanvasLineMatchText,
     normalizeScriptCanvasTimelineSyncStateValue,
     splitScriptCanvasDialogueForPacing,
-} from './scriptCanvasUtils.js?v=2026-12-06-quality-polish-216';
+} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
 
 IndexTTSApp.prototype.parseScriptCanvasSpeakerLines = function(scriptText) {
     const parsedLines = [];

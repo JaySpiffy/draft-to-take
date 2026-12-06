@@ -123,6 +123,7 @@ $repoDirectories = @(
     "backend",
     "frontend",
     "indextts",
+    "compliance",
     "installer\windows-native"
 )
 
@@ -134,7 +135,7 @@ $repoFiles = @(
     "pyproject.toml",
     "README.md",
     "LICENSE",
-    "LICENSE_ZH.txt",
+    "NOTICE",
     "LICENSE_SCOPE.md",
     "THIRD_PARTY_NOTICES.md"
 )

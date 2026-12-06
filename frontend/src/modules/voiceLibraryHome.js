@@ -1,4 +1,4 @@
-import { ensureVoiceLibraryState } from './voiceLibraryShared.js?v=2026-12-06-quality-polish-216';
+import { ensureVoiceLibraryState } from './voiceLibraryShared.js?v=2026-12-06-ui-polish-217';
 
 IndexTTSApp.prototype.addCharacterToScriptCanvasCast = function(profileId = '') {
     const character = (this.voiceLibraryState.characterProfiles || []).find((item) => item.id === profileId);

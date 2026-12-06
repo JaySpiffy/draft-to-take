@@ -71,11 +71,11 @@ foreach ($relative in $requiredRepoFiles) {
 }
 
 $iss = Get-Content -Raw -LiteralPath $issPath
-if ($iss -notmatch 'MyAppVersion "3\.0\.0-beta\.20-dev"') {
-    throw "Native installer version does not match the current development update channel"
+if ($iss -notmatch 'MyAppVersion "3\.0\.0"') {
+    throw "Native installer version does not match the current 3.0.0 release channel"
 }
 $updateChannel = Get-Content -Raw -LiteralPath (Join-Path $repoRoot "installer\windows-native\update-channel.json") | ConvertFrom-Json
-if ($updateChannel.current_version -ne "3.0.0-beta.20-dev") {
+if ($updateChannel.current_version -ne "3.0.0") {
     throw "Native update channel version does not match the installer"
 }
 if ($iss -notmatch "PrivilegesRequired=lowest") {
@@ -101,6 +101,12 @@ if ($iss -notmatch '\[Components\]' -or $iss -notmatch 'models\\script' -or $iss
 }
 if ($iss -notmatch 'models\\sound') {
     throw "Installer should expose the commercial-safe MOSS/ACE sound-design pack"
+}
+if ($iss -notmatch 'models\\transcription') {
+    throw "Installer should expose the Whisper Turbo + ECAPA local transcription pack"
+}
+if ($iss -notmatch 'CreateInputDirPage' -or $iss -notmatch 'DRAFT_TO_TAKE_SHARED_DIR') {
+    throw "Installer should allow selecting a custom drive/folder for shared data and models"
 }
 if ($iss -notmatch 'bootstrap-omnivoice-runtime\.ps1') {
     throw "Free-beta Full Studio should prepare the OmniVoice Voice Designer runtime"

@@ -1,8 +1,8 @@
-; Draft to Take dockerless Windows installer scaffold.
+; Draft to Take dockerless Windows installer.
 ; Build with installer\windows-native\scripts\build-installer.ps1.
 
 #define MyAppName "Draft to Take"
-#define MyAppVersion "3.0.0-beta.20-dev"
+#define MyAppVersion "3.0.0"
 #define MyAppPublisher "Draft to Take"
 #define SourceRoot "..\..\release\windows-native\staging\app"
 
@@ -18,12 +18,13 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\..\release\windows-native
-OutputBaseFilename=DraftToTake-Native-Setup
+OutputBaseFilename=DraftToTake-Setup-v{#MyAppVersion}
+SetupIconFile=..\..\frontend\assets\images\favicon.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayName={#MyAppName}
-UninstallDisplayIcon={app}\DraftToTake.bat
+UninstallDisplayIcon={app}\frontend\assets\images\favicon.ico
 SetupLogging=yes
 AlwaysShowComponentsList=yes
 
@@ -37,9 +38,10 @@ Name: "custom"; Description: "Custom"; Flags: iscustom
 
 [Components]
 Name: "core"; Description: "Core dialogue voice engine (required)"; Types: full core custom; Flags: fixed
-Name: "models\script"; Description: "AI script writer model (Qwen)"; Types: full custom
+Name: "models\script"; Description: "AI script writer and emotion model (Qwen)"; Types: full custom
 Name: "models\voiceforge"; Description: "OmniVoice Voice Designer (non-commercial model licence)"; Types: full custom
 Name: "models\sound"; Description: "Sound design: MOSS effects/ambience and ACE-Step instrumental music"; Types: full custom
+Name: "models\transcription"; Description: "Local transcription and speaker segmentation (Whisper Turbo + ECAPA)"; Types: full custom
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"; Flags: unchecked
@@ -50,12 +52,12 @@ Name: "cleannativeruntime"; Description: "Clean reinstall local runtime first (k
 Source: "{#SourceRoot}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Draft to Take"; Filename: "{app}\DraftToTake.bat"; WorkingDir: "{app}"
+Name: "{group}\Draft to Take"; Filename: "{app}\DraftToTake.bat"; WorkingDir: "{app}"; IconFilename: "{app}\frontend\assets\images\favicon.ico"
 Name: "{group}\Install Full Studio Models"; Filename: "{app}\DraftToTake-Install-Full-Studio.bat"; WorkingDir: "{app}"
 Name: "{group}\Stop Draft to Take"; Filename: "{app}\DraftToTake-Stop.bat"; WorkingDir: "{app}"
 Name: "{group}\Diagnostics"; Filename: "{app}\DraftToTake-Diagnostics.bat"; WorkingDir: "{app}"
 Name: "{group}\Open Data Folder"; Filename: "{app}\DraftToTake-Open-Data.bat"; WorkingDir: "{app}"
-Name: "{autodesktop}\Draft to Take"; Filename: "{app}\DraftToTake.bat"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autodesktop}\Draft to Take"; Filename: "{app}\DraftToTake.bat"; WorkingDir: "{app}"; IconFilename: "{app}\frontend\assets\images\favicon.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\DraftToTake.bat"; WorkingDir: "{app}"; Description: "Launch Draft to Take"; Flags: postinstall nowait skipifsilent unchecked
@@ -71,6 +73,7 @@ Type: filesandordirs; Name: "{app}\.runtime"
 
 [Code]
 var
+  DataDirPage: TInputDirWizardPage;
   NativeSetupProgressPage: TOutputProgressWizardPage;
   NativeSetupStep: Integer;
   NativeSetupStepCount: Integer;
@@ -78,6 +81,85 @@ var
 function IsExistingDraftToTakeInstall(): Boolean;
 begin
   Result := DirExists(ExpandConstant('{localappdata}\DraftToTake\App'));
+end;
+
+function GetDefaultSharedDataDir(): String;
+var
+  EnvFile: String;
+  Lines: TArrayOfString;
+  I, EqPos: Integer;
+  Key, Val, UserProfile: String;
+begin
+  EnvFile := ExpandConstant('{localappdata}\DraftToTake\App\.env.native');
+  if FileExists(EnvFile) and LoadStringsFromFile(EnvFile, Lines) then
+  begin
+    for I := 0 to GetArrayLength(Lines) - 1 do
+    begin
+      EqPos := Pos('=', Lines[I]);
+      if EqPos > 1 then
+      begin
+        Key := Trim(Copy(Lines[I], 1, EqPos - 1));
+        Val := Trim(Copy(Lines[I], EqPos + 1, MaxInt));
+        if (CompareText(Key, 'DRAFT_TO_TAKE_SHARED_DIR') = 0) and (Val <> '') then
+        begin
+          Result := Val;
+          exit;
+        end;
+      end;
+    end;
+  end;
+
+  UserProfile := GetEnv('USERPROFILE');
+  if UserProfile <> '' then
+    Result := AddBackslash(UserProfile) + 'DraftToTake\shared'
+  else
+    Result := ExpandConstant('{localappdata}\DraftToTake\shared');
+end;
+
+procedure WriteSharedDataEnvFile();
+var
+  EnvFile, SelectedDir, Line, Key: String;
+  ExistingLines, UpdatedLines: TArrayOfString;
+  I, EqPos, OutCount: Integer;
+  Replaced: Boolean;
+begin
+  SelectedDir := Trim(DataDirPage.Values[0]);
+  if SelectedDir = '' then
+    SelectedDir := GetDefaultSharedDataDir();
+
+  ForceDirectories(SelectedDir);
+  EnvFile := ExpandConstant('{app}\.env.native');
+  Replaced := False;
+  OutCount := 0;
+
+  if FileExists(EnvFile) and LoadStringsFromFile(EnvFile, ExistingLines) then
+  begin
+    for I := 0 to GetArrayLength(ExistingLines) - 1 do
+    begin
+      Line := ExistingLines[I];
+      EqPos := Pos('=', Line);
+      if EqPos > 1 then
+      begin
+        Key := Trim(Copy(Line, 1, EqPos - 1));
+        if CompareText(Key, 'DRAFT_TO_TAKE_SHARED_DIR') = 0 then
+        begin
+          Line := 'DRAFT_TO_TAKE_SHARED_DIR=' + SelectedDir;
+          Replaced := True;
+        end;
+      end;
+      SetArrayLength(UpdatedLines, OutCount + 1);
+      UpdatedLines[OutCount] := Line;
+      OutCount := OutCount + 1;
+    end;
+  end;
+
+  if not Replaced then
+  begin
+    SetArrayLength(UpdatedLines, OutCount + 1);
+    UpdatedLines[OutCount] := 'DRAFT_TO_TAKE_SHARED_DIR=' + SelectedDir;
+  end;
+
+  SaveStringsToUTF8File(EnvFile, UpdatedLines, False);
 end;
 
 function InitializeSetup(): Boolean;
@@ -97,6 +179,17 @@ end;
 
 procedure InitializeWizard();
 begin
+  DataDirPage := CreateInputDirPage(
+    wpSelectDir,
+    'Select Data and Models Folder',
+    'Where should Draft to Take store downloaded AI models, voices, and projects?',
+    'Full Studio models use 35+ GB of disk space. Choose a folder on a drive with plenty of free space (for example D:\DraftToTake\shared), then click Next.',
+    False,
+    'DraftToTake\shared'
+  );
+  DataDirPage.Add('Shared data, voices, projects, and AI models folder:');
+  DataDirPage.Values[0] := GetDefaultSharedDataDir();
+
   NativeSetupProgressPage := CreateOutputProgressPage(
     'Preparing Draft to Take',
     'The selected local runtimes and model packs are being prepared.'
@@ -147,6 +240,8 @@ begin
     NativeSetupStepCount := NativeSetupStepCount + 2;
   if WizardIsComponentSelected('models\sound') then
     NativeSetupStepCount := NativeSetupStepCount + 2;
+  if WizardIsComponentSelected('models\transcription') then
+    NativeSetupStepCount := NativeSetupStepCount + 1;
 
   NativeSetupProgressPage.Show;
   try
@@ -170,6 +265,11 @@ begin
       RunNativeSetupStep('Preparing isolated MOSS and ACE-Step runtimes', 'bootstrap-sound-runtimes.ps1', '');
     end;
 
+    if WizardIsComponentSelected('models\transcription') then
+    begin
+      RunNativeSetupStep('Downloading local transcription and speaker models', 'install-model-packs.ps1', '-Packs transcription');
+    end;
+
     NativeSetupProgressPage.SetText(
       'Draft to Take is ready',
       'Setup reused existing downloads where possible and preserved your shared data.'
@@ -184,13 +284,16 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
+  begin
+    WriteSharedDataEnvFile();
     PrepareNativeRuntime();
+  end;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usPostUninstall then
   begin
-    MsgBox('Draft to Take user data was preserved in your user profile under DraftToTake\shared.', mbInformation, MB_OK);
+    MsgBox('Draft to Take user data, voices, projects, and downloaded models were preserved in your configured DraftToTake\shared folder.', mbInformation, MB_OK);
   end;
 end;

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "product": "draft-to-take",
-  "channel": "public-beta",
-  "current_version": "3.0.0-beta.20-dev",
+  "channel": "stable",
+  "current_version": "3.0.0",
   "manifest_url": "https://github.com/JaySpiffy/draft-to-take/releases/latest/download/draft-to-take-update.json",
   "release_page_url": "https://github.com/JaySpiffy/draft-to-take/releases/latest",
   "allowed_download_hosts": [

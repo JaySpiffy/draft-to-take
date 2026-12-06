@@ -28,6 +28,11 @@ body[data-current-page="studio"][data-studio-view="editor"] .app-header {
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    gap: var(--spacing-4);
+}
+
+body[data-current-page="studio"][data-studio-view="editor"] .header-content {
+    justify-content: space-between;
 }
 
 .logo {
@@ -460,7 +465,7 @@ body[data-current-page="studio"][data-studio-view="editor"] .app-footer {
     font-size: var(--font-size-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #94a3b8;
+    color: var(--text-secondary);
     font-weight: 700;
 }
 
@@ -3663,6 +3668,11 @@ body.dark-mode .demo-project-voice-list span {
     gap: var(--spacing-3);
 }
 
+#app-settings:not(.settings-modal-active) .app-settings-header {
+    display: none;
+}
+
+.btn.app-settings-modal-close,
 .app-settings-modal-close {
     display: none;
     align-items: center;
@@ -3694,6 +3704,7 @@ body.script-settings-modal-open {
     box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
 }
 
+#app-settings.settings-modal-active .btn.app-settings-modal-close,
 #app-settings.settings-modal-active .app-settings-modal-close {
     display: inline-flex;
 }

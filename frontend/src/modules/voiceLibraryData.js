@@ -3,7 +3,7 @@ import {
     STARTER_VOICE_PACK_STORAGE_KEY,
     ensureVoiceLibrarySpeakerPrepState,
     ensureVoiceLibraryState,
-} from './voiceLibraryShared.js?v=2026-12-06-quality-polish-216';
+} from './voiceLibraryShared.js?v=2026-12-06-ui-polish-217';
 
 IndexTTSApp.prototype.applySharedAssetLibraryFields = function(item = {}, asset = {}) {
     return {
@@ -266,7 +266,7 @@ IndexTTSApp.prototype.updateSyntheticVoiceStatusUi = function() {
         const blockedReason = String(status.blocked_reason || '').trim();
         help.textContent = blockedReason || (available
             ? `${providerLabel} will create new prepared WAVs for this project. Assign them to readable roles in Voice Workbench when ready.`
-            : 'Install the free-beta Voice Designer model from Model Manager, then restart Draft to Take. Existing IndexTTS2 flows still work.');
+            : 'Install the local Voice Designer model from Model Manager, then restart Draft to Take. Existing IndexTTS2 flows still work.');
     }
     if (generateBtn) {
         generateBtn.disabled = !available || this.voiceLibraryState.syntheticVoiceBusy;

@@ -13,7 +13,7 @@ import {
     getVoiceLibraryTimestamp,
     normalizeLibraryFilterForState,
     normalizeVoiceAttributeValue,
-} from './voiceLibraryShared.js?v=2026-12-06-quality-polish-216';
+} from './voiceLibraryShared.js?v=2026-12-06-ui-polish-217';
 
 IndexTTSApp.prototype.setVoiceLibraryMode = function(mode) {
     ensureVoiceLibraryState(this);

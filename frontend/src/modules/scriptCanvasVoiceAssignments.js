@@ -1,4 +1,4 @@
-import { extractScriptCanvasSoundMarkersFromText } from './scriptCanvasUtils.js?v=2026-12-06-quality-polish-216';
+import { extractScriptCanvasSoundMarkersFromText } from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
 import { ensureTimelineState } from './timelineEditorShared.js';
 import {
     SCRIPT_CANVAS_CAST_FAVORITE_STORAGE_KEY,

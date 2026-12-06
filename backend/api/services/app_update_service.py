@@ -71,7 +71,7 @@ class NativeAppUpdateService:
         native = self.runtime_mode == "native"
         configured = self.channel_path.is_file()
         if native and configured:
-            message = "Updates can be checked against the verified public beta channel."
+            message = "Updates can be checked against the verified GitHub release channel."
         elif not native:
             message = "Docker updates are delivered as versioned container images, not through the Windows updater."
         else:

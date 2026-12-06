@@ -2,7 +2,7 @@
 
 import {
     createScriptCanvasCollectionId,
-} from './scriptCanvasUtils.js?v=2026-12-06-quality-polish-216';
+} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
 
 const BOOK_IMPORT_DEFAULT_WORDS_PER_PAGE = 650;
 const BOOK_IMPORT_MIN_WORDS_PER_PAGE = 250;

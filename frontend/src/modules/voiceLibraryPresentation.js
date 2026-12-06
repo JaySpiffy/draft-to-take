@@ -1,4 +1,4 @@
-import { ensureVoiceLibrarySpeakerPrepState, ensureVoiceLibraryState } from './voiceLibraryShared.js?v=2026-12-06-quality-polish-216';
+import { ensureVoiceLibrarySpeakerPrepState, ensureVoiceLibraryState } from './voiceLibraryShared.js?v=2026-12-06-ui-polish-217';
 
 IndexTTSApp.prototype.populateSpeakerSelects = function() {
     ensureVoiceLibraryState(this);

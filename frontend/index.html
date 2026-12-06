@@ -6,22 +6,22 @@
     <title>Draft to Take - Local Production Studio</title>
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
     <!-- Base CSS -->
-    <link rel="stylesheet" href="assets/css/base.css?v=2026-07-15-voice-designer-provider-186">
-    <link rel="stylesheet" href="assets/css/layout.css?v=2026-07-15-voice-designer-provider-186">
-    <link rel="stylesheet" href="assets/css/forms.css?v=2026-07-15-voice-designer-provider-186">
-    <link rel="stylesheet" href="assets/css/components.css?v=2026-07-15-voice-designer-provider-186">
-    <link rel="stylesheet" href="assets/css/workflows.css?v=2026-12-06-quality-polish-216">
-    <link rel="stylesheet" href="assets/css/batch-processing.css?v=2026-04-16-script-canvas-scroll-63">
-    <link rel="stylesheet" href="assets/css/line-editor.css?v=2026-04-16-script-canvas-scroll-63">
-    <link rel="stylesheet" href="assets/css/emotion-timeline.css?v=2026-04-16-script-canvas-scroll-63">
-    <link rel="stylesheet" href="assets/css/edit-segment-modal.css?v=2026-04-16-script-canvas-scroll-63">
-    <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=2026-04-16-script-canvas-scroll-63">
-    <link rel="stylesheet" href="assets/css/responsive.css?v=2026-05-27-starter-voice-pack-170">
-    <link rel="stylesheet" href="assets/css/custom-media-player.css?v=2026-04-16-script-canvas-scroll-63">
-    <link rel="stylesheet" href="assets/css/dark-mode.css?v=2026-07-15-voice-designer-provider-186">
-    <link rel="stylesheet" href="assets/css/visual-storyboard.css?v=2026-12-06-quality-polish-216">
-    <link rel="stylesheet" href="assets/css/production-studio.css?v=2026-12-06-quality-polish-216">
-    <link rel="stylesheet" href="assets/css/script-canvas-visual-planning.css?v=2026-12-06-quality-polish-216">
+    <link rel="stylesheet" href="assets/css/base.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/layout.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/forms.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/components.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/workflows.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/batch-processing.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/line-editor.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/emotion-timeline.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/edit-segment-modal.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/custom-media-player.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/dark-mode.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/visual-storyboard.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/production-studio.css?v=2026-12-06-ui-polish-217">
+    <link rel="stylesheet" href="assets/css/script-canvas-visual-planning.css?v=2026-12-06-ui-polish-217">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -643,9 +643,9 @@
                                 <div class="voice-library-shell">
                                     <div class="voice-library-toolbar">
                                         <div>
-                                            <span class="studio-panel-kicker">Voice Studio</span>
-                                            <h3>Create reusable voices for Script Canvas</h3>
-                                            <p>Make and manage prepared voice assets here, then assign them to readable Script Canvas roles.</p>
+                                            <span class="studio-panel-kicker">Library &amp; Source Prep</span>
+                                            <h3>Prepared voices and raw recordings</h3>
+                                            <p>Filter your voice library, generate synthetic voices, or clean up raw source clips.</p>
                                         </div>
                                         <div class="voice-library-toolbar-actions">
                                             <span class="voice-count-badge" id="voice-library-count">0 voices</span>
@@ -758,7 +758,7 @@
                                                     </div>
                                                     <div class="voice-designer-license-notice" id="synthetic-voice-license-notice" role="note">
                                                         <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
-                                                        <span>Free-beta Voice Designer. Current OmniVoice model weights are non-commercial; generated voice assets are not cleared for paid or commercial projects.</span>
+                                                        <span>Local Voice Designer. Current OmniVoice model weights are non-commercial; generated voice assets are not cleared for paid or commercial projects.</span>
                                                     </div>
                                                     <section class="voice-library-baseline-builder" aria-labelledby="synthetic-baseline-title">
                                                         <div class="voice-library-baseline-copy">
@@ -2199,7 +2199,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="speaker-prep-upload-name">Optional Save Name:</label>
-                                        <input type="text" id="speaker-prep-upload-name" placeholder="trump_clean_take">
+                                        <input type="text" id="speaker-prep-upload-name" placeholder="narrator_clean_take">
                                     </div>
                                 </div>
                                 <div class="form-actions">
@@ -4131,7 +4131,7 @@
     </section>
 
     <!-- JavaScript Modules -->
-    <script type="module" src="src/app.js?v=2026-12-06-quality-polish-216"></script>
+    <script type="module" src="src/app.js?v=2026-12-06-ui-polish-217"></script>
     <script src="src/custom-media-player.js?v=2026-04-15-studio-rail-44"></script>
 </body>
 </html>

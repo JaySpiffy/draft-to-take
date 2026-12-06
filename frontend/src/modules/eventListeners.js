@@ -30,7 +30,7 @@ IndexTTSApp.prototype.setupEventListeners = function() {
             event.preventDefault();
             try {
                 if (typeof this.openVisualStoryboard !== 'function') {
-                    await import(`./timelineVisuals.js?v=${window.__INDEXTTS_BUILD_VERSION || '2026-12-06-quality-polish-216'}`);
+                    await import(`./timelineVisuals.js?v=${window.__INDEXTTS_BUILD_VERSION || '2026-12-06-ui-polish-217'}`);
                 }
                 this.setupVisualStoryboardEvents?.();
                 await this.openVisualStoryboard?.();

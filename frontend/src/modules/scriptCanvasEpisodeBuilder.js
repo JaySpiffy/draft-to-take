@@ -13,7 +13,7 @@ import {
     safeScriptCanvasNumber,
     summarizeScriptCanvasLineQuality,
     SCRIPT_CANVAS_TARGET_SECONDS_PER_LINE,
-} from './scriptCanvasUtils.js?v=2026-12-06-quality-polish-216';
+} from './scriptCanvasUtils.js?v=2026-12-06-ui-polish-217';
 
 IndexTTSApp.prototype.getScriptCanvasFlatSceneEntries = function() {
     const chapters = this.normalizeScriptCanvasChapters();
