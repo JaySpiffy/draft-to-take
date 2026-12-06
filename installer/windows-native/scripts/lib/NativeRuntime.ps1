@@ -410,6 +410,7 @@ function Initialize-NativeEnvironment {
     Set-DefaultEnv "PIP_NO_INPUT" "1"
     Set-DefaultEnv "PIP_CACHE_DIR" (Join-Path (Get-NativeStateDir) "pip-cache")
     Set-DefaultEnv "UV_CACHE_DIR" (Join-Path (Get-NativeStateDir) "uv-cache")
+    Set-DefaultEnv "UV_PYTHON_INSTALL_DIR" (Join-Path (Get-NativeRuntimeRoot -RepoRoot $RepoRoot) "python")
 
     Set-DefaultEnv "INDTEXTS_UPLOAD_DIR" (Join-Path $audioRoot "uploads")
     Set-DefaultEnv "INDTEXTS_OUTPUT_DIR" (Join-Path $audioRoot "outputs")
@@ -484,6 +485,7 @@ function Initialize-NativeFolders {
         $env:INDTEXTS_TIMELINE_PROJECTS_DIR,
         $env:PIP_CACHE_DIR,
         $env:UV_CACHE_DIR,
+        $env:UV_PYTHON_INSTALL_DIR,
         (Get-NativeScriptLlmRuntimeDir -RepoRoot $RepoRoot)
     )
 

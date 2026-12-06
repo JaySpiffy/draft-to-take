@@ -70,6 +70,10 @@ Type: filesandordirs; Name: "{app}\.runtime"; Tasks: cleannativeruntime
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\.runtime"
+Type: files; Name: "{app}\.env.native"
+Type: filesandordirs; Name: "{localappdata}\DraftToTake\Updates"
+Type: dirifempty; Name: "{app}"
+Type: dirifempty; Name: "{localappdata}\DraftToTake"
 
 [Code]
 var
@@ -77,20 +81,22 @@ var
   NativeSetupProgressPage: TOutputProgressWizardPage;
   NativeSetupStep: Integer;
   NativeSetupStepCount: Integer;
+  UninstallPreservedSharedDir: String;
+  UninstallRemovedModels: Boolean;
+  UninstallRemovedAllUserData: Boolean;
 
 function IsExistingDraftToTakeInstall(): Boolean;
 begin
   Result := DirExists(ExpandConstant('{localappdata}\DraftToTake\App'));
 end;
 
-function GetDefaultSharedDataDir(): String;
+function ReadSharedDirFromEnvFile(const EnvFile: String): String;
 var
-  EnvFile: String;
   Lines: TArrayOfString;
   I, EqPos: Integer;
-  Key, Val, UserProfile: String;
+  Key, Val: String;
 begin
-  EnvFile := ExpandConstant('{localappdata}\DraftToTake\App\.env.native');
+  Result := '';
   if FileExists(EnvFile) and LoadStringsFromFile(EnvFile, Lines) then
   begin
     for I := 0 to GetArrayLength(Lines) - 1 do
@@ -102,11 +108,23 @@ begin
         Val := Trim(Copy(Lines[I], EqPos + 1, MaxInt));
         if (CompareText(Key, 'DRAFT_TO_TAKE_SHARED_DIR') = 0) and (Val <> '') then
         begin
-          Result := Val;
+          Result := RemoveBackslashUnlessRoot(Val);
           exit;
         end;
       end;
     end;
+  end;
+end;
+
+function GetDefaultSharedDataDir(): String;
+var
+  ExistingVal, UserProfile: String;
+begin
+  ExistingVal := ReadSharedDirFromEnvFile(ExpandConstant('{localappdata}\DraftToTake\App\.env.native'));
+  if ExistingVal <> '' then
+  begin
+    Result := ExistingVal;
+    exit;
   end;
 
   UserProfile := GetEnv('USERPROFILE');
@@ -114,6 +132,107 @@ begin
     Result := AddBackslash(UserProfile) + 'DraftToTake\shared'
   else
     Result := ExpandConstant('{localappdata}\DraftToTake\shared');
+end;
+
+function GetInstalledSharedDataDir(): String;
+var
+  FromAppEnv, FromRuntimeEnv, UserProfile: String;
+begin
+  FromAppEnv := ReadSharedDirFromEnvFile(ExpandConstant('{app}\.env.native'));
+  if FromAppEnv <> '' then
+  begin
+    Result := FromAppEnv;
+    exit;
+  end;
+
+  UserProfile := GetEnv('USERPROFILE');
+  if UserProfile <> '' then
+  begin
+    FromRuntimeEnv := ReadSharedDirFromEnvFile(AddBackslash(UserProfile) + 'DraftToTake\native\runtime.env');
+    if FromRuntimeEnv <> '' then
+    begin
+      Result := FromRuntimeEnv;
+      exit;
+    end;
+    Result := AddBackslash(UserProfile) + 'DraftToTake\shared';
+  end
+  else
+    Result := ExpandConstant('{localappdata}\DraftToTake\shared');
+end;
+
+function IsSafeSubdirectoryPath(const CandidatePath: String): Boolean;
+var
+  Normalized, DriveRoot: String;
+begin
+  Normalized := RemoveBackslashUnlessRoot(Trim(CandidatePath));
+  DriveRoot := RemoveBackslashUnlessRoot(ExtractFileDrive(Normalized) + '\');
+  Result := (Length(Normalized) >= 8) and (CompareText(Normalized, DriveRoot) <> 0);
+end;
+
+procedure CleanupNativeCachesAndPromptUserData();
+var
+  UserProfile, NativeCacheDir, ProfileRootDir, SharedDir, ModelsDir: String;
+begin
+  UninstallRemovedModels := False;
+  UninstallRemovedAllUserData := False;
+  SharedDir := GetInstalledSharedDataDir();
+  UninstallPreservedSharedDir := SharedDir;
+
+  { 1. Always delete disposable package caches, logs, and download temp folders }
+  UserProfile := GetEnv('USERPROFILE');
+  if UserProfile <> '' then
+  begin
+    NativeCacheDir := AddBackslash(UserProfile) + 'DraftToTake\native';
+    if DirExists(NativeCacheDir) and IsSafeSubdirectoryPath(NativeCacheDir) then
+      DelTree(NativeCacheDir, True, True, True);
+  end;
+
+  { 2. On interactive uninstall, let the user reclaim 6-37 GB of downloaded AI models and optionally remove user data }
+  if (not UninstallSilent) and (SharedDir <> '') and DirExists(SharedDir) and IsSafeSubdirectoryPath(SharedDir) then
+  begin
+    ModelsDir := AddBackslash(SharedDir) + 'models';
+    if DirExists(ModelsDir) and IsSafeSubdirectoryPath(ModelsDir) then
+    begin
+      if MsgBox(
+        'Do you also want to delete downloaded AI model weights (6 to 37 GB) in:' + #13#10 +
+        ModelsDir + #13#10 + #13#10 +
+        'Choose Yes to reclaim hard drive space (your personal voices, projects, and exported audio will still be kept).' + #13#10 +
+        'Choose No if you plan to reinstall Draft to Take soon.',
+        mbConfirmation,
+        MB_YESNO or MB_DEFBUTTON1
+      ) = IDYES then
+      begin
+        DelTree(ModelsDir, True, True, True);
+        UninstallRemovedModels := True;
+      end;
+    end;
+
+    if MsgBox(
+      'Do you want to KEEP your personal voices, projects, and exported audio in:' + #13#10 +
+      SharedDir + '?' + #13#10 + #13#10 +
+      'Choose Yes (recommended) to keep your creative work safe.' + #13#10 +
+      'Choose No to permanently delete all Draft to Take user files for a complete zero-leftover uninstall.',
+      mbConfirmation,
+      MB_YESNO or MB_DEFBUTTON1
+    ) = IDNO then
+    begin
+      if DirExists(AddBackslash(SharedDir) + 'models') then
+        DelTree(AddBackslash(SharedDir) + 'models', True, True, True);
+      if DirExists(AddBackslash(SharedDir) + 'audio') then
+        DelTree(AddBackslash(SharedDir) + 'audio', True, True, True);
+      if DirExists(AddBackslash(SharedDir) + 'data') then
+        DelTree(AddBackslash(SharedDir) + 'data', True, True, True);
+      RemoveDir(SharedDir);
+      UninstallRemovedAllUserData := True;
+    end;
+  end;
+
+  if UserProfile <> '' then
+  begin
+    ProfileRootDir := AddBackslash(UserProfile) + 'DraftToTake';
+    if DirExists(ProfileRootDir) then
+      RemoveDir(ProfileRootDir);
+  end;
 end;
 
 procedure WriteSharedDataEnvFile();
@@ -292,8 +411,17 @@ end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
-  if CurUninstallStep = usPostUninstall then
+  if CurUninstallStep = usUninstall then
   begin
-    MsgBox('Draft to Take user data, voices, projects, and downloaded models were preserved in your configured DraftToTake\shared folder.', mbInformation, MB_OK);
+    CleanupNativeCachesAndPromptUserData();
+  end
+  else if (CurUninstallStep = usPostUninstall) and (not UninstallSilent) then
+  begin
+    if UninstallRemovedAllUserData then
+      MsgBox('Draft to Take, its runtime caches, downloaded AI models, and user data have been completely removed.', mbInformation, MB_OK)
+    else if UninstallRemovedModels then
+      MsgBox('Draft to Take, its runtime caches, and downloaded AI models were removed. Your personal voices, projects, and exports were preserved in:' + #13#10 + UninstallPreservedSharedDir, mbInformation, MB_OK)
+    else
+      MsgBox('Draft to Take and its runtime/package caches were removed. Your shared data and models were preserved in:' + #13#10 + UninstallPreservedSharedDir, mbInformation, MB_OK);
   end;
 end;

@@ -104,8 +104,14 @@ switch ($Runtime) {
     }
 }
 
-foreach ($asset in $assets) {
-    Install-LlamaZipAsset -Asset $asset
+try {
+    foreach ($asset in $assets) {
+        Install-LlamaZipAsset -Asset $asset
+    }
+} finally {
+    if (Test-Path -LiteralPath $downloadRoot) {
+        Remove-Item -LiteralPath $downloadRoot -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }
 
 if (-not (Test-Path -LiteralPath $serverPath)) {

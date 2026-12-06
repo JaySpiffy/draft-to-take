@@ -170,6 +170,16 @@ $nativeRuntimeLibrary = Get-Content -Raw -LiteralPath (Join-Path $repoRoot "inst
 if ($nativeRuntimeLibrary -notmatch 'DRAFT_TO_TAKE_RUNTIME_MODE" "native') {
     throw "The native runtime must identify itself so the in-app Model Manager cannot run inside Docker"
 }
+if ($nativeRuntimeLibrary -notmatch 'UV_PYTHON_INSTALL_DIR') {
+    throw "Managed uv Python toolchains must live inside {app}\.runtime so uninstall leaves no AppData\Roaming\uv orphans"
+}
+$llmInstaller = Get-Content -Raw -LiteralPath (Join-Path $repoRoot "installer\windows-native\scripts\install-script-llm-runtime.ps1")
+if ($llmInstaller -notmatch 'Remove-Item -LiteralPath \$downloadRoot') {
+    throw "Script LLM installer must clean up temporary zip downloads after extracting llama-server.exe"
+}
+if ($iss -notmatch 'DraftToTake\\native' -or $iss -notmatch 'DraftToTake\\Updates' -or $iss -notmatch 'CleanupNativeCachesAndPromptUserData') {
+    throw "Uninstaller must remove native pip/uv/update caches and offer AI model cleanup"
+}
 
 $launcher = Get-Content -Raw -LiteralPath (Join-Path $repoRoot "installer\windows-native\scripts\launch-native.ps1")
 if ($launcher -match "docker\s") {
