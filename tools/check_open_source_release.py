@@ -114,6 +114,8 @@ def audit_open_source_tree(root: Path, *, strict_public_tree: bool = False) -> l
         "tools/check_commercial_release.py",
         "tests/tools/test_check_commercial_release.py",
         "compliance/commercial-build-policy.json",
+        "examples/script-packs/local/",
+        "tools/script-packs/render_local_script_packs.ps1",
     )
 
     for p in iter_candidate_files(root):

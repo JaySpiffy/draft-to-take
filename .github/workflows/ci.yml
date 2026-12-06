@@ -23,7 +23,11 @@ jobs:
 
       - name: Run open-source release & hygiene gate
         run: |
-          python3 tools/check_open_source_release.py
+          if [ "${{ github.repository }}" = "JaySpiffy/draft-to-take" ]; then
+            python3 tools/check_open_source_release.py --strict-public
+          else
+            python3 tools/check_open_source_release.py
+          fi
           python3 -m unittest discover -s tests/tools -p "test_check_open_source_release.py"
 
       - name: Set up Node.js 20

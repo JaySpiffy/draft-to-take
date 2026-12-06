@@ -2,7 +2,7 @@
 
 Thanks for contributing to Draft to Take.
 
-This project is a Docker-first local app built on top of the official IndexTTS2 models. The best contributions here are focused, practical improvements that keep the frontend, backend, Docker runtime, and docs aligned.
+This project is a local-first studio built on top of the official IndexTTS2 models, supporting both a dockerless **Windows Native Installer** (`installer/windows-native/`) and a **Docker Compose** stack (`docker/`). The best contributions here are focused, practical improvements that keep the frontend, backend, runtime, and docs aligned.
 
 ## Before You Open A PR
 
@@ -48,7 +48,11 @@ curl http://localhost:8001/health
 # Backend logs
 docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml logs -f backend
 
-# Focused backend test
+# Fast hygiene, open-source license gate, JS syntax, and 25 frontend contract suites
+python tools/check_open_source_release.py --strict-public
+powershell -ExecutionPolicy Bypass -File tools\run_local_checks.ps1 -SkipBackend
+
+# Focused backend test in Docker
 docker compose -f docker/docker-compose.yml -f docker/docker-compose.gpu.yml exec backend python3 -m pytest -q tests/backend/test_line_emotion_contract.py
 ```
 

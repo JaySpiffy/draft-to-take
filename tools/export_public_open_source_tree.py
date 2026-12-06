@@ -28,6 +28,8 @@ EXCLUDED_PREFIXES = (
     "tools/check_commercial_release.py",
     "tests/tools/test_check_commercial_release.py",
     "compliance/commercial-build-policy.json",
+    "examples/script-packs/local/",
+    "tools/script-packs/render_local_script_packs.ps1",
 )
 
 
@@ -84,6 +86,15 @@ def export_clean_tree(source_repo: Path, destination: Path) -> tuple[int, int]:
                 continue
             cleaned_lines.append(line)
         docs_readme.write_text("\n".join(cleaned_lines) + "\n", encoding="utf-8")
+
+    packs_readme = destination / "examples" / "script-packs" / "README.md"
+    if packs_readme.is_file():
+        pack_lines = [
+            line
+            for line in packs_readme.read_text(encoding="utf-8").splitlines()
+            if "`local/`" not in line
+        ]
+        packs_readme.write_text("\n".join(pack_lines) + "\n", encoding="utf-8")
 
     return copied, skipped
 

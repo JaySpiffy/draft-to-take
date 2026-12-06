@@ -1,18 +1,17 @@
 # Draft to Take User Manual
 
-This manual describes the current Docker-first app. The main workflow is:
+This manual covers both the **Windows Native Installer** (`DraftToTake.bat` at `http://127.0.0.1:3000`) and the **Docker Compose** stack (`docker\start.bat` at `http://localhost:3000`). The main workflow is:
 
 ```text
-Studio -> Script Canvas -> Timeline -> Download Mix
+Studio -> Script Canvas -> Timeline -> Download Mix / Video
 ```
 
-Older saved projects should now open into Script Canvas through compatibility loading. New work should start in Script Canvas. Voice assets and SFX/ambience/music assets each have their own focused pages so the Studio sidebar stays calmer.
+Older saved projects open into Script Canvas through compatibility loading. New work starts in Script Canvas, while **Cast & World**, **Voices**, **SFX**, **Transcribe & Tools**, and **Settings** each have dedicated pages in the left navigation.
 
 ## Quick Start
 
-1. Start the app with `docker\start.bat`.
-2. Open `http://localhost:3000`.
-3. Use `Try Demo Project` on Home if you want a ready-made short scene to inspect first.
+1. Start Draft to Take via the Windows shortcut / `DraftToTake.bat` (`http://127.0.0.1:3000`) or `docker\start.bat` (`http://localhost:3000`).
+2. Open `Starter Guide & Demo Projects` on **Home** if you want a ready-made short scene to inspect first, or reopen recent work right from **Recent Projects**.
 4. Add prepared speaker WAV files in `shared/audio/speakers`, create synthetic voices in `Voices`, or prepare a source clip into a reusable voice.
 5. Open `Studio -> Script Canvas` and choose the creative flow: Script, Audiobook, or Speech.
 6. Paste `Speaker: line` text directly into the canvas, open the demo, or import a Markdown script.
@@ -25,10 +24,10 @@ Older saved projects should now open into Script Canvas through compatibility lo
 13. Judge takes, listen, lock the good lines, and retry weak unlocked lines.
 14. Download the final mix from the timeline controls.
 
-## Local Transcription
+## Local Transcription (`Transcribe & Tools`)
 
-Use `Audio Tools -> Local Transcription` to turn an existing recording into an
-editable Script Canvas draft.
+Use `Transcribe & Tools -> Transcribe Audio to Script` to turn an existing recording into an
+editable Script Canvas draft (or switch to `Batch Format Converter` to convert and normalize local audio files).
 
 1. Choose a WAV, MP3, FLAC, M4A/AAC, OGG/Opus, WebM, AIFF, or MP4 file.
 2. Choose Whisper Large v3 Turbo for multilingual transcription, then leave
@@ -83,15 +82,15 @@ Draft to Take production dialogue currently supports English only.
 
 ## Native Windows Maintenance
 
-The native Windows app keeps maintenance inside `Settings`:
+`Settings` is organized into four focused tabs (`Models & Runtime`, `Writing & Dictionary`, `Appearance & Storage`, and `Updates`):
 
-- `App Updates` checks the official public beta channel only when you press
+- `Updates` checks the official GitHub release channel only when you press
   `Check for Updates`. An update can be downloaded only when its release
-  manifest supplies an exact size and SHA-256. `Install Update` stays hidden
-  until that verification succeeds.
-- `Model Manager` separates `Script AI`, `Voice Designer`, and `Installed`
-  views. Script AI browses writing/emotion models, Voice Designer chooses how
-  this project creates prepared WAVs, and Installed reports capability packs.
+  manifest supplies an exact size and SHA-256 (`Download Verified Update`).
+  `Install Update` stays hidden until that verification succeeds.
+- `Models & Runtime` includes Script Analysis Provider settings, TTS Runtime,
+  Language & Dubbing Readiness, and `Model Manager` (`Script AI`, `Voice
+  Designer`, `Dialogue`, `Visuals`, and `Installed` views).
 - Voice Designer keeps OmniVoice as the managed free-beta default. Advanced
   users can connect a compatible user-managed local service, enter its model
   identifier, test it, and use it for the current project. `Unverified` means

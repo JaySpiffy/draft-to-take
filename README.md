@@ -81,25 +81,32 @@ To store large downloaded models on a secondary drive in Docker mode, set `DRAFT
 
 ## Product Tour
 
-### Home: Guided Onboarding
+### Home: Recent Work, Voices & Guided Onboarding
 ![Draft to Take home and demo setup](screenshots/00-home.png)
+
+Returning creators jump straight into **Recent Projects** and **Top Voices** above the fold, while first-run demo scenes (**Cinematic**, **Podcast**, **Audiobook**) and starter voice packs fold cleanly into an expandable guide.
 
 ### Script Canvas: Write, Cast, Direct, and Generate
 ![Script Canvas production view](screenshots/01-script-canvas.png)
 
-Switch `Creative Flow` between **`Script / Episode`**, **`Audiobook`**, and **`Speech / Monologue`**, import Markdown with `[[SFX: ...]]`, `[[AMBIENCE: ...]]`, and `[[MUSIC: ...]]` markers, and review take quality line by line.
+A streamlined 2-tier command ribbon and collapsible left tool rail keep your script and timeline above the fold together. Switch `Creative Flow` between **`Script / Episode`**, **`Audiobook`**, and **`Speech / Monologue`**, import Markdown with `[[SFX: ...]]`, `[[AMBIENCE: ...]]`, and `[[MUSIC: ...]]` cues, and judge or lock takes line by line.
 
 ### Voice Workbench & Voice Studio
 ![Voice Workbench role assignment](screenshots/04-voice-workbench.png)
 
 ![Voice Studio](screenshots/03-voice-studio.png)
 
-Prepare clean source clips, generate original synthetic voices via the isolated OmniVoice / Qwen3-TTS Voice Designer workers, and map voices to readable script role labels.
+Prepare clean source clips, synthesize original voices via the isolated OmniVoice / Qwen3-TTS Voice Designer workers, filter by voice attributes, and map voices to readable script role labels.
 
-### Embedded Multi-Track Timeline
+### Embedded Multi-Track Timeline, Visual Storyboard & Cast & World
 ![Script Canvas built-in timeline drawer](screenshots/02-script-canvas-timeline.png)
 
-Fine-tune clip timing, lock approved takes, retry only weak unlocked lines, balance dialogue/SFX/ambience/music lanes, and export WAV/MP3/FLAC/OGG mixes or production packages.
+Fine-tune clip timing and `Pacing & Gaps`, lock approved takes, balance dialogue/SFX/ambience/music lanes, maintain visual continuity across actors/locations/props in **Cast & World**, attach still artwork or local motion shots in **Visual Storyboard**, and export WAV/MP3/FLAC/OGG mixes, MP4 video renders, or full production packages.
+
+### Transcribe & Tools + Tabbed App Settings
+![App Settings 4-tab layout](screenshots/05-settings-tabs.png)
+
+Use **`Transcribe & Tools`** to turn local audio/video recordings into speaker-clustered **Script Canvas** drafts (`Whisper Large v3 Turbo` + `SpeechBrain`) or batch convert/normalize audio, and manage providers, pronunciation rules, theme/storage paths, and SHA-256 verified updates across the 4 **`Settings`** tabs.
 
 ---
 
@@ -115,6 +122,7 @@ This repository does **not** bundle model weights. All managed models are pinned
 | **SFX & Ambience** | `OpenMOSS-Team/MOSS-SoundEffect-v2.0` | `shared/models/moss-sfx` | Apache-2.0 |
 | **Instrumental Music** | `ACE-Step/Ace-Step1.5` | `shared/models/ace-step` | MIT |
 | **Local Transcription & Speaker Clustering** | `faster-whisper` + `speechbrain/spkrec-ecapa-voxceleb` | `shared/models/transcription` | MIT / Apache-2.0 |
+| **Visual Storyboard & Motion Shots *(Optional)*** | User-managed local `ComfyUI` (`Z-Image-Turbo`, `Qwen Image Edit`, `Wan2.2`, `LTX-Video`) | External loopback (`127.0.0.1:8188`) | Governed by each selected workflow model's license |
 
 ---
 
