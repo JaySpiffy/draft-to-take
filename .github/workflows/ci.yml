@@ -22,7 +22,9 @@ jobs:
           python-version: "3.11"
 
       - name: Run open-source release & hygiene gate
-        run: python3 tools/check_open_source_release.py
+        run: |
+          python3 tools/check_open_source_release.py
+          python3 -m unittest discover -s tests/tools -p "test_check_open_source_release.py"
 
       - name: Set up Node.js 20
         uses: actions/setup-node@v4

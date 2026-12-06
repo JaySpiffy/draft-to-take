@@ -111,6 +111,9 @@ def audit_open_source_tree(root: Path, *, strict_public_tree: bool = False) -> l
         "docs/product/PUBLIC_DISTRIBUTION_EXPOSURE_AUDIT.md",
         "tools/prepare_draft_to_take_private_repo.ps1",
         "tools/run-production-studio-film-qualification.ps1",
+        "tools/check_commercial_release.py",
+        "tests/tools/test_check_commercial_release.py",
+        "compliance/commercial-build-policy.json",
     )
 
     for p in iter_candidate_files(root):
