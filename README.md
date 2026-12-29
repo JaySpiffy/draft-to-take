@@ -30,6 +30,8 @@ Short generated examples rendered locally through Draft to Take:
 - [Emotion example: fear](media/audio-examples/emotion-fear.mp3)
 - [Emotion example: anger + disgust](media/audio-examples/emotion-anger-disgust.mp3)
 
+If Draft to Take helped you bring a script or audiobook to life, you can [sponsor me monthly](https://github.com/sponsors/JaySpiffy) or [give once](https://github.com/sponsors/JaySpiffy?frequency=one-time). Your support helps me improve voice consistency across chapters, simplify installation and make scenes easier to edit.
+
 ---
 
 ## The Production Loop
